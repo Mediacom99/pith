@@ -99,7 +99,7 @@ Status: **in review**. 141 + 162 tests pass; each new one fails without its fix.
 
 ## 6. Performance
 
-Status: **in progress**: `make bench` done, `make logs` on the installed build next. 141 + 162 tests pass.
+Status: **in review**. 141 + 162 tests pass.
 - **`*.pdf`** (`make bench`, Release, the home folder's 35,736 entries): `*.pdf` 0.068 ms, `*.txt` 0.082 ms,
   `budget *.pdf` 0.050 ms; through the engine and back 0.06–0.08 ms. 100,500 made-up files that are all `.txt`:
   0.14 ms.
@@ -110,6 +110,12 @@ Status: **in progress**: `make bench` done, `make logs` on the installed build n
   - Fixed here: the folder was read with `FileManager` and each entry's type looked up one by one, 15.1 ms on
     average and 45 ms for the 2,496 entries. `readdir` names each entry's type, so only a link needs a `stat`, and
     each extension's package check is made once.
+- **On screen** (`make logs` on the installed build, 76 keystrokes of `*.pdf`, `*.md` and paths, with Tab and
+  `~/Downloads`): keystroke → drawn 8.8 ms at the median, 16.8 ms at p90, 39.6 ms for the first after launch. Of
+  it, macOS's delivery 2.4 ms (p90 12.4), Pith's update 3.9 ms (p90 9.0; 50 of the 76 under 5 ms), drawing 0.3 ms.
+  As milestone 2 measured (7–10 ms), so nothing got slower; the 5 ms target is still missed on screen, which
+  milestone 2's step 8 is for.
 - **Memory:** the settings pages' icons, rendered at launch with the apps', 1.9 MB (43 × a 40 px and a 96 px
-  bitmap); the files' dates 140 KB. The installed step 4 build after two days in use: 63 MB, the same as milestone
-  3 measured after a first Quick Look (decision 77); 5 threads, 0 % CPU.
+  bitmap); the files' dates 140 KB. The installed build: 50 MB at launch, 48 MB after that use; 5–6 threads,
+  0 % CPU. The step 4 build after two days in use: 63 MB, as milestone 3 measured after a first Quick Look
+  (decision 77).
