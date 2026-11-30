@@ -25,7 +25,8 @@ DMG      = .build/$(APP_NAME)-$(VERSION).dmg
 DMGBUILD := .build/dmgbuild/bin/dmgbuild
 # What the Worker serves (Support/wrangler.toml): the landing page and its snapshots, the feed and the builds.
 SITE     := .build/site
-SNAPSHOTS := recent search actions clipboard-text mixed budget budget-pdf path path-tab
+SNAPSHOTS := recent search-t search actions clipboard-text mixed budget budget-star budget-star-dot budget-p \
+             budget-pd budget-pdf path path-tab
 
 .DEFAULT_GOAL := help
 .PHONY: help build app icon package dmg publish site page update-key certificate run install uninstall stop logs latency stats test bench snapshots lint format clean

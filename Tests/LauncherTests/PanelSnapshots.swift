@@ -129,7 +129,10 @@ import Testing
         recent.launcher.prepareToShow()
         try await snapshot(recent, "recent-\(suffix)")
 
+        // "te" a key at a time: the landing page's hero answers each.
         let search = try await panel(emptyState: .none)
+        await type("t", in: search)
+        try await snapshot(search, "search-t-\(suffix)")
         await type("te", in: search)
         try await snapshot(search, "search-\(suffix)")
 
@@ -175,14 +178,19 @@ import Testing
         await type("*.pdf", in: pdfs)
         try await snapshot(pdfs, "extension-\(suffix)")
 
-        // A name in several types, then only its PDFs: the landing page's type row.
+        // A name in several types, then `*.pdf` typed a key at a time down to only its PDFs (decision 85): the
+        // landing page's type row answers each key.
         let budgetFiles = FileSearchEngine()
         await budgetFiles.use(Self.budgets)
         let budget = try await panel(emptyState: .none, files: budgetFiles)
-        await type("budget", in: budget)
-        try await snapshot(budget, "budget-\(suffix)")
-        await type("budget *.pdf", in: budget)
-        try await snapshot(budget, "budget-pdf-\(suffix)")
+        for (typed, name) in [
+            ("budget", "budget"), ("budget *", "budget-star"), ("budget *.", "budget-star-dot"),
+            ("budget *.p", "budget-p"),
+            ("budget *.pd", "budget-pd"), ("budget *.pdf", "budget-pdf"),
+        ] {
+            await type(typed, in: budget)
+            try await snapshot(budget, "\(name)-\(suffix)")
+        }
 
         // Apps, files and a folder in one list: the landing page's launcher row.
         let callFiles = FileSearchEngine()

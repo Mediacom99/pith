@@ -38,6 +38,8 @@
       "web-key-dark": { "role": "neutral", "displayName": "Web Key Cap (dark)", "canonical": "site --key", "tonalRamp": ["#141414", "#2A2A2A", "#3F3F3F", "#616161", "#8A8A8A", "#A1A1A1", "#C9C9C9", "#ECECEC"] },
       "web-key-edge-light": { "role": "neutral", "displayName": "Web Key Edge (light)", "canonical": "site --key-edge" },
       "web-key-edge-dark": { "role": "neutral", "displayName": "Web Key Edge (dark)", "canonical": "site --key-edge" },
+      "web-key-down-light": { "role": "neutral", "displayName": "Web Key Pressed (light)", "canonical": "site --key-down" },
+      "web-key-down-dark": { "role": "neutral", "displayName": "Web Key Pressed (dark)", "canonical": "site --key-down" },
       "web-ghost-edge-light": { "role": "neutral", "displayName": "Web Ghost Edge (light)", "canonical": "site --ghost-edge" },
       "web-ghost-edge-dark": { "role": "neutral", "displayName": "Web Ghost Edge (dark)", "canonical": "site --ghost-edge" },
       "web-action-light": { "role": "primary", "displayName": "Action (light): the label color made solid", "canonical": "site --action", "tonalRamp": ["#141414", "#2A2A2A", "#3F3F3F", "#616161", "#8A8A8A", "#A1A1A1", "#C9C9C9", "#ECECEC"] },
@@ -199,7 +201,7 @@
       "name": "Web Drawn Keys",
       "kind": "custom",
       "refersTo": "web-key-ghost",
-      "description": "Website only: the drawn keyboard's keys: unlit ones are ghost outlines with faint aria-hidden legends; Pith's keys are key caps, and a pressed group lights in the action color.",
+      "description": "Website only: the drawn keyboard's keys: unlit ones are ghost outlines with faint aria-hidden legends; Pith's keys are key caps; a pointed-at group gets a label-colored ring, and a pressed key sinks.",
       "html": "<div class=\"ds-web-keys\"><span class=\"ds-k\" aria-hidden=\"true\">tab</span><button class=\"ds-k ds-k-cap ds-k-on\">⌘</button><button class=\"ds-k ds-k-cap\">K</button><button class=\"ds-k ds-k-cap ds-k-on\">P</button><span class=\"ds-k\" aria-hidden=\"true\">L</span></div>",
       "css": ":root{--label:rgba(0,0,0,.85);--quiet:#616161;--fill:rgba(0,0,0,.07);--key:#FFFFFF;--key-edge:rgba(0,0,0,.13);--key-shadow:0 1px 1px rgba(0,0,0,.10),0 3px 8px rgba(0,0,0,.06);--action:#1C1C1C;--action-hover:#000;--on-action:#FFF;--ghost-edge:rgba(0,0,0,.09);--faint:rgba(0,0,0,.38)} @media (prefers-color-scheme: dark){:root{--label:rgba(255,255,255,.86);--quiet:#A1A1A1;--fill:rgba(255,255,255,.10);--key:#2A2A2A;--key-edge:rgba(255,255,255,.10);--key-shadow:0 1px 0 rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);--action:#EDEDED;--action-hover:#FFF;--on-action:#141414;--ghost-edge:rgba(255,255,255,.07);--faint:rgba(255,255,255,.36)}} .ds-web-keys{display:flex;gap:6px;font-family:-apple-system,system-ui,sans-serif} .ds-k{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--faint);border:1px solid var(--ghost-edge);border-radius:8px;background:none} .ds-k-cap{cursor:pointer;color:var(--label);font-weight:500;font-size:17px;background:var(--key);border-color:var(--key-edge);box-shadow:var(--key-shadow)} .ds-k-on{background:var(--action);color:var(--on-action);border-color:transparent}"
     }
@@ -225,7 +227,7 @@
       { "name": "The Flat-Inside Rule", "body": "Only the panel casts a shadow, and it is the system's. Nothing inside the panel is lifted.", "section": "elevation" },
       { "name": "The Label-Is-the-Action Rule", "body": "The page's one filled control is filled with the label color itself (#1C1C1C / #EDEDED). No accent, gradient, glow or brand hue anywhere on the page.", "section": "colors" },
       { "name": "The Keys-Are-the-Interface Rule", "body": "Every control and every mention of a shortcut on the page is a key cap; there is no other button or chip style besides the action button and its secondary.", "section": "components" },
-      { "name": "The Keys-Move Rule", "body": "The panel snapshots change in one frame, as the app does; the motion lives in the keys: 60 ms down, 180 ms eased up, a one-time hero tour with a 3 s fill line, chords on the drawn keyboard and the ⌘K and ⌘⇧V rows, a retyped config value. It pauses off screen and on any input; with Reduce Motion nothing plays by itself and every section shows its end state." }
+      { "name": "The Keys-Move Rule", "body": "The panel snapshots change in one frame, as the app does; the motion lives in the keys, and they move as keys do: a press drops 2 px, folds its shadow and sinks its face a shade in 50 ms, and comes up eased in 180 ms, never in the action color. One pace for every key, about 70 words a minute (a key every 170 ms, held 100 ms; a chord's modifiers first, its key up first). Each typed key gets its own snapshot, decoded ahead. A one-time hero tour with a 3 s fill line, rows that press their heading's keys once in view and replay on a click, a drawn keyboard that explains on pointing and plays on pressing, a retyped config value. It pauses off screen and on any input; with Reduce Motion nothing plays by itself, a press changes color without moving, and every section shows its end state." }
     ],
     "dos": [
       "**Do** show what ⏎ acts on in the tile, with the ⏎ key's words in semibold label color.",
@@ -236,7 +238,7 @@
       "**Do** use SF Symbols in regular weight, in quiet gray, for anything that has no app or file icon.",
       "**Do** check text and meaningful symbols against WCAG AA in light and dark, on the selection, its darkest background.",
       "**Do** show the real panel snapshots, light and dark, at their real size, as the page's proof.",
-      "**Do** write every shortcut as key caps, and fill only the main action (Copy, Install) and lit keys with the action color.",
+      "**Do** write every shortcut as key caps, and fill only the main action (Copy, Install) with the action color; a lit key gets a label-colored ring, a pressed one sinks.",
       "**Do** keep Faint for decoration the page also says in text (the keyboard's unlit legends), never for content."
     ],
     "donts": [
