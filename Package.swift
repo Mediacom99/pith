@@ -13,7 +13,9 @@ let package = Package(
     platforms: [.macOS(.v26)],
     products: [
         // The app is Pith (decision 30); its modules keep the names of what they are: a launcher.
-        .executable(name: "Pith", targets: ["Launcher"])
+        .executable(name: "Pith", targets: ["Launcher"]),
+        // `make latency AUTO=1`'s typist (decision 84): a tool for measuring, never shipped.
+        .executable(name: "typist", targets: ["Typist"]),
     ],
     dependencies: [
         // Updates (decision 48): the one third-party dependency. Pinned; `make app` embeds and signs its framework.
@@ -28,6 +30,7 @@ let package = Package(
             dependencies: ["LauncherCore", .product(name: "Sparkle", package: "Sparkle")],
             swiftSettings: concurrency + [.defaultIsolation(MainActor.self)]
         ),
+        .executableTarget(name: "Typist", swiftSettings: concurrency + [.defaultIsolation(MainActor.self)]),
         // Helpers shared by the test targets: temporary folders on the real file system.
         .target(name: "TestSupport", path: "Tests/TestSupport", swiftSettings: concurrency),
         .testTarget(

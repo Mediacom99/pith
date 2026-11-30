@@ -38,7 +38,7 @@ Read these before doing anything:
   - The visual direction is the maintainer's call: offer options, they pick. Exact values (sizes, colors, spacing) are Claude's: record them as "Claude" in the Visual decisions table (decision 25).
   - Impeccable can't run the app: `make snapshots` draws the panel's states, light and dark, into `docs/snapshots/` without putting anything on screen. Regenerate and commit them with every visual change.
   - Never use claude.ai Artifacts: anything visual is a local HTML file, opened in the browser.
-- **The maintainer's Mac is in use:** never play sound, open its mics, bring windows forward or move the mouse without asking first, each time (they may be on a call or watching something). Headless checks (builds, tests) are fine anytime. `make run` and `make install` are not headless: they launch the app, which takes ⌘P from every app, so ask first.
+- **The maintainer's Mac is in use:** never play sound, open its mics, bring windows forward or move the mouse without asking first, each time (they may be on a call or watching something). Headless checks (builds, tests) are fine anytime. `make run` and `make install` are not headless: they launch the app, which takes ⌘P from every app, so ask first. Nor is `make latency AUTO=1`: the typist presses keys for about 3 minutes.
 - **The maintainer's daily copy:** they use Pith in place of Raycast: the copy in `/Applications`, installed with the
   Terminal line, signed with the local certificate (decision 41) so its Accessibility access survives updates, and
   updating itself (decisions 48–50). `make install` puts a branch build there to try, until the next update replaces
@@ -81,7 +81,9 @@ It's a small app, so it has to be excellent: fast, and light on memory, threads 
 - **Measure, don't guess:**
   - `make bench` for algorithms (Release).
   - `make logs` for live ⌘P and keystroke latencies; `make latency` records them while the maintainer types
-    `Support/typing-list.txt`, and prints each one's median and 19 times in 20 against the targets.
+    `Support/typing-list.txt`, and prints each one's median and 19 times in 20 against the targets. `make latency
+    AUTO=1` has the typist type it instead, at 52 and at 100 words a minute (decision 84): the way to compare before
+    and after a change, since the pace changes the result.
   - `make bench`'s `GrowthBenchmark` for how the work per keystroke and the memory grow with files and clips.
   - `make stats` for the running app's memory, CPU and threads.
   - A performance change states its numbers in its step's status line.
@@ -111,6 +113,7 @@ Traps:
 
 - `Sources/LauncherCore/`: pure logic, such as scanning, the in-memory index, fuzzy matching and FSEvents. It never imports AppKit.
 - `Sources/Launcher/`: the AppKit app (panel, hotkey, views), main-actor isolated by default.
+- `Sources/Typist/`: the typist, a command-line tool `make latency AUTO=1` runs to type the typing list; never shipped.
 - `Tests/LauncherCoreTests/`: unit tests for the core.
 - `Tests/LauncherTests/`: AppKit layout tests, the UI benchmark and the panel snapshots, in real panels that are never put on screen.
 - Suites named `…Benchmark` run only through `make bench`, and `…Snapshots` only through `make snapshots`.

@@ -177,8 +177,9 @@ stop: ## Quit the running app, dev or installed copy, and wait until it's gone
 logs: ## Stream the app's logs, including ⌘P and keystroke latencies
 	log stream --level debug --predicate 'subsystem == "dev.edoardo.pith"'
 
-latency: ## Record ⌘P, ⌘⇧V and keystroke latencies while you type Support/typing-list.txt, and summarize them
-	@/usr/bin/python3 -I Support/latency.py $(if $(SECONDS),--seconds $(SECONDS)) $(if $(FILE),--file $(FILE))
+latency: ## Record ⌘P, ⌘⇧V and keystroke latencies while you type Support/typing-list.txt (AUTO=1: the typist types it), and summarize them
+	@$(if $(AUTO),swift build -c release --product typist --quiet &&) /usr/bin/python3 -I Support/latency.py \
+		$(if $(AUTO),--typist .build/release/typist) $(if $(SECONDS),--seconds $(SECONDS)) $(if $(FILE),--file $(FILE))
 
 stats: ## Memory footprint, CPU and thread count of the running app
 	@pid=$$(pgrep -f "$(PROCESS)" | head -1); [ -n "$$pid" ] || { echo "Pith isn't running"; exit 1; }; \
