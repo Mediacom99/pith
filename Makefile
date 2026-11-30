@@ -28,7 +28,7 @@ SITE     := .build/site
 SNAPSHOTS := recent search actions clipboard-text extension path path-tab
 
 .DEFAULT_GOAL := help
-.PHONY: help build app icon package dmg publish site page update-key certificate run install uninstall stop logs stats test bench snapshots lint format clean
+.PHONY: help build app icon package dmg publish site page update-key certificate run install uninstall stop logs latency stats test bench snapshots lint format clean
 
 help: ## List the targets
 	@awk 'BEGIN { FS = ":.*## " } /^[a-z-]+:.*## / { printf "  make %-11s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -176,6 +176,9 @@ stop: ## Quit the running app, dev or installed copy, and wait until it's gone
 
 logs: ## Stream the app's logs, including ⌘P and keystroke latencies
 	log stream --level debug --predicate 'subsystem == "dev.edoardo.pith"'
+
+latency: ## Record ⌘P, ⌘⇧V and keystroke latencies while you type Support/typing-list.txt, and summarize them
+	@/usr/bin/python3 -I Support/latency.py $(if $(SECONDS),--seconds $(SECONDS)) $(if $(FILE),--file $(FILE))
 
 stats: ## Memory footprint, CPU and thread count of the running app
 	@pid=$$(pgrep -f "$(PROCESS)" | head -1); [ -n "$$pid" ] || { echo "Pith isn't running"; exit 1; }; \

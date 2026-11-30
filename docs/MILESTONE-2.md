@@ -108,7 +108,8 @@ Status: **done**.
 
 ## 8. Performance pass
 
-Status: **in progress**. The targets are set (`FEATURES.md` §1, decision 83); next, the measuring tools (8.1).
+Status: **in progress**. The targets are set (`FEATURES.md` §1, decision 83) and the measuring tools built (8.1);
+the baseline's off-screen half is in (8.2), and its on-screen half needs Edoardo to type the list once.
 
 Goal: meet the `FEATURES.md` §1 targets on screen, and show how time and memory grow with the files and clips.
 
@@ -121,13 +122,28 @@ How each change is made (AGENTS.md, Performance):
 5. A trade-off (more memory for speed, a feature behaving differently) is Edoardo's call, recorded as a decision.
 
 The parts:
-- **8.1 Measuring tools:** todo.
-  - `make latency`: records the on-screen latencies while Edoardo types, then prints each one's median, 19 times in
-    20 and slowest, with the first after launch on its own.
-  - A fixed typing list (apps, files, `*.pdf`, a path with Tab, the clipboard), so runs compare.
-  - `make bench` runs over made-up files (10k, 50k, 100k, 250k, 500k) and clips (1k, 5k, 20k), and reports Pith's
-    work per keystroke and the memory per file and per clip.
-- **8.2 Baseline:** todo. Today's numbers with those tools, on the installed 0.4.0.
+- **8.1 Measuring tools:** done.
+  - `make latency` (`Support/latency.py`): records Pith's log while Edoardo types, saves it in `.build/latency/`,
+    then prints each latency's median, 19 times in 20 and slowest against the targets, with its delivery, update and
+    draw, and the first use after a launch on its own. A keystroke counts as the clipboard's after ⌘⇧V, the
+    launcher's after ⌘P. `make latency FILE=…` summarizes a recording again.
+  - `Support/typing-list.txt`: 20 launcher queries (126 keystrokes: apps, settings, words, `*.pdf`, paths with Tab,
+    one that finds nothing) and 20 ⌘⇧V, half with a short query.
+  - `make bench`'s `GrowthBenchmark`: the same 44 keystrokes over made-up homes of 10k–500k files, and 12 over 1k,
+    5k and 20k clips, 30 rounds after an uncounted warm-up. It splits the update (search, rows, tile) from drawing
+    the whole panel, and the keystrokes that resize the panel from the rest. With 10 rounds two runs disagreed by up
+    to 5 ms at 19 times in 20; with 30, by about 1.5 ms, and 0.2 ms at the median.
+- **8.2 Baseline:** in progress. Off screen (`GrowthBenchmark`, 2026-11-30):
+  - Files, the update: median 2.1 ms at 10k, 2.3 at 50k, 2.4 at 100k, 2.7 at 250k, 2.9 at 500k (50× the files, 1.4×
+    the time); 19 times in 20 6.3, 7.3, 6.7, 5.8 and 7.2 ms. So ≤ 16 ms at 500k and no jumps are met, ≤ 5 ms up to
+    100k is missed: the keystrokes that resize the panel (the list emptying or filling) take 7.6–8.9 ms 19 times in
+    20, the others 4.9–5.4 ms up to 250k.
+  - Drawing the whole panel: 3.7–3.9 ms at the median at every size (on screen, only what changed: 0.3 ms).
+  - The clipboard, the update: median 0.06–0.25 ms, 19 times in 20 0.5 ms at 1k and 5k clips, 1.3 ms at 20k.
+  - Memory: the file index 128–144 bytes a file (1.2 MB at 10k, 13 MB at 100k, 69 MB at 500k; the footprint
+    +88 MB at 500k). Short clips about 130 bytes each (+2.5 MB for 20k); `make bench`'s month of real-length clips,
+    6.9–9.4 MB for 5,000 (the footprint varies by a few MB between runs).
+  - On screen: todo, `make latency` on the installed 0.4.0.
 - **8.3 ⌘P:** todo. Measured so far: ~27 ms, nearly all "update"; 23 ms on the Stage build. Pith's part, filling
   the empty state and the rows, takes 0.3 ms off screen, so the rest is the window server.
   - Likely cause: the panel is resized on almost every show. It collapses when hidden and grows for the empty state,
@@ -139,6 +155,9 @@ The parts:
     AppKit has finished drawing the keystroke itself.
   - To try: time search versus waiting inside "update", and show the apps' results in the same turn, with the files
     merged right after.
+  - Off screen, a keystroke that empties or fills the list resizes the panel, and costs about 1 ms more at the median
+    and 3–4 ms more 19 times in 20 (8.2): the same resizing as ⌘P's. It may also make the panel jump while typing
+    `*.pdf`, if `*.p` matches nothing: to check on screen.
 - **8.5 Memory:** todo. List what the memory holds and what needs it, and check growth over a week: 48 MB after one
   use of 0.4.0, 63 MB after two days of the step 4 build, which milestone 3 put down to Quick Look's panel (decision
   72); to confirm.
