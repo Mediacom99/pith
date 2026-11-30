@@ -192,8 +192,8 @@ The parts:
   - To try: time search versus waiting inside "update", and show the apps' results in the same turn, with the files
     merged right after.
   - Off screen, a keystroke that empties or fills the list resizes the panel, and costs about 1 ms more at the median
-    and 3–4 ms more 19 times in 20 (8.2): the same resizing as ⌘P's. It may also make the panel jump while typing
-    `*.pdf`, if `*.p` matches nothing: to check on screen.
+    and 3–4 ms more 19 times in 20 (8.2): the same resizing as ⌘P's. Typing `*.pdf` emptied the list for four
+    keys and so resized it twice; since decision 85 the list stays and narrows instead.
 - **8.5 Memory:** todo. List what the memory holds and what needs it, and check growth over a week: 48 MB after one
   use of 0.4.0, 63 MB after two days of the step 4 build, which milestone 3 put down to Quick Look's panel (decision
   72); to confirm.

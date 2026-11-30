@@ -95,7 +95,8 @@ A key without ⌘, ⌥ or ⌃ that types (a letter, Space, ⌫) works only while
 - **Matching:** fuzzy, word by word: every word must match, in any order. For files, earlier words may also match a folder in the path, so `acme/deploy` or `acme deploy` find `deploy.sh` under `Acme`.
 - **By extension:** a word like `*.pdf` keeps only files with that extension. Alone, it lists them most recently
   modified first, and the tile says when the selected one was ("modified today at 12:48"); `budget *.pdf` searches
-  among them (decision 80).
+  among them (decision 80). The list narrows as the extension is typed: its last part may be unfinished, so `*.p`
+  keeps PDFs and PNGs and `*.jp` JPGs and JPEGs, and `*` or `*.` alone change nothing yet (decision 85).
 - **Paths:** a query that starts with `/` or `~/` completes like a terminal (§4.6).
 - **Ranking:** match quality, boosted by frequency + recency of what you pick. Learns over time.
 - **Calculator results** appear inline as the top row when the query parses as an expression (§6).

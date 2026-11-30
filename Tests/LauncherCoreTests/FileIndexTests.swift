@@ -330,7 +330,8 @@ struct FileIndexTests {
 
     /// `*.pdf` keeps only files with that extension, in any case (decision 80). Alone, newest first; with other
     /// words, ranked by them; two extensions take either. A folder named like one, or a name that's only the
-    /// extension, doesn't count.
+    /// extension, doesn't count. Typed a key at a time, it narrows: `*.p` takes every extension that starts with p,
+    /// and `*` or `*.` alone change nothing (decision 85).
     @Test func anExtensionKeepsItsFilesNewestFirst() {
         var files = index(["/f/Old Budget.pdf", "/f/Report.PDF", "/f/budget.txt", "/f/.pdf", "/f/Shots/Logo.png"])
         files.insert("/f/Archive.pdf", isFolder: true)
@@ -349,8 +350,23 @@ struct FileIndexTests {
             files.search("*.png *.pdf", limit: 10).map(\.path) == [
                 "/f/Report.PDF", "/f/Shots/Logo.png", "/f/Old Budget.pdf",
             ])
-        #expect(files.search("*.pd", limit: 10).isEmpty, "the whole extension, as in a terminal")
-        #expect(files.search("*.", limit: 10).isEmpty)
+        #expect(files.search("*.pd", limit: 10).map(\.path) == ["/f/Report.PDF", "/f/Old Budget.pdf"])
+        #expect(
+            files.search("*.p", limit: 10).map(\.path) == ["/f/Report.PDF", "/f/Shots/Logo.png", "/f/Old Budget.pdf"])
+        #expect(files.search("*.pdfx", limit: 10).isEmpty, "longer than the file's extension")
+        for partial in ["budget *", "budget *."] {
+            #expect(files.search(partial, limit: 10).map(\.path) == files.search("budget", limit: 10).map(\.path))
+        }
+        #expect(files.search("*.", limit: 10).isEmpty, "nothing to match yet")
+
+        // A two-part extension is whole but for its last part.
+        let archives = index(["/f/logs.tar.gz", "/f/tar.gz", "/f/notes.txt"])
+        for typed in ["*.tar.gz", "*.tar.g", "*.tar.", "*.TAR.GZ"] {
+            #expect(archives.search(typed, limit: 10).map(\.path) == ["/f/logs.tar.gz"], "\(typed)")
+        }
+        #expect(Set(archives.search("*.gz", limit: 10).map(\.path)) == ["/f/logs.tar.gz", "/f/tar.gz"])
+        #expect(archives.search("*.tar", limit: 10).isEmpty, "the parts before the last are whole")
+        #expect(archives.search("*.ar.gz", limit: 10).isEmpty)
         #expect(
             SearchIndex(items: [Item(name: "PDF Expert", appAt: URL(filePath: "/Applications/PDF Expert.app"))])
                 .search("*.pdf", limit: 10).isEmpty, "apps never match an extension")
