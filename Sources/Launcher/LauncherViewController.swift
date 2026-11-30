@@ -393,7 +393,8 @@ final class LauncherViewController: NSViewController {
                     ?? min(keep.position, max(0, rows.count - 1))
             }
             update(rows, selecting: selection, keystroke: keystroke)
-        } else if query.allSatisfy(\.isWhitespace) {
+        } else if query.allSatisfy({ $0.isWhitespace || $0 == "*" || $0 == "." }) {
+            // Nothing to match yet, as when `*.pdf` is being typed: the empty state stays (decision 85).
             modifiedTimes = [:]
             let (rows, selection) = emptyStateRows()
             update(rows, selecting: selection, keystroke: keystroke)

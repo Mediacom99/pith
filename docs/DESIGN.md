@@ -36,6 +36,8 @@ colors:
   web-key-dark: "#2A2A2A"
   web-key-edge-light: "rgba(0, 0, 0, 0.13)"
   web-key-edge-dark: "rgba(255, 255, 255, 0.10)"
+  web-key-down-light: "#EBEBEB"
+  web-key-down-dark: "#1C1C1C"
   web-ghost-edge-light: "rgba(0, 0, 0, 0.09)"
   web-ghost-edge-dark: "rgba(255, 255, 255, 0.07)"
   web-action-light: "#1C1C1C"
@@ -272,7 +274,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Pith
-Colors: window-background-light #FFFFFF, window-background-dark #1E1E1E, label-light rgba(0, 0, 0, 0.85), label-dark rgba(255, 255, 255, 0.85), quiet-light #666666, quiet-dark #A1A1A1, key-light #3C3C3C, key-dark #D6D6D6 (+36 more in the frontmatter)
+Colors: window-background-light #FFFFFF, window-background-dark #1E1E1E, label-light rgba(0, 0, 0, 0.85), label-dark rgba(255, 255, 255, 0.85), quiet-light #666666, quiet-dark #A1A1A1, key-light #3C3C3C, key-dark #D6D6D6 (+38 more in the frontmatter)
 Fonts: SF Pro (search, tile-name, row-title, key-primary, key-secondary, return-mark, detail, tag, key-cap, preview-rich, web-display, web-headline, web-feature-headline, web-title, web-lede, web-body, web-note, web-button, web-key-cap); SF Mono (preview-plain); ui-monospace (...
 Spacing: key-cap-gap 4pt, label-gap 6pt, list-bottom 6pt, tile-margin 8pt, key-words-gap 8pt, key-line-gap 8pt, preview-gap 8pt, grid-inner 10pt, tile-icon-gap 14pt, tile-padding 16pt (+7 more in the frontmatter)
 Radius: panel 14pt, tile 10pt, row 7pt, key-cap 5pt, preview-image 6pt, thumbnail 4pt, web-surface 14px, web-button 10px, web-key-cap 7px

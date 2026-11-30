@@ -356,11 +356,22 @@ public struct FileIndex: Sendable {
         return top.items
     }
 
-    /// Whether a folded name ends in a dot and one of the folded `extensions`, with something before the dot.
+    /// Whether a folded name ends in one of the folded `extensions`, after a dot with something before it, with only
+    /// the extension's last part possibly unfinished: `pd` takes `report.pdf`, `tar.g` takes `logs.tar.gz`, `tar`
+    /// doesn't (decisions 80, 85).
     static func hasExtension(_ name: UnsafeBufferPointer<UInt8>, _ extensions: [[UInt8]]) -> Bool {
-        extensions.contains { ext in
-            name.count > ext.count + 1 && name[name.count - ext.count - 1] == UInt8(ascii: ".")
-                && name[(name.count - ext.count)...].elementsEqual(ext)
+        let dotByte = UInt8(ascii: ".")
+        guard let dot = name.lastIndex(of: dotByte), dot > 0 else { return false }
+        let own = name[(dot + 1)...]
+        return extensions.contains { ext in
+            let split = ext.lastIndex(of: dotByte)
+            guard own.starts(with: split.map { ext[($0 + 1)...] } ?? ext[...]) else { return false }
+            guard let split else { return true }
+            // The parts before the last are whole, after a dot with something before it.
+            let head = ext[..<split]
+            let before = name[..<dot]
+            return before.count > head.count + 1 && before[before.endIndex - head.count - 1] == dotByte
+                && before.suffix(head.count).elementsEqual(head)
         }
     }
 

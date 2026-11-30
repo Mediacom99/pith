@@ -695,6 +695,20 @@ struct LauncherPanelTests {
         await type("budget *.pdf", in: panel)
         #expect(names(panel.launcher.rows) == ["Old Budget.pdf"])
         #expect(!panel.launcher.tile.content.kind.contains("modified"), "ranked by name")
+
+        // Typed a key at a time, the list never empties (decision 85): `*` and `*.` keep what's shown.
+        await type("", in: panel)
+        let empty = names(panel.launcher.rows)
+        for partial in ["*", "*."] {
+            await type(partial, in: panel)
+            #expect(names(panel.launcher.rows) == empty, "\(partial) keeps the empty state")
+        }
+        await type("*.p", in: panel)
+        #expect(names(panel.launcher.rows) == ["New Report.pdf", "Old Budget.pdf"])
+        for partial in ["budget", "budget *", "budget *.", "budget *.p", "budget *.pd"] {
+            await type(partial, in: panel)
+            #expect(names(panel.launcher.rows) == ["Old Budget.pdf"], "\(partial)")
+        }
     }
 
     /// A path lists what's in its folder, narrowed as it's typed; Tab fills in the selected name, and a folder's

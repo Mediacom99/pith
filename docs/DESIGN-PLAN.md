@@ -93,8 +93,13 @@ Website section. The direction contract is in `.impeccable/surfaces/site-index-h
   `config.toml` beside every setting, its default and what it does, each lighting the other (the file stays pinned
   and scrolls inside itself); Edoardo's why; setting it up (the Terminal line, then the installer's four steps), how a
   setting changes and how updates arrive; and a closing ⌘P with the Terminal line.
-- **Motion** (decision 53), in the keys only: presses, a one-time hero tour, chords, a retyped config value; the
-  snapshots change in one frame, and Reduce Motion plays nothing by itself. Checked by impeccable's motion review.
+- **Motion** (decision 53), in the keys only, reworked 2026-11-30 after Edoardo found it all wrong: a press drops 2 px
+  and sinks a shade instead of flashing the action color; every key keeps one pace, about 70 words a minute, with
+  chords pressed and released as hands do; each typed key gets its own snapshot (`t`, `te`; `budget *` to
+  `budget *.pdf`, decision 85), decoded ahead so no frame is empty; rows play once in view and replay from their
+  heading's keys; the drawn keyboard explains on pointing and plays on pressing. The snapshots change in one frame,
+  and Reduce Motion plays nothing by itself. Checked by impeccable's motion review over real-time captures, two
+  rounds; Copy's width and the tour's last line were fixed after the second.
 - **Web-only additions to Stage**, in `DESIGN.md`'s Website section: a page ground (#ECECEC light, #141414 dark),
   the main action (Copy, Install) in the label color, and key caps at web sizes (7 px corners); no accent, no fades.
 - **0.4.0 (milestone 4):** the launcher row names System Settings, and its shot is `mixed` (`cal`: apps, files, a

@@ -4,8 +4,9 @@
 /// name or a folder above it, so "acme deploy" finds deploy.sh in ~/Projects/Acme, while "acme" alone still finds only
 /// what's named acme. `~` and `.` are skipped, so a path like `~/Downloads/contr` works too.
 ///
-/// A word like `*.pdf` asks for an extension instead (decision 80): only files with it match, and with nothing else
-/// typed they come newest first.
+/// A word like `*.pdf` asks for an extension instead (decision 80): only files whose extension starts with it match
+/// (decision 85), and with nothing else typed they come newest first. `*` and `*.`, an extension not typed yet, are
+/// skipped, so typing one narrows the list a key at a time instead of emptying it.
 struct QueryTerms {
     /// Every word, as typed.
     let words: [String]
@@ -15,7 +16,7 @@ struct QueryTerms {
     let nameWords: [String]
 
     init(_ query: String) {
-        words = query.split { $0.isWhitespace || $0 == "/" }.map(String.init).filter { $0 != "~" && $0 != "." }
+        words = query.split { $0.isWhitespace || $0 == "/" }.map(String.init).filter { !Self.skipped.contains($0) }
         var extensions: [String] = []
         var nameWords: [String] = []
         for word in words {
@@ -28,6 +29,9 @@ struct QueryTerms {
         self.extensions = extensions
         self.nameWords = nameWords
     }
+
+    /// Words that match nothing yet: a path's `~` and `.`, and an extension not typed yet.
+    static let skipped: Set<String> = ["~", ".", "*", "*."]
 
     var isEmpty: Bool { words.isEmpty }
 
