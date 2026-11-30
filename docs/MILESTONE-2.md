@@ -108,8 +108,9 @@ Status: **done**.
 
 ## 8. Performance pass
 
-Status: **in progress**. The targets are set (`FEATURES.md` §1, decision 83), the measuring tools built (8.1) and the
-baseline measured (8.2): on screen, all four latencies miss their targets. Next: 8.3.
+Status: **in progress**. The targets are set (`FEATURES.md` §1, decision 83), the measuring tools built (8.1, with
+the typist, decision 84) and the baseline measured (8.2): on screen, all four latencies miss their targets. Next: the
+typist's baseline, then 8.3.
 
 Goal: meet the `FEATURES.md` §1 targets on screen, and show how time and memory grow with the files and clips.
 
@@ -133,6 +134,12 @@ The parts:
     5k and 20k clips, 30 rounds after an uncounted warm-up. It splits the update (search, rows, tile) from drawing
     the whole panel, and the keystrokes that resize the panel from the rest. With 10 rounds two runs disagreed by up
     to 5 ms at 19 times in 20; with 30, by about 1.5 ms, and 0.2 ms at the median.
+  - The typist (`Sources/Typist/`, decision 84): `make latency AUTO=1` has it type the list into the running Pith,
+    once at 52 words a minute (a key every 231 ms, held 116 ms) and once at 100 (every 120 ms, held 104 ms), into one
+    recording each, summarized apart. It posts key presses where a keyboard's enter, with the keys of the layout in
+    use; before every key it asks the window server whether Pith's panel is up, and stops if it isn't or the mouse
+    moves. `typist --check` lists the keys each line presses, pressing none. About 3 minutes; it needs Accessibility
+    access for the terminal app it runs in.
 - **8.2 Baseline:** done. Off screen (`GrowthBenchmark`, 2026-11-30):
   - Files, the update: median 2.1 ms at 10k, 2.3 at 50k, 2.4 at 100k, 2.7 at 250k, 2.9 at 500k (50× the files, 1.4×
     the time); 19 times in 20 6.3, 7.3, 6.7, 5.8 and 7.2 ms. So ≤ 16 ms at 500k and no jumps are met, ≤ 5 ms up to
@@ -143,8 +150,9 @@ The parts:
   - Memory: the file index 128–144 bytes a file (1.2 MB at 10k, 13 MB at 100k, 69 MB at 500k; the footprint
     +88 MB at 500k). Short clips about 130 bytes each (+2.5 MB for 20k); `make bench`'s month of real-length clips,
     6.9–9.4 MB for 5,000 (the footprint varies by a few MB between runs).
-  - On screen (`make latency`, 2026-11-30): the installed 0.4.0 and the real index, Edoardo typing the list once, on
-    an external display at 60 Hz, where a frame is 16.7 ms. Median and 19 times in 20, against the targets:
+  - On screen (`make latency`, 2026-11-30): the installed 0.4.0 and the real index, Edoardo typing the list once (the
+    first key 0.41 s after the panel opens, then one every 0.15 s, at the median), on an external display at 60 Hz,
+    where a frame is 16.7 ms. Median and 19 times in 20, against the targets:
     - ⌘P → panel drawn (20): 22.6 ms and 26.2 ms (16, 33): the median is missed. The update is 21.7 ms of it.
     - ⌘⇧V → panel drawn (21): 26.6 ms and 28.1 ms: the median is missed. The update 22.7 ms, the draw 3.4 ms.
     - Keystroke, launcher (126): 11.3 ms and 27.5 ms (8, 16): both missed. Delivery 3.2 / 18.4 ms, update 5.3 /
@@ -154,7 +162,7 @@ The parts:
     - Keys typed in the first 0.6 s after the panel opens wait about a frame before Pith's code sees them: 48 of 51
       have over 8 ms of delivery, 15 ms at the median. After 0.6 s the median is 2.1 ms, and 17 of 95 are over 8 ms.
       That's most of both keystroke tails, and the clipboard's median, whose short queries are typed right after ⌘⇧V.
-    - How much two runs differ isn't known yet: the next run, before 8.3's first change, tells.
+    - By the typist: todo. Two runs on the same build give the baseline at each pace, and how much runs differ.
 - **8.3 ⌘P and ⌘⇧V:** todo. Measured (8.2): ⌘P 22.6 ms at the median, 21.7 ms of it the update, which ranges from
   14.7 to 28.7 ms. Pith's part, filling the empty state and the rows, takes 0.3 ms off screen, so the rest is the
   window server. ⌘⇧V goes through the same code (`present`) and takes as long, so a fix should serve both.

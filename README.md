@@ -308,8 +308,9 @@ brackets; and the app's own work, which has to stay small as the number of files
   on it, and average 20–50 rounds after a warm-up. The launcher's run over the Mac's installed apps and its real home
   folder with the default rules. The clipboard's run over a generated month: 5,000 clips, mostly short texts, some
   long, a few at the 4,096-character cap, and 312 screenshots stored as files with their thumbnails.
-- **On screen** (`make latency`): Pith logs the time from the hotkey or key press to the panel drawn, while someone
-  types a fixed list: 20 searches and 20 clipboard openings.
+- **On screen** (`make latency`): Pith logs the time from the hotkey or key press to the panel drawn, while a fixed
+  list is typed: 20 searches and 20 clipboard openings. The numbers above were typed by hand; from now on a small
+  tool types the list, at 52 words a minute (an average person) and at 100 (a fast typist), so runs compare.
 - **Memory, CPU and threads** (`footprint` every 2 s, `heap` after each step, `top`): the installed app right after
   launch, then after each use in turn, 20 s apart. At launch 22.5 MB of the 43 MB is the heap and 5.8 MB the icon
   bitmaps. Quick Look runs inside Pith: its first preview adds 6 MB of heap that stays, and a long PDF scrolled in it

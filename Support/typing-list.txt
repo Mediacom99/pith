@@ -1,5 +1,6 @@
 The typing list: the same keys on every run, so runs compare (FEATURES.md §1, decision 83).
 Type at your usual speed. Press esc after each line, never return. ⇥ is the Tab key.
+`make latency AUTO=1` has the typist type it, at 52 and at 100 words a minute (decision 84).
 
 Launcher, 20 times: ⌘P, type the line, esc.
    1  safari

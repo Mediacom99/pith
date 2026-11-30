@@ -17,7 +17,7 @@ A minimal, keyboard-only macOS launcher + clipboard manager. Native Swift + AppK
 
 Each target says what it measures, how often it has to hold, and why (decision 83).
 
-**On screen** (`make logs`): from macOS receiving the key to Pith's frame drawn, which the screen then shows at its
+**On screen** (`make latency`): from macOS receiving the key to Pith's frame drawn, which the screen then shows at its
 next refresh.
 
 | | Median | 19 times in 20 |
@@ -51,8 +51,9 @@ one Mac says nothing about a bigger home folder, so the README and the site show
 **Idle:** 0.0 % CPU over a minute with the panel closed. Nothing polls but the clipboard's change check (§5).
 
 **Measured on** the maintainer's Mac (MacBook Pro, Apple M4 Pro, 24 GB) with the installed release build and its
-real index (about 35,700 files and 110 apps), after it has run a minute: 100 keystrokes from a fixed typing list and
-20 presses of each hotkey. The first use after launch is reported on its own. The README and the site claim only
+real index (about 35,700 files and 110 apps), after it has run a minute. The typist types a fixed list (20 searches
+of 126 keystrokes, 20 clipboard openings), once at 52 words a minute, an average person's pace, and once at 100, a fast
+typist's, and the targets hold at both (decision 84). The first use after launch is reported on its own. The README and the site claim only
 what's measured, with these conditions.
 
 ---
