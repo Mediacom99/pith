@@ -319,7 +319,7 @@ The panel has no brand or accent color. The role of "primary" is held by the lab
 
 **The Meaning-Only Rule.** Red appears only for a second ⏎ that destroys, and orange only for a setup problem you fix with ⏎. A new hue needs a new meaning first.
 
-**The Fill-Is-Not-Enough Rule.** A low-contrast fill never carries state alone: the selected row ends in ↩ and the tile names the item.
+**The Fill-Is-Not-Enough Rule.** A low-contrast fill never carries state alone: the selected row ends in ↩ and the tile names the item. A row that ⏎ does nothing on (a folder that doesn't exist) ends in nothing, and its tile has no keys.
 
 ## Typography
 
@@ -388,8 +388,12 @@ Continuous (squircle) corners on the panel and tile, nested by size: panel 14 pt
 What ⏎ acts on, always visible when there are results.
 - **Shape:** 92 pt high, 10 pt corners, Tile Fill, no border.
 - **Content:** a 48 pt icon; the name (Tile Name); the folder (Detail); the kind with when it was last opened ("PDF document · opened today at 14:05", "Application · running") (Detail). Lines that are empty are left out and the rest re-centered.
+- **The kind line's date:** when it was last opened, except in a list ordered by another date: `*.pdf` alone lists files newest first, so their tile says "PDF document · modified today at 12:48".
+- **A folder in a path** (`~/Documents/ac`): the kind line says what Tab does, "Folder · ⇥ shows what's inside", with the key as configured; not in ⌘K, where Tab does nothing.
+- **Settings pages:** the page's own icon (or its type's, for Battery), its name, "System Settings" as the folder line, and the kind line only once it was opened ("opened yesterday"). "Open" is the only key.
 - **Commands:** their SF Symbol at 48 pt in quiet gray, "Pith command" as the folder line, and "Run" as the only key.
 - **Config problem:** the orange triangle, "Config problem, line 3" as the name, "Unknown setting "theme"" as the folder line, `~/.config/pith/config.toml` as the kind line, and "Open Config" as the only key.
+- **A folder that can't be listed:** its name in the sentence ("~/Documnts doesn't exist", "~/notes.md isn't a folder", "Pith can't read ~/Library/Mail") and what to do about it on the folder line ("Check its name, or let ⇥ fill names in", "Delete the last / to find it"). Only a folder macOS keeps private has a key, "Open Settings", with the orange triangle and "System Settings, Privacy & Security, Full Disk Access" on the kind line; the others have `questionmark.folder` or `lock` in quiet gray and no key.
 - **⌘K and Open With…:** the item stays; the first key becomes the selected action ("Reveal in Finder") or "Open in Preview", and the second becomes "Back esc".
 
 ### Clipboard tile
@@ -408,7 +412,8 @@ The tile in the clipboard: 188 pt, the preview of what ⏎ will paste ("Paste", 
 - **Second key:** "Actions ⌘ K" for items, "Back esc" one level down, "Cancel esc" while a second ⏎ is waiting; Key Secondary in quiet gray. Commands and problems have no second key.
 
 ### Rows
-- **Style:** 32 pt, one line: a 20 pt icon, the name (Row Title), the folder (Detail, quiet gray). A running app ends in "running" (Tag).
+- **Style:** 32 pt, one line: a 20 pt icon, the name (Row Title), the folder (Detail, quiet gray). A running app ends in "running" (Tag). A settings page shows "System Settings" where a file shows its folder.
+- **Paths:** a folder's contents, typed as `~/Documents/ac`, show the name alone: the folder is in the query, so repeating it on every row says nothing. A folder that can't be listed is one row in its place, its sentence from the tile.
 - **Selected:** a Selection Fill rounded rectangle (7 pt corners) inset 8 pt from the panel's sides, and ↩ at its end in Return Mark. It is drawn by the row view, never emphasized, so text keeps its colors.
 - **Force Quit confirmation:** after the first ⏎ the row reads "Press ⏎ again to force quit Finder", its text, symbol and ↩ in Danger Red on Danger Fill, and the tile's first key turns red. ⎋, typing or moving the selection puts it back.
 - **Config problem:** first in the empty state, "Config problem, line 3: unknown setting "theme"", with the orange triangle as its icon. ⏎ opens the config file. Each says what's wrong and what Pith does meanwhile when that isn't obvious ("…, so every setting is at its default", "…is taken by another app, so it's still "cmd+p"").
@@ -424,6 +429,7 @@ The tile in the clipboard: 188 pt, the preview of what ⏎ will paste ("Paste", 
   - Problems: `exclamationmark.triangle`, in Warning Orange.
   - Clip actions: `arrow.down.doc` (Paste), `doc.on.doc` (Copy to Clipboard), `textformat` (Paste as Plain Text), `arrow.up.forward.app` (Open in …), `folder` (Reveal in Finder), `square.and.arrow.down` (Save as File), `pin` and `pin.slash` (Pin, Unpin), `trash` (Delete).
   - The clipboard: `doc.on.clipboard` in place of the magnifier and on the empty tile, `pause.circle` for recording paused.
+  - A folder that can't be listed: `questionmark.folder` (it doesn't exist, or it's a file), `lock` (its permissions), the orange triangle when macOS keeps it private.
   - Search: `magnifyingglass`, 16 pt, quiet gray.
 
 ### Planned surfaces

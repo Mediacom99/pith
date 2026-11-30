@@ -84,6 +84,11 @@ supersede an earlier one.
 | 75 | 2026-11-26 | Changes go one way: a feature branch or the milestone branch → `staging` → `main`, the release branch, each through a pull request, and releases are published from `main` only. Claude takes a change up to `staging` on its own: once `make lint test` passes, it pushes the branch, opens the pull request into `staging` and merges it (`gh pr merge --admin`), then says so. From `staging` into `main` it asks Edoardo first, every time, and merges only on a yes. This changes decision 68 for `staging`. | `main` is what people get, so Edoardo decides what reaches it; `staging` gathers the work before that, and waiting on Edoardo there only held changes back. Publishing from the milestone branch had let 0.3.13 ship before reaching `staging` or `main`. | Edoardo |
 | 76 | 2026-11-26 | A clipboard limit (`max_size_gb`, `max_age_days`) that would keep more applies at once; one that would drop clips applies only after it has stayed set for a minute, with whatever the setting is then. | An editor that saves as you type (TextEdit, or VS Code and Zed with autosave) can save `max_age_days = 3` on the way from 30 to 365: a valid value, which pruned every unpinned clip older than 3 days, for good. A minute lets the edit finish; a stricter limit someone means still applies on its own, without a relaunch. | Edoardo |
 | 77 | 2026-11-27 | Milestone 3's performance step closes with Pith's memory after use over the 50 MB target, as decision 72 left it: 53 MB after searching and pasting, 63–90 MB after Quick Look. Every other target is met: ⌘P and ⌘⇧V in one frame, keystrokes well under 5 ms, 0 % CPU idle. The target stays in FEATURES §1 for later work. | What's over is the panel's surfaces, kept for a one-frame ⌘P, and the system's Quick Look panel, which Edoardo kept (decision 72); nothing left to try lowers it without changing one of them. | Edoardo |
+| 78 | 2026-11-27 | Milestone 4 is better search in the launcher (`docs/MILESTONE-4.md`): System Settings pages, search by extension, paths with completion, and `[open_with]` lists. The calculator moves to milestone 5. | Edoardo wants these before the calculator. | Edoardo |
+| 79 | 2026-11-27 | System Settings' main pages are launcher results, read at launch from macOS's own list of settings extensions: each with its name in the Mac's language, its icon, and a link that opens it. They follow the installed macOS with nothing to keep up to date. Pages within pages (Privacy & Security → Camera, Accessibility → Zoom) aren't listed for now. | macOS has no public list of those: System Settings' AppleScript lists them but has to launch it, needs Automation access and is unreliable on recent macOS, and Shortcuts' lists are in a private format without the links. They'd be a hand-kept list that a macOS update can break. Edoardo: start with the main pages and see. Found while building it: System Settings' own search reads `.searchTerms` files in each page's bundle, which name its sections and the anchors that open them (`Privacy_Camera`), in every language; a private format, and Accessibility's alone lists 342 settings, but a way to the deeper pages later. | Edoardo |
+| 80 | 2026-11-27 | A query word like `*.pdf` keeps only files with that extension. Alone, it lists them most recently changed first; with other words (`budget *.pdf`), it narrows their search, ranked as usual. | Requested by Edoardo. Newest first puts the PDF just downloaded on top. | Edoardo |
+| 81 | 2026-11-27 | A query that starts with `/` or `~/` is a path, as in a terminal: the list shows what's in the folder typed so far, narrowed to the names that start with the last part (ignoring case), and Tab (`[keys] complete`) fills in the selected name, a folder with `/` after it. It reads the disk, off the main thread, anywhere rather than only the indexed folders; hidden names show once the last part starts with a dot. It replaces the path words of decision 23 for those queries; `acme deploy` keeps them. | Requested by Edoardo, to complete paths as in the terminal. | Edoardo |
+| 82 | 2026-11-27 | `[open_with]` also takes an app with a list of extensions or types, `"Visual Studio Code" = ["md", "txt", "json"]`, beside the one-line form `md = "Visual Studio Code"`. Pith checks only that the app exists, never that it finds such files. Open Config follows `[open_with]` too, by `toml`, before the default editor. | Requested by Edoardo: one line for an app's many extensions, and Open Config ignored `toml = "TextEdit"`. | Edoardo |
 
 ## Principles
 
@@ -98,14 +103,17 @@ supersede an earlier one.
 ```
 Sources/
   LauncherCore/            pure Swift, no AppKit, unit-tested
-    Item.swift             Item (an app, file, folder or Command) with a stable id; Command (Clipboard History, Pause and
-                           Resume Recording, Clear Clipboard History, Update Pith, Check for Updates, Open and Reload
-                           Config, Quit) and its aliases
+    Item.swift             Item (an app, file, folder, settings page or Command) with a stable id; Command (Clipboard
+                           History, Pause and Resume Recording, Clear Clipboard History, Update Pith, Check for
+                           Updates, Open and Reload Config, Quit) and its aliases
     SearchKey.swift        text → lowercased, diacritic-folded UTF-8 + per-byte bonus + 64-bit byte mask
     KeyStore.swift         many search keys in four flat buffers (for the file index)
     FuzzyMatcher.swift     query × key → score (fzf v2-style dynamic programming)
-    QueryTerms.swift       a query split into words, at spaces and `/`, each matched on its own
-    SearchIndex.swift      apps and commands + keys + id lookup; scored search with boosts
+    QueryTerms.swift       a query split into words, at spaces and `/`, each matched on its own; `*.pdf` extensions
+    PathQuery.swift        a query that's a path (`/`, `~/`); FolderListing, a folder read once and narrowed by prefix
+    SearchIndex.swift      apps, settings pages and commands + keys + id lookup; scored search with boosts
+    SettingsScanner.swift  System Settings' pages from its extensions: its sidebar's and General's, named in the
+                           Mac's language
     FileIndex.swift        files and folders as a tree in flat arrays, O(1) path lookup, parallel top-k search
     FileScanner.swift      fts walk of the configured folders; IgnoreRules; FileRules
     FileSearchEngine.swift owns the FileIndex on a serial queue: rebuilds, FSEvents patches, searches
@@ -217,7 +225,9 @@ app alphabetically. As with ⌘Tab, the first one is the app you were in and the
 
 **Typing.** Each keystroke runs `SearchIndex.search` over the apps synchronously on the main thread (microseconds), and
 the file search on the file engine's queue; both land in one ranked list (decision 19), and a newer keystroke drops an
-older search's files. The match score is boosted by the history: frecency, counting opens weighted by age (Firefox-style buckets), turns into up to +48
+older search's files. A query that starts with `/` or `~/` is a path instead (decision 81): its folder is read once on
+a worker (`FolderListing`), kept until the panel closes, and each keystroke after that narrows it on the main thread
+by prefix, in microseconds. The match score is boosted by the history: frecency, counting opens weighted by age (Firefox-style buckets), turns into up to +48
 points on a log scale. The table reloads only when the rows changed, and its rows show bitmaps that are already
 rendered. The panel is just the search bar while there's nothing to list, so it resizes only on that change. The
 search field has its own field editor with inline predictions, Writing Tools, autocompletion, spell and grammar
@@ -226,7 +236,7 @@ box. The keystroke latency goes to the `perf` log, split into delivery (key pres
 
 **Keys.** Every key press reaches the panel's `sendEvent` (or `performKeyEquivalent`, for chords) before the field
 editor, and one lookup turns it into what `[keys]` says it does (decision 55): `back` and `open` first, then `up`,
-`down`, `actions`, `preview` and `to_launcher`, with `run_actions` ahead of them all in a ⌘K list. Letters and
+`down`, `actions`, `preview`, `to_launcher` and `complete`, with `run_actions` ahead of them all in a ⌘K list. Letters and
 punctuation match by the character they type in the current layout (with ⌘ alone applied, as menus do), other keys by
 position. A key that types acts only on an empty field and otherwise goes on to it; an input method that is composing
 text keeps every key. A ⏎ or ⎋ that isn't a panel key does nothing rather than end the field's editing. ⌘X/C/V/A/Z
@@ -274,6 +284,11 @@ At idle, one thing is scheduled: the clipboard's change-count check every 0.5 s,
   name or a folder above it, at half weight. Folder scores are computed once per search, in one pass down the tree
   (parents always come before children), so a path word costs one score per folder rather than per file. `~` and `.`
   are skipped, so `~/Projects/acme/deploy` works.
+- Extensions (decision 80): a word like `*.pdf` isn't matched fuzzily. It keeps the files whose folded name ends in
+  `.pdf` (any of them, when there are several), and apps, commands and settings pages never match it. With other words
+  they rank as usual; alone, the files come newest first. The index keeps each entry's modification time for that, 4
+  bytes in seconds since 2001, read by the scan (which `stat`s each entry: about 3 % slower) and kept fresh by the
+  FSEvents `lstat`.
 - Ranking: match score plus the history boost, then shorter name, then alphabetical. The boost is
   `min(48, 12 · log2(1 + frecency / 100))`: one open today is worth +12, a daily habit tops out at +48 (about three
   well-placed characters), so habits reorder close matches without burying a clearly better one.
@@ -336,13 +351,14 @@ is in `docs/snapshots/` (`make snapshots`).
 | Position | On the screen under the mouse pointer, which is how "the active screen" is defined. The expanded panel would be centered, and the search bar is its top edge. | Claude |
 | Grid | The bar and the rows share one: icons start 18 pt from the panel's side (10 pt inside the selection), and the magnifying glass is centered on their column. Names and the query start at 48 pt. | Claude |
 | Type | Search field 20 pt with a "Search" placeholder ("Filter actions", "Filter apps" in ⌘K). Rows 14 pt with 20 pt icons, the folder after the name at 12 pt. The tile: name 19 pt semibold, folder and kind 12 pt. Names and folders cut in the middle. | Claude |
-| Tile | Under the bar, 92 pt, 10 pt corners, a faint fill (black 3.5 % light, white 4.5 % dark). It shows what ⏎ acts on: a 48 pt icon, the name, the folder, and the kind with when it was last opened ("PDF document · opened today at 14:05") or "running". In ⌘K and Open With… the item stays on it. On the right, two keys as words with key caps: what ⏎ does in bold (Open, the selected action, Open in Preview, Open Config, Run), then "Actions ⌘K", or "Back esc" one level down. Key caps are the selection's fill with their glyph in the Key color, the same as the row's ↩ (8.8:1 light, 7.4:1 dark on the cap). | Claude |
+| Tile | Under the bar, 92 pt, 10 pt corners, a faint fill (black 3.5 % light, white 4.5 % dark). It shows what ⏎ acts on: a 48 pt icon, the name, the folder, and the kind with when it was last opened ("PDF document · opened today at 14:05") or "running"; in a list ordered by date (`*.pdf` alone), when it was modified instead, and for a folder in a path, "⇥ shows what's inside". A settings page has "System Settings" for its folder and no kind, only when it was opened. In ⌘K and Open With… the item stays on it. On the right, two keys as words with key caps: what ⏎ does in bold (Open, the selected action, Open in Preview, Open Config, Run), then "Actions ⌘K", or "Back esc" one level down. Key caps are the selection's fill with their glyph in the Key color, the same as the row's ↩ (8.8:1 light, 7.4:1 dark on the cap). | Claude |
 | Selection | A quiet rounded rectangle (7 pt corners, black 7 % light, white 10 % dark), inset 8 pt from the panel's sides, drawn by our row view on a plain table. The fill alone is 1.2:1 and 1.4:1, so the selected row also ends in ↩ in the Key color (#3C3C3C light, #D6D6D6 dark: 9.4:1 and 8.4:1) and the tile names the item (decision 27). Scrollers are always overlay. | Claude |
 | Quiet gray | Folders, kinds, "running", the second key's words and symbols: #666666 light, #A1A1A1 dark, opaque. 4.9:1 and 4.75:1 on the selection, its darkest background. | Claude |
 | Color for meaning | Force Quit waiting for its second ⏎: red text and symbol (#D70015 light, #FF6961 dark) on a faint red row, and the tile's key in red. A config problem: its symbol in orange (#C93400 light, #FF9F0A dark; the system orange is 2.2:1 on white). No accent color anywhere. | Claude |
 | Running indicator | "running" after the name, in the quiet gray; on the tile, "Application · running". | Claude |
 | Commands, actions, problems | SF Symbols in the quiet gray in place of an icon: gearshape, arrow.clockwise, power for commands; arrow.up.forward.app, folder, link, square.grid.2x2, terminal, doc.on.doc, doc.zipper, trash, xmark.circle, xmark.octagon for actions; exclamationmark.triangle for problems. A problem row reads "Config problem, line N: …"; on the tile, "Config problem, line N" over the problem, capitalized unless it starts with a setting's name. A file that isn't valid TOML adds "so the settings stay as they were", or at launch "so every setting is at its default and no clipboard history is dropped". Commands say "Pith command" on the tile. | Claude |
 | ⌘K | Sublists replace the list in place; the item stays on the tile. ⎋ steps back one level as it was; ⌘K goes back to the search. Each action row ends in its shortcut ("⌘Q"…"⌘U", decision 43) in the quiet gray, as menus show theirs, before the ↩ on the selected row. | Claude |
+| Paths | A folder's contents show the name alone: the folder is in the query. A folder that can't be listed is one row and the tile in its place: "~/Documnts doesn't exist" or "~/notes.md isn't a folder" (`questionmark.folder`), "Pith can't read ~/x" (`lock`), in the quiet gray with no key and no ↩, since ⏎ does nothing; or, when macOS keeps it private, the orange triangle and "Open Settings" for Full Disk Access. Picked by Edoardo from milestone 4's design review. | Claude |
 | Motion | None: the panel appears and disappears without animation. | Claude |
 | Clipboard mode | The same panel and height (docs/BRIEF-CLIPBOARD.md). The bar shows `doc.on.clipboard` and "Search clipboard". The tile grows to 188 pt (92 + 3 rows), so five whole rows fit under it. Every kind reads the same way, so nothing moves from one kind to the next: what the clip is hangs from the top, 16 pt in, keys included; the line about when and where it was copied runs along the bottom, 16 pt from the tile's left and bottom edges, 8 pt below what's above it (beside an image, which fills the height). Edoardo picked that layout at step 9, over moving the line alone or leaving the launcher's layout at the top. | Edoardo |
 | Clipboard preview | A plain text: its first 8 lines in SF Mono 12 pt, label color, wrapped, the 8th ending in "…" when there's more; a rich text the same in SF Pro 13 pt, since it pastes with its own fonts (Edoardo, step 9). Along the bottom, "Text · 10 lines · copied today at 14:28 from Terminal". An image: fitted into a box up to 320 × 156 pt, never past its own pixels, 6 pt corners, on a checkerboard of 6 pt squares (selection fill) for transparency, with "Image", its size and when it was copied beside it. A link: the source app's icon, the host, and the URL wrapped over up to 5 lines, cut in the middle past them. Files: the first file's icon and name, the folder, then the other files' names one per line at 12 pt in the quiet gray, up to 5 lines, the last "and 12 more" when they don't fit. Nothing copied yet: the keys that will act on a clip, as configured, along the bottom. | Claude |
@@ -365,7 +381,8 @@ One third-party dependency: Sparkle, for updates.
 | History storage | JSON via `Codable` (system) | ≤ 200 small entries, so SQLite would be overkill. |
 | Launch at login | `SMAppService.mainApp` (ServiceManagement, system) | The current API; no helper app needed. |
 | Running apps | `NSWorkspace` notifications (system) | Launch, activation and quit events, so no polling. |
-| File walk | `fts` (libc) with `FTS_PHYSICAL | FTS_NOCHDIR | FTS_XDEV | FTS_NOSTAT` | As fast as `find`; no stat per file, no symlink following, no crossing into mounts. `FileManager`'s enumerator is slower and allocates a URL per entry. |
+| File walk | `fts` (libc) with `FTS_PHYSICAL | FTS_NOCHDIR | FTS_XDEV` | As fast as `find`; no symlink following, no crossing into mounts. Each entry's `stat` gives its modified time for `*.pdf` (decision 80), about 3 % of the scan. `FileManager`'s enumerator is slower and allocates a URL per entry. |
+| Listing a folder for a path | `opendir`/`readdir` (libc) | Each entry comes with its type, so only a link needs a `stat`: 2,496 entries in about 1 ms, where `FileManager` with its resource keys took 21 ms. |
 | File types | UniformTypeIdentifiers (system) | Package detection, file-type icons, `[open_with]` type matching. |
 | Shared state for stale searches | `Atomic` (Synchronization, toolchain) | One relaxed integer, so no lock. |
 | Zip | `/usr/bin/ditto` via `Process` (system) | What Finder's Compress uses (FEATURES §4.4): same format, resource forks kept. |

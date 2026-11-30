@@ -82,6 +82,10 @@ justify a subscription.
 
 - **Apps, files and folders** in one list. Every word you type must match, in any order, so `acme deploy` finds
   `deploy.sh` in a folder called Acme. What you open often comes first.
+- **System Settings' pages** too: type `blue` and ⏎ opens Bluetooth. They're read from macOS, in its language.
+- **By extension:** `*.pdf` lists your PDFs, newest first; `budget *.pdf` finds the ones about a budget.
+- **Paths, as in a terminal:** start with `~/` or `/` and the list shows what's in that folder; ⇥ fills in the
+  selected name.
 - **Actions on ⌘K:** Open With…, Reveal in Finder, Copy Path, Copy File, Zip, Move to Trash, Open in Terminal; Quit
   and Force Quit for a running app (Force Quit asks for a second ⏎). ⌘Y, or Space on an empty field, is Quick Look.
 - **Files stay current:** they're indexed in memory and updated as they change on disk.
@@ -183,11 +187,13 @@ back = "escape"
 preview = ["cmd+y", "space"]
 run_actions = ["cmd+q", "cmd+w", "cmd+e", "cmd+r", "cmd+t", "cmd+y", "cmd+u"]
 to_launcher = "backspace"   # from the clipboard back to the launcher
+complete = "tab"            # in a path (~/Documents/re), fills in the selected name
 
 [launcher]
 empty_state = "recent"      # "recent", "running" or "none"
 clipboard_alias = "c"       # "c" lists Clipboard History first; "c " opens the clipboard
 launch_at_login = true
+system_settings = true      # System Settings' pages among the results
 folders = ["~"]             # a folder here is searched even inside one ignore skips: "~/Dropbox", "~/.config"
 ignore = [".*", "~/Library", "node_modules", ".build", "*.photoslibrary"]
 max_depth = 6
@@ -201,8 +207,8 @@ max_age_days = 30
 terminal = "Ghostty"        # the app Open in Terminal uses; "Terminal" by default
 
 [open_with]
-md  = "Visual Studio Code"  # extension or type → app; other files open in their default app
-pdf = "Preview"
+pdf = "Preview"             # extension or type → app; other files open in their default app
+"Visual Studio Code" = ["md", "txt", "json", "toml"]   # or an app → its list; toml is config.toml too
 
 [open_links]
 https = "Firefox"           # URL scheme → app, for links from the clipboard (https covers http)
@@ -315,6 +321,8 @@ rendered once, at their exact pixel size, and rows have fixed frames.
 - [x] Stage, the visual design: the tile, compact rows, light and dark
 - [x] Updates from `pith.edoardobertoli.xyz`, with Check for Updates in the launcher
 - [x] Clipboard manager: history with previews, pins, search, paste into the previous app, paste next
+- [x] Better search: System Settings pages, files by extension (`*.pdf`), paths with Tab completion, one app for a
+  list of extensions
 - [ ] Editing a clip's text, and Edit Image
 - [ ] Calculator: math, units, currency and programmer expressions, as the top result
 - [ ] On-screen latency down to the targets

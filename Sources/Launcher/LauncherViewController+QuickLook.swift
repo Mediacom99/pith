@@ -32,7 +32,7 @@ extension LauncherViewController {
         case .item(let item):
             switch item.kind {
             case .file(let url), .folder(let url): return url
-            case .app, .command: return nil
+            case .app, .settingsPage, .command: return nil
             }
         case .clip(let clip):
             switch clip.kind {
@@ -40,7 +40,7 @@ extension LauncherViewController {
             case .files: return URL(filePath: ClipText.firstPath(of: clip))
             case .text, .richText, .link: return nil
             }
-        case .action, .problem, .notice, .clipAction:
+        case .action, .problem, .notice, .folderProblem, .clipAction:
             return nil
         }
     }

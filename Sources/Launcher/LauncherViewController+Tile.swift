@@ -72,6 +72,8 @@ extension LauncherViewController {
                     kind: (ConfigStore.file.path as NSString).abbreviatingWithTildeInPath, primary: "Open Config")
             case .clip(let clip):
                 tile.content = tileContent(for: clip)
+            case .folderProblem(let problem, let folder):
+                tile.content = folderProblemTile(problem, folder)
             case .notice(let notice):
                 tile.content = Self.noticeTile(
                     notice,
@@ -129,10 +131,19 @@ extension LauncherViewController {
                 icon: icons.icon(for: url, size: .tile), name: item.name, place: Self.folder(of: url),
                 kind: kind("Application", isRunning ? "running" : opened), primary: "Open", secondary: actions)
         case .file(let url), .folder(let url):
+            // Listed newest first, when it was modified, which is the order; a folder in a path, what Tab does.
+            let modified = modifiedTimes[url.path].map { "modified " + DateWords.day(of: $0, now: now()) }
+            let complete = keys[.complete].first.map { "\($0.symbols) shows what's inside" }
+            let isFolder = if case .folder = item.kind { true } else { false }
             return TileView.Content(
                 icon: icons.icon(forFile: url, size: .tile), name: item.name, place: Self.folder(of: url),
-                kind: kind(icons.typeName(forFile: url), opened), primary: Action.open.title(for: item),
-                secondary: actions)
+                kind: kind(icons.typeName(forFile: url), modified ?? (listsFolder && isFolder ? complete : opened)),
+                primary: Action.open.title(for: item), secondary: actions)
+        case .settingsPage(let url):
+            return TileView.Content(
+                icon: icons.icon(for: url, size: .tile), name: item.name, place: Self.systemSettings,
+                kind: opened ?? "",
+                primary: "Open")
         case .command(.clipboard):
             return TileView.Content(
                 icon: icons.symbol(Symbols.command(.clipboard), size: .tile), name: item.name, place: "Pith command",
@@ -155,6 +166,44 @@ extension LauncherViewController {
                 kind: command == .quit ? version.map { "Pith \($0)" } ?? "" : "", primary: "Run")
         }
     }
+
+    /// Where a settings page is, on its row and tile.
+    static let systemSettings = "System Settings"
+
+    /// A path's folder that can't be listed, in its row and as the tile's name: "~/Documnts doesn't exist".
+    static func folderProblemTitle(_ problem: FolderListing.Problem, _ folder: String) -> String {
+        switch problem {
+        case .missing: "\(folder) doesn't exist"
+        case .notAFolder: "\(folder) isn't a folder"
+        case .keptPrivate, .notPermitted: "Pith can't read \(folder)"
+        }
+    }
+
+    /// The tile for a folder that can't be listed: what to do about it, and ⏎ opening Full Disk Access when macOS
+    /// keeps the folder private.
+    func folderProblemTile(_ problem: FolderListing.Problem, _ folder: String) -> TileView.Content {
+        let name = Self.folderProblemTitle(problem, folder)
+        let icon = icons.symbol(
+            Symbols.folderProblem(problem), tint: problem == .keptPrivate ? .warning : .quiet, size: .tile)
+        switch problem {
+        case .missing:
+            let complete = keys[.complete].first.map { ", or let \($0.symbols) fill names in" } ?? ""
+            return TileView.Content(icon: icon, name: name, place: "Check its name" + complete, primary: "")
+        case .notAFolder:
+            return TileView.Content(icon: icon, name: name, place: "Delete the last / to find it", primary: "")
+        case .keptPrivate:
+            return TileView.Content(
+                icon: icon, name: name, place: "macOS keeps it private until Pith has Full Disk Access",
+                kind: "System Settings, Privacy & Security, Full Disk Access", primary: "Open Settings")
+        case .notPermitted:
+            return TileView.Content(
+                icon: icon, name: name, place: "Its permissions don't let you read it", primary: "")
+        }
+    }
+
+    /// Privacy & Security's Full Disk Access, which opens a folder macOS keeps private.
+    static let fullDiskAccess = URL(
+        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!
 
     /// "opened today at 14:05", "opened yesterday", "opened Tuesday" within the week, else "opened Nov 3".
     static func opened(_ date: Date, now: Date = .now) -> String {

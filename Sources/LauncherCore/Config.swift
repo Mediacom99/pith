@@ -27,6 +27,8 @@ public struct Config: Sendable, Equatable {
     /// Applies to the copy installed in an Applications folder (decision 14).
     /// Nil when it isn't known (at launch, with config.toml or this setting wrong): the login item is left alone.
     public var launchAtLogin: Bool? = true
+    /// Whether System Settings' pages are among the results (decision 79).
+    public var systemSettings = true
     /// Folders whose files and folders are searched (decision 22). `~` is the home folder.
     public var folders = ["~"]
     /// Names, globs and paths to skip (see `IgnoreRules`).
@@ -127,6 +129,8 @@ public struct Config: Sendable, Equatable {
         run_actions = ["cmd+q", "cmd+w", "cmd+e", "cmd+r", "cmd+t", "cmd+y", "cmd+u"]
         # In the clipboard: back to the launcher.
         to_launcher = "backspace"
+        # In a path (~/Documents/re), fills in the selected name.
+        complete = "tab"
 
         [launcher]
         # What the launcher shows before you type:
@@ -140,6 +144,9 @@ public struct Config: Sendable, Equatable {
 
         # Start the launcher when you log in (for the copy installed in an Applications folder).
         launch_at_login = true
+
+        # List System Settings' pages (Wi-Fi, Bluetooth, Displays…) among the results.
+        system_settings = true
 
         # Where files and folders are searched. "~" is your home folder. A folder here is searched even inside one
         # that ignore skips, like "~/Dropbox" (in ~/Library) or "~/.config".
@@ -161,11 +168,11 @@ public struct Config: Sendable, Equatable {
         terminal = "Terminal"
 
         [open_with]
-        # Which app opens a file type from the launcher: extension or type = app name, bundle id or path.
-        # Files of other types open in their default app. For example:
-        # md  = "Visual Studio Code"
+        # Which app opens a file type from the launcher, config.toml included: extension or type = app name, bundle id
+        # or path, or an app = a list of them. Files of other types open in their default app. For example:
         # pdf = "Preview"
         # "public.image" = "Pixelmator Pro"
+        # "Visual Studio Code" = ["md", "txt", "json", "toml"]
 
         [open_links]
         # Which app opens a link from the clipboard: URL scheme = app name, bundle id or path. https covers http too,

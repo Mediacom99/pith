@@ -4,7 +4,10 @@ import Testing
 
 /// Timings, not assertions: run with `make bench` (release build). `make test` skips this suite.
 @Suite(.serialized) struct Benchmark {
-    private static let queries = ["s", "sa", "saf", "term", "vsc", "sys set", "proj read", "doc s r", "qqq"]
+    /// Typed queries, then extensions (decision 80): alone, they list the newest files with them, among every one.
+    private static let queries = [
+        "s", "sa", "saf", "term", "vsc", "sys set", "proj read", "doc s r", "qqq", "*.pdf", "*.txt", "budget *.pdf",
+    ]
 
     @Test func installedApps() {
         var apps: [Item] = []

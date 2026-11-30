@@ -56,7 +56,7 @@ nonisolated enum Action: CaseIterable {
         case .app: running ? [.open, .reveal, .quit, .forceQuit] : [.open, .reveal]
         case .file: [.open, .reveal, .copyPath, .openWith, .copyItem, .zip, .trash]
         case .folder: [.open, .reveal, .copyPath, .openInTerminal, .copyItem, .zip, .trash]
-        case .command: []
+        case .settingsPage, .command: []
         }
     }
 }
@@ -156,16 +156,27 @@ nonisolated enum Symbols {
     static let clipboard = "doc.on.clipboard"
     static let paused = "pause.circle"
 
+    /// A path's folder that can't be listed: missing or a file, private (a problem ⏎ fixes), or locked.
+    static func folderProblem(_ problem: FolderListing.Problem) -> String {
+        switch problem {
+        case .missing, .notAFolder: noFolder
+        case .keptPrivate: Self.problem
+        case .notPermitted: locked
+        }
+    }
+    static let noFolder = "questionmark.folder"
+    static let locked = "lock"
+
     static let all =
         Command.allCases.map(command) + Action.allCases.map(\.symbol) + ClipAction.allCases.map(\.symbol)
-        + [problem, text, link, clipboard, paused]
+        + [problem, text, link, clipboard, paused, noFolder, locked]
 
     /// Every symbol in the colors and sizes the panel shows it: all in the rows, quiet; a problem's in orange and Force
-    /// Quit's in red too; on the tile, the commands' and a problem's.
+    /// Quit's in red too; on the tile, the commands', a problem's and a folder's that can't be listed.
     static let rendered: [(name: String, tint: SymbolTint, size: IconSize)] =
         all.map { ($0, .quiet, .row) }
         + [(problem, .warning, .row), (Action.forceQuit.symbol, .danger, .row), (problem, .warning, .tile)]
         + [(ClipAction.delete.symbol, .danger, .row), (command(.clearClipboard), .danger, .row)]
         + Command.allCases.map { (command($0), .quiet, .tile) }
-        + [text, link, clipboard, paused].map { ($0, .quiet, .tile) }
+        + [text, link, clipboard, paused, noFolder, locked].map { ($0, .quiet, .tile) }
 }

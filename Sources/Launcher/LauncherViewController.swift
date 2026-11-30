@@ -122,6 +122,9 @@ final class LauncherViewController: NSViewController {
     }
     /// Opens a clip's link in an app (nil: its default). Tests swap it out, so they never open a browser.
     lazy var openLink: (URL, _ app: URL?) -> Void = { [weak self] in self?.open($0, with: $1) }
+    /// Opens a System Settings page: a settings result, or Full Disk Access for a folder macOS keeps private. Tests
+    /// swap it, so System Settings never comes forward.
+    lazy var openSettings: (URL) -> Void = { [weak self] in self?.open($0, with: nil) }
     /// Quits or force-quits a running app. Tests swap it out, so they never quit a real one.
     var quitApp: (NSRunningApplication, _ force: Bool) -> Void = { app, force in
         if force { app.forceTerminate() } else { app.terminate() }
@@ -171,6 +174,14 @@ final class LauncherViewController: NSViewController {
     var keyAfterSearch: PanelKey?
     /// The query's files haven't landed yet: the list on screen is the previous query's.
     private(set) var awaitingFiles = false
+    /// The folder a path query lists, read once and narrowed as its last part is typed (decision 81); forgotten when
+    /// the panel closes, so it's read fresh next time.
+    var folderListing: FolderListing?
+    /// The rows are a folder's contents, typed as a path: they don't repeat the folder, which the query shows, and the
+    /// tile says what Tab does on a folder. Set with the rows.
+    private(set) var listsFolder = false
+    /// When each file listed newest first was modified (`*.pdf` alone, decision 80), for the tile to show the order.
+    private(set) var modifiedTimes: [String: Date] = [:]
     /// The learned ranking, per index item. Recomputed on every show, since it fades with time.
     private var boosts: [Int32] = []
     /// What the list shows. Empty while the panel is just the search bar.
@@ -355,6 +366,7 @@ final class LauncherViewController: NSViewController {
             applyMode()
         }
         searchField.placeholderString = placeholder(for: nil)
+        folderListing = nil
         setQuery("")
         if !rows.isEmpty || isExpanded { show([], selecting: 0, byUser: false) }
         icons.trimTypes()
@@ -382,8 +394,28 @@ final class LauncherViewController: NSViewController {
             }
             update(rows, selecting: selection, keystroke: keystroke)
         } else if query.allSatisfy(\.isWhitespace) {
+            modifiedTimes = [:]
             let (rows, selection) = emptyStateRows()
             update(rows, selecting: selection, keystroke: keystroke)
+        } else if let path = PathQuery(query) {
+            modifiedTimes = [:]
+            if let listing = folderListing, listing.folder == path.folder {
+                update(rows(in: listing, matching: path.prefix), selecting: 0, keystroke: keystroke)
+                return
+            }
+            // A folder not read yet: on a worker, as it can wait on the disk or on macOS's prompt.
+            awaitingFiles = true
+            pendingSearch = Task {
+                let listing = await runInBackground(qos: .userInitiated) { FolderListing(reading: path.folder) }
+                guard generation == searchGeneration else { return }
+                folderListing = listing
+                awaitingFiles = false
+                update(rows(in: listing, matching: path.prefix), selecting: 0, keystroke: keystroke)
+                if let key = keyAfterSearch {
+                    keyAfterSearch = nil
+                    _ = perform(key)
+                }
+            }
         } else {
             let apps = index.scoredSearch(query, limit: Self.resultLimit, boosts: boosts)
             awaitingFiles = true
@@ -392,7 +424,14 @@ final class LauncherViewController: NSViewController {
                     generation == searchGeneration
                 else { return }
                 awaitingFiles = false
+                let times = Dictionary(
+                    hits.compactMap { hit in hit.modified.map { (hit.path, $0) } },
+                    uniquingKeysWith: { first, _ in first })
+                let timesChanged = times != modifiedTimes
+                modifiedTimes = times
                 update(merge(apps: apps, files: hits), selecting: 0, keystroke: keystroke)
+                // The same files, now listed by date or no longer: the tile says so.
+                if timesChanged { updateTile() }
                 if let key = keyAfterSearch {
                     keyAfterSearch = nil
                     _ = perform(key)
@@ -406,7 +445,9 @@ final class LauncherViewController: NSViewController {
         _ new: [Row], selecting selection: Int, keystroke: (event: TimeInterval, handled: TimeInterval)?
     ) {
         // Rows that typing brought are the user's doing; others (a copy, the apps changing) aren't (`PreviewTarget`).
-        if new != rows || isExpanded != shouldExpand(new) { show(new, selecting: selection, byUser: keystroke != nil) }
+        if new != rows || isExpanded != shouldExpand(new) || listsFolder != queryIsPath {
+            show(new, selecting: selection, byUser: keystroke != nil)
+        }
         if let keystroke {
             let updated = ProcessInfo.processInfo.systemUptime
             view.window?.displayIfNeeded()
@@ -415,11 +456,13 @@ final class LauncherViewController: NSViewController {
         }
     }
 
-    /// One list, best first (decision 19). Apps found by the file index too (in ~/Applications) appear once.
+    /// One list, best first (decision 19). Apps found by the file index too (in ~/Applications) appear once. Apps and
+    /// commands get a head start; settings pages compete as files do (decision 79).
     private func merge(apps: [(index: Int, score: Int32)], files hits: [FileHit]) -> [Row] {
         var scored = apps.compactMap { app in
             let item = index.items[app.index]
-            return isHidden(item) ? nil : (item: item, score: app.score + Self.appHeadStart)
+            let headStart = if case .settingsPage = item.kind { Int32(0) } else { Self.appHeadStart }
+            return isHidden(item) ? nil : (item: item, score: app.score + headStart)
         }
         for hit in hits where index.position(of: hit.path) == nil {
             scored.append((Item(path: hit.path, isFolder: hit.isFolder), hit.score))
@@ -429,6 +472,38 @@ final class LauncherViewController: NSViewController {
             a.element.score != b.element.score ? a.element.score > b.element.score : a.offset < b.offset
         }
         return ranked.prefix(Self.resultLimit).map { .item($0.element.item) }
+    }
+
+    /// A path's rows: what's in its folder whose names start with what's typed, as Finder sorts them, or why the
+    /// folder can't be listed.
+    private func rows(in listing: FolderListing, matching prefix: String) -> [Row] {
+        if let problem = listing.problem {
+            return [
+                .folderProblem(
+                    problem, folder: (String(listing.folder.dropLast()) as NSString).abbreviatingWithTildeInPath)
+            ]
+        }
+        return listing.matching(prefix, limit: Self.resultLimit).map { entry in
+            .item(Item(path: listing.path(of: entry), isFolder: entry.isFolder))
+        }
+    }
+
+    /// The launcher's query is a path, outside ⌘K: its rows are a folder's contents.
+    private var queryIsPath: Bool {
+        mode == .launcher && sublist == nil && PathQuery.isPath(searchField.stringValue)
+    }
+
+    /// Tab in a path: the selected name in place of what's typed after the last slash, and a folder's contents next.
+    func completePath() -> Bool {
+        guard mode == .launcher, sublist == nil, let path = PathQuery(searchField.stringValue),
+            rows.indices.contains(tableView.selectedRow), case .item(let item) = rows[tableView.selectedRow],
+            let url = item.url
+        else { return false }
+        let isFolder = if case .folder = item.kind { true } else { false }
+        setQuery(path.completed(with: url.lastPathComponent, isFolder: isFolder))
+        cancelConfirmation()
+        refresh()
+        return true
     }
 
     private func emptyStateRows() -> (rows: [Row], selection: Int) {
@@ -505,6 +580,7 @@ final class LauncherViewController: NSViewController {
 
     func show(_ new: [Row], selecting selection: Int, byUser: Bool) {
         rows = new
+        listsFolder = queryIsPath
         if !rows.isEmpty {
             if tableRows.isEmpty {
                 tableRows = rows

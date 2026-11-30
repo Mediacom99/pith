@@ -130,6 +130,11 @@ extension LauncherViewController {
         case (.notice(let notice), _):
             if notice != .paused { panel?.dismiss() }
             resolveNotice(notice)
+        case (.folderProblem(let problem, _), _):
+            // Only Full Disk Access fixes one; a typo is fixed by typing.
+            guard problem == .keptPrivate else { return }
+            panel?.dismiss()
+            openSettings(Self.fullDiskAccess)
         }
     }
 
@@ -145,6 +150,7 @@ extension LauncherViewController {
         case .app(let url): openApp(at: url)
         case .file(let url): openFile(at: url)
         case .folder(let url): open(url, with: nil)
+        case .settingsPage: if let url = item.settingsURL { openSettings(url) }
         case .command(let command): runCommand(command)
         }
     }

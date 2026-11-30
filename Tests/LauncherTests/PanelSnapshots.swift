@@ -18,6 +18,16 @@ import Testing
             "Stickies", "TextEdit",
         ].map { Item(name: $0, appAt: URL(filePath: "/System/Applications/\($0).app")) }
         + [Item(name: "Finder", appAt: URL(filePath: "/System/Library/CoreServices/Finder.app"))]
+        // System Settings pages, with their real extensions' icons (decision 79).
+        + [
+            ("Bluetooth", "Bluetooth", "com.apple.BluetoothSettings"),
+            ("Displays", "DisplaysExt", "com.apple.Displays-Settings.extension"),
+        ]
+        .map { name, file, id in
+            Item(
+                settingsPage: id, name: name, at: URL(filePath: "/System/Library/ExtensionKit/Extensions/\(file).appex")
+            )
+        }
 
     private static func app(_ name: String) -> Item { apps.first { $0.name == name }! }
 
@@ -55,6 +65,31 @@ import Testing
         app("Calendar"),
     ]
 
+    /// PDFs in made-up folders, modified from 12:48 on the snapshots' day back to the year before.
+    private static let pdfs: FileIndex = {
+        let home = NSHomeDirectory()
+        var index = FileIndex()
+        index.addRoot(home)
+        for folder in ["Desktop", "Documents", "Documents/Acme", "Documents/Acme/Brand", "Downloads"] {
+            index.insert(home + "/" + folder, isFolder: true)
+        }
+        let minutes = [
+            ("Downloads/Invoice_2026-11.pdf", 102), ("Documents/Acme/Quarterly_Budget_Review.pdf", 22 * 60),
+            ("Desktop/Boarding Pass.pdf", 3 * 24 * 60),
+            ("Documents/Acme/Brand/Acme_Brand_Guidelines.pdf", 17 * 24 * 60),
+            ("Documents/Lease Agreement.pdf", 400 * 24 * 60),
+        ]
+        for (path, minutes) in minutes {
+            let modified = clock.addingTimeInterval(-Double(minutes) * 60).timeIntervalSinceReferenceDate
+            index.insert(home + "/" + path, isFolder: false, modified: UInt32(modified))
+        }
+        return index
+    }()
+
+    /// The snapshots' clock: 14:30 on Friday 20 November 2026.
+    private static let clock = Calendar.current.date(
+        from: DateComponents(year: 2026, month: 11, day: 20, hour: 14, minute: 30))!
+
     @Test(arguments: [NSAppearance.Name.aqua, .darkAqua])
     func states(appearance: NSAppearance.Name) async throws {
         _ = NSApplication.shared
@@ -73,6 +108,52 @@ import Testing
         let search = try await panel(emptyState: .none)
         await type("te", in: search)
         try await snapshot(search, "search-\(suffix)")
+
+        // A path, on a made-up ~/Documents: never the Mac's own folders.
+        let path = try await panel(emptyState: .none)
+        path.launcher.folderListing = FolderListing(
+            folder: NSHomeDirectory() + "/Documents/",
+            entries: [
+                ("Accounts 2026.numbers", false), ("Acme", true), ("Acme Archive", true),
+                ("Acme_Brand_Guidelines.pdf", false), ("Activity Log.txt", false),
+            ])
+        await type("~/Documents/ac", in: path)
+        press("down", in: path)
+        try await snapshot(path, "path-\(suffix)")
+
+        // Tab on Acme: its made-up contents.
+        path.launcher.folderListing = FolderListing(
+            folder: NSHomeDirectory() + "/Documents/Acme/",
+            entries: [
+                ("Brand", true), ("deploy.sh", false), ("Finance", true), ("Quarterly_Budget_Review.pdf", false),
+                ("Roadmap 2027.key", false),
+            ])
+        press("tab", in: path)
+        try await snapshot(path, "path-tab-\(suffix)")
+
+        // A folder mistyped, and one macOS keeps private: made up, as the Mac's own answers vary.
+        let missing = try await panel(emptyState: .none)
+        missing.launcher.folderListing = FolderListing(
+            folder: NSHomeDirectory() + "/Documnts/", entries: [], problem: .missing)
+        await type("~/Documnts/", in: missing)
+        try await snapshot(missing, "path-missing-\(suffix)")
+
+        let hidden = try await panel(emptyState: .none)
+        hidden.launcher.folderListing = FolderListing(
+            folder: NSHomeDirectory() + "/Library/Mail/", entries: [], problem: .keptPrivate)
+        await type("~/Library/Mail/", in: hidden)
+        try await snapshot(hidden, "path-private-\(suffix)")
+
+        // PDFs in made-up folders, newest first.
+        let files = FileSearchEngine()
+        await files.use(Self.pdfs)
+        let pdfs = try await panel(emptyState: .none, files: files)
+        await type("*.pdf", in: pdfs)
+        try await snapshot(pdfs, "extension-\(suffix)")
+
+        let settings = try await panel(emptyState: .none)
+        await type("blue", in: settings)
+        try await snapshot(settings, "settings-page-\(suffix)")
 
         let actions = try await panel(emptyState: .recent)
         actions.launcher.prepareToShow()
@@ -325,17 +406,17 @@ import Testing
     /// Like `makePanel`, with `recent` as the history at a fixed time: the newest opened at 14:05 on the day the clock
     /// says, each older one 7 minutes before, so the tile's "opened today at 14:05" never changes.
     private func panel(
-        emptyState: Config.EmptyState, problems: [String] = [], recent: [Item] = Self.recent
+        emptyState: Config.EmptyState, problems: [String] = [], recent: [Item] = Self.recent,
+        files: FileSearchEngine = FileSearchEngine()
     ) async throws -> LauncherPanel {
         _ = NSApplication.shared
-        let now = try #require(
-            Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 20, hour: 14, minute: 30)))
+        let now = Self.clock
         let history = HistoryStore(
             file: FileManager.default.temporaryDirectory.appending(path: "PithSnapshots-history.json"))
         for (age, item) in recent.enumerated().reversed() {
             history.record(item.id, at: now.addingTimeInterval(TimeInterval(-25 - 7 * age) * 60))
         }
-        let launcher = LauncherViewController(history: history, running: RunningApps(), files: FileSearchEngine())
+        let launcher = LauncherViewController(history: history, running: RunningApps(), files: files)
         launcher.now = { now }
         launcher.emptyState = emptyState
         launcher.problems = problems
