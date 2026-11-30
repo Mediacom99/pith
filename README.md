@@ -292,23 +292,24 @@ brackets; and the app's own work, which has to stay small as the number of files
 
 | | Target | Measured |
 |---|---|---|
-| ⌘P → panel | 16 ms (33 ms) on screen | 0.6–0.8 ms of the app's own work; 23 ms on screen, mostly the window server (being worked on) |
-| Keystroke → results | 8 ms (16 ms) on screen; 5 ms of work up to 100,000 files | 2.3–2.9 ms of work over 110 apps and 35,800 files; 8.8 ms on screen, 16.8 ms 9 times in 10 (being worked on) |
-| ⌘⇧V with a month of clipboard | 16 ms (33 ms) on screen | 1.4 ms of work for 5,000 clips with 312 screenshots; a keystroke in it 0.16 ms |
+| ⌘P → panel | 16 ms (33 ms) on screen | 0.6–0.8 ms of the app's own work; 23 ms (26 ms) on screen, mostly the window server (being worked on) |
+| Keystroke → results | 8 ms (16 ms) on screen; 5 ms of work up to 100,000 files | 2.3–2.9 ms of work over 110 apps and 35,800 files; 11 ms (28 ms) on screen, the slow ones mostly keys typed in the first half second after the panel opens (being worked on) |
+| ⌘⇧V with a month of clipboard | 16 ms (33 ms) on screen | 1.4 ms of work for 5,000 clips with 312 screenshots, and 27 ms (28 ms) on screen with a real history of a few hundred clips (being worked on); a keystroke in it 0.16 ms of work, 17 ms (27 ms) on screen |
 | Clipboard search | 5 ms of work | 0.01–1.6 ms over 5,000 clips; 2.4 ms at worst, with every clip at 4,096 characters |
 | Loading a month of clipboard at launch | | 5.8 ms |
 | Idle CPU | 0% | 0%, about 7 wakeups a minute: no polling but the clipboard's change check, which macOS coalesces |
 | Memory | as little as the features need | 43 MB at launch; 53 MB after searching, the clipboard and pasting; 63 MB after a first Quick Look, and up to 90 MB after scrolling a long PDF in it (being worked on). A month of clipboard adds 6.9 MB |
 
-**Measured on** 24 November 2026, on a MacBook Pro (Mac16,8) with an Apple M4 Pro (12 cores: 8 performance, 4
-efficiency) and 24 GB of memory, on macOS 27.2.1.
+**Measured on** 24 November 2026 (on screen: 30 November, the released 0.4.0, on a 60 Hz display), on a MacBook Pro
+(Mac16,8) with an Apple M4 Pro (12 cores: 8 performance, 4 efficiency) and 24 GB of memory, on macOS 27.2.1.
 
 **How:**
 - **Work** (`make bench`): Swift Testing benchmarks in a release build drive the real AppKit panel off screen, never
   on it, and average 20–50 rounds after a warm-up. The launcher's run over the Mac's installed apps and its real home
   folder with the default rules. The clipboard's run over a generated month: 5,000 clips, mostly short texts, some
   long, a few at the 4,096-character cap, and 312 screenshots stored as files with their thumbnails.
-- **On screen** (`make logs`): Pith logs the time from the hotkey or key press to the panel drawn.
+- **On screen** (`make latency`): Pith logs the time from the hotkey or key press to the panel drawn, while someone
+  types a fixed list: 20 searches and 20 clipboard openings.
 - **Memory, CPU and threads** (`footprint` every 2 s, `heap` after each step, `top`): the installed app right after
   launch, then after each use in turn, 20 s apart. At launch 22.5 MB of the 43 MB is the heap and 5.8 MB the icon
   bitmaps. Quick Look runs inside Pith: its first preview adds 6 MB of heap that stays, and a long PDF scrolled in it
