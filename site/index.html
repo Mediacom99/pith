@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Pith · a fast, small launcher for macOS</title>
-<meta name="description" content="Press ⌘P from any app, type a few letters, press ⏎. Apps, files, folders and your clipboard history in a native Mac app that uses about 50 MB and no CPU while it waits.">
+<meta name="description" content="Press ⌘P from any app, type a few letters, press ⏎. Apps, files, folders, System Settings and your clipboard history in a native Mac app that uses about 50 MB and no CPU while it waits.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pith.edoardobertoli.xyz/">
 <meta property="og:title" content="Pith · a fast, small launcher for macOS">
@@ -330,6 +330,7 @@ button.k.down { background: var(--action); color: var(--on-action); border-color
 .code .line { display: block; margin: 0 -22px; padding: 0 22px; transition: background-color 160ms var(--ease); }
 .code .line.lit { background: var(--fill); }
 .head code, .settings code, .config-note code { font: 400 0.9em var(--mono); overflow-wrap: anywhere; }
+.feature .text code, .keylist code, .meaning code { font: 400 0.9em var(--mono); }
 .settings .table + .table { margin-top: 26px; }
 .settings h3 { font: 600 0.875rem/1 var(--mono); color: var(--quiet); letter-spacing: 0; margin-bottom: 6px; }
 .settings dl { margin: 0; }
@@ -527,7 +528,7 @@ footer .source-link:hover { color: var(--label); }
   <section class="hero" aria-labelledby="claim">
     <div class="wrap">
       <h1 id="claim">Fast, small, and out of your way.</h1>
-      <p class="lede">Pith is a keyboard launcher for the Mac. Press <kbd>⌘</kbd> <kbd>P</kbd> from any app, type a few letters, press <kbd>⏎</kbd>. Apps, files, folders and everything you copied, in a native app that uses about 50&nbsp;MB and no CPU while it waits.</p>
+      <p class="lede">Pith is a keyboard launcher for the Mac. Press <kbd>⌘</kbd> <kbd>P</kbd> from any app, type a few letters, press <kbd>⏎</kbd>. Apps, files, folders, System Settings and everything you copied, in a native app that uses about 50&nbsp;MB and no CPU while it waits.</p>
       <div class="get" id="get">
         <div class="terminal">
           <p>Install it with one line in Terminal</p>
@@ -587,7 +588,7 @@ footer .source-link:hover { color: var(--label); }
           <button class="k mod right" type="button" data-group="delete" data-code="Backspace" style="--w:1.5">delete</button>
         </div>
         <div class="row">
-          <span class="k mod" aria-hidden="true" style="--w:1.5">tab</span>
+          <button class="k mod" type="button" data-group="complete" data-code="Tab" style="--w:1.5">tab</button>
           <button class="k letter" type="button" data-group="actions-n" data-code="KeyQ">Q</button><button class="k letter" type="button" data-group="actions-n" data-code="KeyW">W</button><button class="k letter" type="button" data-group="actions-n" data-code="KeyE">E</button><button class="k letter" type="button" data-group="actions-n" data-code="KeyR">R</button><button class="k letter" type="button" data-group="actions-n" data-code="KeyT">T</button><button class="k letter" type="button" data-group="actions-n" data-code="KeyY">Y</button><button class="k letter" type="button" data-group="actions-n" data-code="KeyU">U</button>
           <span class="k" aria-hidden="true">I</span><span class="k" aria-hidden="true">O</span>
           <button class="k letter" type="button" data-group="open" data-code="KeyP">P</button>
@@ -637,6 +638,7 @@ footer .source-link:hover { color: var(--label); }
         <li data-group="return"><span class="combo"><kbd>⏎</kbd></span><span class="what"><strong>Open it</strong>, run the action, or paste the clip where you were.</span></li>
         <li data-group="esc"><span class="combo"><kbd>esc</kbd></span><span class="what"><strong>Back one level</strong>, or close.</span></li>
         <li data-group="look"><span class="combo"><kbd>space</kbd></span><span class="what">With an empty search, <strong>Quick Look the selected file</strong>. Or ⌘Y.</span></li>
+        <li data-group="complete"><span class="combo"><kbd>⇥</kbd></span><span class="what">In a path like <code>~/Doc</code>, <strong>fill in the name</strong>, as in a terminal.</span></li>
         <li data-group="delete"><span class="combo"><kbd>⌫</kbd></span><span class="what">On the clipboard’s empty search, <strong>back to the launcher</strong>.</span></li>
         <li data-group="c"><span class="combo"><kbd>c</kbd><kbd>space</kbd></span><span class="what">Typed in the launcher, <strong>switches to the clipboard</strong>.</span></li>
       </ul>
@@ -666,21 +668,41 @@ footer .source-link:hover { color: var(--label); }
   <section id="launcher" aria-labelledby="launcher-title">
     <div class="wrap feature">
       <div class="text">
-        <h2 id="launcher-title">Apps, files and folders in one list.</h2>
-        <p>Type a few letters, in any order: “acme deploy” finds deploy.sh in your Acme folder. The row you want is usually the first, because Pith learns what you pick.</p>
-        <p class="detail">Your folders stay indexed as files come and go, and long names are cut in the middle, so you still see where they end.</p>
+        <h2 id="launcher-title">Apps, files, folders and settings in one list.</h2>
+        <p>Type a few letters, in any order: “acme deploy” finds deploy.sh in your Acme folder, and “blue” opens Bluetooth in System Settings. The row you want is usually the first, because Pith learns what you pick.</p>
+        <p class="detail">Type <code>*.pdf</code> for your newest PDFs, wherever they are. Your folders stay indexed as files come and go.</p>
       </div>
       <div class="shot">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="snapshots/long-names-dark.png">
-          <img src="snapshots/long-names-light.png" width="680" height="423" loading="lazy" alt="Pith's list with long file and folder names, each cut in the middle so the start and the extension stay visible.">
+          <source media="(prefers-color-scheme: dark)" srcset="snapshots/extension-dark.png">
+          <img src="snapshots/extension-light.png" width="680" height="423" loading="lazy" alt="Pith after typing *.pdf: the newest PDF, Invoice_2026-11.pdf, on the tile, modified today at 12:48, then four older PDFs, each with its folder.">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="paths" aria-labelledby="paths-title">
+    <div class="wrap feature flip">
+      <div class="text">
+        <h2 id="paths-title">Type a path, press <kbd>⇥</kbd>.</h2>
+        <p>Start with <code>/</code> or <code>~/</code> and the list is that folder, narrowed as you type. <kbd>⇥</kbd> fills in the name, and a folder opens to what’s inside, as in a terminal.</p>
+        <p class="detail">Anywhere on your disk, hidden files once you type the dot. A folder that isn’t there, or that macOS keeps private, says so.</p>
+      </div>
+      <div class="shot" data-play>
+        <picture data-step="before" hidden>
+          <source media="(prefers-color-scheme: dark)" srcset="snapshots/path-dark.png">
+          <img src="snapshots/path-light.png" width="680" height="423" loading="lazy" alt="Pith after typing ~/Documents/ac: the Acme folder selected, its tile saying ⇥ shows what's inside, among the folder's other names.">
+        </picture>
+        <picture data-step="after">
+          <source media="(prefers-color-scheme: dark)" srcset="snapshots/path-tab-dark.png">
+          <img src="snapshots/path-tab-light.png" width="680" height="423" loading="lazy" alt="After ⇥: the search reads ~/Documents/Acme/ and lists what's inside, Brand, deploy.sh, Finance and two documents.">
         </picture>
       </div>
     </div>
   </section>
 
   <section id="actions" aria-labelledby="actions-title">
-    <div class="wrap feature flip">
+    <div class="wrap feature">
       <div class="text">
         <h2 id="actions-title">Every action on <kbd>⌘</kbd> <kbd>K</kbd>.</h2>
         <p>Reveal in Finder, copy the path, open with another app, Quick Look, zip, move to the Trash, quit or force quit.</p>
@@ -700,7 +722,7 @@ footer .source-link:hover { color: var(--label); }
   </section>
 
   <section id="clipboard" aria-labelledby="clipboard-title">
-    <div class="wrap feature">
+    <div class="wrap feature flip">
       <div class="text">
         <h2 id="clipboard-title">Everything you copied, a <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>V</kbd> away.</h2>
         <p>Text, links, images and files, with a preview big enough to know it at a glance. <kbd>⏎</kbd> pastes it into the app you were in.</p>
@@ -728,7 +750,7 @@ footer .source-link:hover { color: var(--label); }
       <div class="config">
         <figure class="code">
           <figcaption class="title">~/.config/pith/config.toml <span class="saved" hidden>Saved, and Pith has it</span></figcaption>
-<pre><code><span class="line"><span class="c"># Pith settings. Saved changes apply right away.</span></span><span class="line"> </span><span class="line"><span class="t">[hotkeys]</span></span><span class="line" data-key="hotkeys.launcher">launcher   = <span class="s">"cmd+p"</span></span><span class="line" data-key="hotkeys.clipboard">clipboard  = <span class="s">"cmd+shift+v"</span></span><span class="line" data-key="hotkeys.paste_next">paste_next = <span class="s">"ctrl+alt+v"</span></span><span class="line"> </span><span class="line"><span class="t">[keys]</span></span><span class="line" data-key="keys.up">up = [<span class="s">"up"</span>, <span class="s">"ctrl+k"</span>]</span><span class="line" data-key="keys.down">down = [<span class="s">"down"</span>, <span class="s">"ctrl+j"</span>]</span><span class="line" data-key="keys.open">open = <span class="s">"return"</span></span><span class="line" data-key="keys.actions">actions = <span class="s">"cmd+k"</span></span><span class="line" data-key="keys.back">back = <span class="s">"escape"</span></span><span class="line" data-key="keys.preview">preview = [<span class="s">"cmd+y"</span>, <span class="s">"space"</span>]</span><span class="line" data-key="keys.run_actions">run_actions = [<span class="s">"cmd+q"</span>, <span class="s">"cmd+w"</span>, <span class="s">"cmd+e"</span>, <span class="s">"cmd+r"</span>,</span><span class="line" data-key="keys.run_actions">               <span class="s">"cmd+t"</span>, <span class="s">"cmd+y"</span>, <span class="s">"cmd+u"</span>]</span><span class="line" data-key="keys.to_launcher">to_launcher = <span class="s">"backspace"</span></span><span class="line"> </span><span class="line"><span class="t">[launcher]</span></span><span class="line" data-key="launcher.empty_state">empty_state = <span class="s">"recent"</span></span><span class="line" data-key="launcher.clipboard_alias">clipboard_alias = <span class="s">"c"</span></span><span class="line" data-key="launcher.launch_at_login">launch_at_login = true</span><span class="line" data-key="launcher.folders">folders = [<span class="s">"~"</span>]</span><span class="line" data-key="launcher.ignore">ignore = [<span class="s">".*"</span>, <span class="s">"~/Library"</span>, <span class="s">"node_modules"</span>,</span><span class="line" data-key="launcher.ignore">          <span class="s">".build"</span>, <span class="s">"*.photoslibrary"</span>]</span><span class="line" data-key="launcher.max_depth">max_depth = 6</span><span class="line"> </span><span class="line"><span class="t">[clipboard]</span></span><span class="line" data-key="clipboard.max_size_gb">max_size_gb  = 2</span><span class="line" data-key="clipboard.max_age_days">max_age_days = 30</span><span class="line"> </span><span class="line"><span class="t">[actions]</span></span><span class="line" data-key="actions.terminal">terminal = <span class="s">"<span id="terminal">Ghostty</span>"</span></span><span class="line"> </span><span class="line"><span class="t">[open_with]</span></span><span class="line" data-key="open_with.md">md  = <span class="s">"Visual Studio Code"</span></span><span class="line" data-key="open_with.pdf">pdf = <span class="s">"Preview"</span></span><span class="line"> </span><span class="line"><span class="t">[open_links]</span></span><span class="line" data-key="open_links.https">https = <span class="s">"Firefox"</span></span></code></pre>
+<pre><code><span class="line"><span class="c"># Pith settings. Saved changes apply right away.</span></span><span class="line"> </span><span class="line"><span class="t">[hotkeys]</span></span><span class="line" data-key="hotkeys.launcher">launcher   = <span class="s">"cmd+p"</span></span><span class="line" data-key="hotkeys.clipboard">clipboard  = <span class="s">"cmd+shift+v"</span></span><span class="line" data-key="hotkeys.paste_next">paste_next = <span class="s">"ctrl+alt+v"</span></span><span class="line"> </span><span class="line"><span class="t">[keys]</span></span><span class="line" data-key="keys.up">up = [<span class="s">"up"</span>, <span class="s">"ctrl+k"</span>]</span><span class="line" data-key="keys.down">down = [<span class="s">"down"</span>, <span class="s">"ctrl+j"</span>]</span><span class="line" data-key="keys.open">open = <span class="s">"return"</span></span><span class="line" data-key="keys.actions">actions = <span class="s">"cmd+k"</span></span><span class="line" data-key="keys.back">back = <span class="s">"escape"</span></span><span class="line" data-key="keys.preview">preview = [<span class="s">"cmd+y"</span>, <span class="s">"space"</span>]</span><span class="line" data-key="keys.run_actions">run_actions = [<span class="s">"cmd+q"</span>, <span class="s">"cmd+w"</span>, <span class="s">"cmd+e"</span>, <span class="s">"cmd+r"</span>,</span><span class="line" data-key="keys.run_actions">               <span class="s">"cmd+t"</span>, <span class="s">"cmd+y"</span>, <span class="s">"cmd+u"</span>]</span><span class="line" data-key="keys.to_launcher">to_launcher = <span class="s">"backspace"</span></span><span class="line" data-key="keys.complete">complete = <span class="s">"tab"</span></span><span class="line"> </span><span class="line"><span class="t">[launcher]</span></span><span class="line" data-key="launcher.empty_state">empty_state = <span class="s">"recent"</span></span><span class="line" data-key="launcher.clipboard_alias">clipboard_alias = <span class="s">"c"</span></span><span class="line" data-key="launcher.launch_at_login">launch_at_login = true</span><span class="line" data-key="launcher.system_settings">system_settings = true</span><span class="line" data-key="launcher.folders">folders = [<span class="s">"~"</span>]</span><span class="line" data-key="launcher.ignore">ignore = [<span class="s">".*"</span>, <span class="s">"~/Library"</span>, <span class="s">"node_modules"</span>,</span><span class="line" data-key="launcher.ignore">          <span class="s">".build"</span>, <span class="s">"*.photoslibrary"</span>]</span><span class="line" data-key="launcher.max_depth">max_depth = 6</span><span class="line"> </span><span class="line"><span class="t">[clipboard]</span></span><span class="line" data-key="clipboard.max_size_gb">max_size_gb  = 2</span><span class="line" data-key="clipboard.max_age_days">max_age_days = 30</span><span class="line"> </span><span class="line"><span class="t">[actions]</span></span><span class="line" data-key="actions.terminal">terminal = <span class="s">"<span id="terminal">Ghostty</span>"</span></span><span class="line"> </span><span class="line"><span class="t">[open_with]</span></span><span class="line" data-key="open_with.pdf">pdf = <span class="s">"Preview"</span></span><span class="line" data-key="open_with.code"><span class="s">"Visual Studio Code"</span> = [<span class="s">"md"</span>, <span class="s">"txt"</span>, <span class="s">"json"</span>]</span><span class="line"> </span><span class="line"><span class="t">[open_links]</span></span><span class="line" data-key="open_links.https">https = <span class="s">"Firefox"</span></span></code></pre>
         </figure>
         <div class="settings" aria-label="Every setting, with its default">
           <div class="table"><h3>[hotkeys]</h3><dl>
@@ -740,11 +762,13 @@ footer .source-link:hover { color: var(--label); }
             <div class="setting" data-match="keys.open keys.actions keys.back"><dt><code>open, actions, back</code><span class="default">⏎, ⌘K, esc</span></dt><dd>Open or paste the selected item, show its actions, go back or close.</dd></div>
             <div class="setting" data-match="keys.preview"><dt><code>preview</code><span class="default">⌘Y, Space</span></dt><dd>Quick Look. A key without cmd, alt or ctrl, like Space, works only while the search field is empty.</dd></div>
             <div class="setting" data-match="keys.run_actions"><dt><code>run_actions</code><span class="default">⌘Q to ⌘U</span></dt><dd>In an actions list, run the 1st, 2nd, 3rd… action.</dd></div>
-            <div class="setting" data-match="keys.to_launcher"><dt><code>to_launcher</code><span class="default">⌫</span></dt><dd>From the clipboard back to the launcher.</dd></div></dl></div>
+            <div class="setting" data-match="keys.to_launcher"><dt><code>to_launcher</code><span class="default">⌫</span></dt><dd>From the clipboard back to the launcher.</dd></div>
+            <div class="setting" data-match="keys.complete"><dt><code>complete</code><span class="default">⇥</span></dt><dd>In a path, fill in the selected name.</dd></div></dl></div>
           <div class="table"><h3>[launcher]</h3><dl>
             <div class="setting" data-match="launcher.empty_state"><dt><code>empty_state</code><span class="default">&quot;recent&quot;</span></dt><dd>What shows before you type: <code>"recent"</code>, <code>"running"</code> or <code>"none"</code>.</dd></div>
             <div class="setting" data-match="launcher.clipboard_alias"><dt><code>clipboard_alias</code><span class="default">&quot;c&quot;</span></dt><dd>Typed alone, lists Clipboard History first; with a space after it, opens the clipboard.</dd></div>
             <div class="setting" data-match="launcher.launch_at_login"><dt><code>launch_at_login</code><span class="default">true</span></dt><dd>Starts Pith when you log in.</dd></div>
+            <div class="setting" data-match="launcher.system_settings"><dt><code>system_settings</code><span class="default">true</span></dt><dd>Lists System Settings’ pages, Wi‑Fi, Bluetooth, Displays…, among the results.</dd></div>
             <div class="setting" data-match="launcher.folders"><dt><code>folders</code><span class="default">[&quot;~&quot;]</span></dt><dd>Where files and folders are searched. <code>~</code> is your home folder.</dd></div>
             <div class="setting" data-match="launcher.ignore"><dt><code>ignore</code><span class="default">hidden files, ~/Library…</span></dt><dd>Names, patterns or paths to skip.</dd></div>
             <div class="setting" data-match="launcher.max_depth"><dt><code>max_depth</code><span class="default">6</span></dt><dd>How many folders deep to search, 1 to 32.</dd></div></dl></div>
@@ -753,7 +777,7 @@ footer .source-link:hover { color: var(--label); }
           <div class="table"><h3>[actions]</h3><dl>
             <div class="setting" data-match="actions.terminal"><dt><code>terminal</code><span class="default">&quot;Terminal&quot;</span></dt><dd>The app Open in Terminal uses: Terminal, iTerm, Ghostty, Warp…</dd></div></dl></div>
           <div class="table"><h3>[open_with]</h3><dl>
-            <div class="setting" data-match="open_with"><dt><code>extension or type</code><span class="default">none</span></dt><dd>Which app opens a file type from the launcher: an app’s name, bundle id or path. Other files open in their default app.</dd></div></dl></div>
+            <div class="setting" data-match="open_with"><dt><code>extension or type</code><span class="default">none</span></dt><dd>Which app opens a file type from the launcher: an app’s name, bundle id or path, or an app with a list of extensions. Other files open in their default app.</dd></div></dl></div>
           <div class="table"><h3>[open_links]</h3><dl>
             <div class="setting" data-match="open_links"><dt><code>URL scheme</code><span class="default">none</span></dt><dd>Which app opens a link from the clipboard. <code>https</code> covers <code>http</code> too.</dd></div></dl></div>
         </div>
@@ -1002,11 +1026,11 @@ footer .source-link:hover { color: var(--label); }
   const groups = { open: ['MetaLeft', 'MetaRight', 'KeyP'], clipboard: ['MetaLeft', 'MetaRight', 'ShiftLeft', 'ShiftRight', 'KeyV'],
     actions: ['MetaLeft', 'MetaRight', 'KeyK'], 'actions-n': ['MetaLeft', 'MetaRight', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU'],
     move: ['ArrowUp', 'ArrowDown', 'ControlLeft', 'KeyJ', 'KeyK'], return: ['Enter'], esc: ['Escape'], look: ['Space'],
-    delete: ['Backspace'], c: ['KeyC', 'Space'] };
+    delete: ['Backspace'], c: ['KeyC', 'Space'], complete: ['Tab'] };
   const plays = { open: [['MetaLeft', 'KeyP']], clipboard: [['MetaLeft', 'ShiftLeft', 'KeyV']], actions: [['MetaLeft', 'KeyK']],
     'actions-n': ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU'].map((k) => ['MetaLeft', k]),
     move: [['ArrowDown'], ['ArrowDown'], ['ArrowUp']], return: [['Enter']], esc: [['Escape']], look: [['Space']],
-    delete: [['Backspace']], c: [['KeyC'], ['Space']] };
+    delete: [['Backspace']], c: [['KeyC'], ['Space']], complete: [['Tab']] };
   const keyboard = document.querySelector('.keyboard');
   const keys = [...keyboard.querySelectorAll('button.k')];
   // Every drawn key that answers a real key: the keyboard's and the closing ⌘ P.

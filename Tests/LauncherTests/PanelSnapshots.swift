@@ -121,6 +121,16 @@ import Testing
         press("down", in: path)
         try await snapshot(path, "path-\(suffix)")
 
+        // Tab on Acme: its made-up contents.
+        path.launcher.folderListing = FolderListing(
+            folder: NSHomeDirectory() + "/Documents/Acme/",
+            entries: [
+                ("Brand", true), ("deploy.sh", false), ("Finance", true), ("Quarterly_Budget_Review.pdf", false),
+                ("Roadmap 2027.key", false),
+            ])
+        press("tab", in: path)
+        try await snapshot(path, "path-tab-\(suffix)")
+
         // A folder mistyped, and one macOS keeps private: made up, as the Mac's own answers vary.
         let missing = try await panel(emptyState: .none)
         missing.launcher.folderListing = FolderListing(
