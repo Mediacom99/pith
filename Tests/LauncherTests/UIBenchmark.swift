@@ -77,19 +77,7 @@ extension UIBenchmark {
     @Test func showClipboard() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "PithBench-clipboard-\(UUID())")
         defer { try? FileManager.default.removeItem(at: folder) }
-        var clips: [(content: ClipContent, source: String?, minutesAgo: Double)] = []
-        for number in 0..<5_000 {
-            let minutesAgo = Double(5_000 - number) * 8
-            if number % 16 == 7 {
-                // A screenshot: each a different size, so none is a copy of another.
-                let png = try flatPNG(width: 2_880 - number / 16, height: 1_800)
-                clips.append((ClipContent(kind: .image, text: "", items: [], image: png), nil, minutesAgo))
-                continue
-            }
-            let body =
-                "docker compose -f deploy/acme-\(number).yml up --build\nservices:\n  web:\n    image: acme/site:\(number)\n"
-            clips.append((text(body), number % 3 == 0 ? "com.apple.Terminal" : nil, minutesAgo))
-        }
+        let clips = try madeUpClips(5_000)
         let panel = try await clipboardPanel(folder, clips)
         let files = FileManager.default
         let onDisk = try files.subpathsOfDirectory(atPath: folder.path).reduce(0) { total, path in

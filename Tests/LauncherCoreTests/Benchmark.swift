@@ -1,5 +1,6 @@
 import Foundation
 import LauncherCore
+import TestSupport
 import Testing
 
 /// Timings, not assertions: run with `make bench` (release build). `make test` skips this suite.
@@ -163,30 +164,6 @@ import Testing
                 "  \(query.padding(toLength: 8, withPad: " ", startingAt: 0)) \((elapsed / iterations).ms) per search, \(matches) shown"
             )
         }
-    }
-}
-
-/// The process's memory footprint, as Activity Monitor shows it.
-private func footprint() -> Int {
-    var info = task_vm_info_data_t()
-    var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
-    let result = withUnsafeMutablePointer(to: &info) {
-        $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
-            task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
-        }
-    }
-    return result == KERN_SUCCESS ? Int(info.phys_footprint) : 0
-}
-
-private struct SplitMix64: RandomNumberGenerator {
-    var state: UInt64
-    init(seed: UInt64) { state = seed }
-    mutating func next() -> UInt64 {
-        state &+= 0x9E37_79B9_7F4A_7C15
-        var z = state
-        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
-        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
-        return z ^ (z >> 31)
     }
 }
 

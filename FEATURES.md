@@ -33,10 +33,12 @@ putting a window up. Sources: [Ink & Switch, "Slow Software"](https://inkandswit
 [How Much Faster is Fast Enough?](https://dl.acm.org/doi/10.1145/2702123.2702300) (CHI 2015);
 [Dan Luu, "Keyboard latency"](https://danluu.com/keyboard-latency/) (keyboards differ by up to 40 ms).
 
-**How it grows** (`make bench`, a release build off screen, made-up files at 10k, 50k, 100k, 250k and 500k, and
-clips at 1k, 5k and 20k): Pith's own work per keystroke (search, rows and drawing), in the launcher or the
-clipboard, stays ≤ 5 ms up to 100k files and ≤ 16 ms at 500k. No jumps: twice the files or clips take at most twice
-the time. One number from one Mac says nothing about a bigger home folder, so the README and the site show the growth.
+**How it grows** (`make bench`'s `GrowthBenchmark`, a release build off screen, made-up files at 10k, 50k, 100k,
+250k and 500k, and clips at 1k, 5k and 20k): Pith's own work per keystroke (the search, the rows and the tile), in
+the launcher or the clipboard, stays ≤ 5 ms 19 times in 20 up to 100k files and ≤ 16 ms at 500k. Drawing isn't in
+it: off screen the whole panel is drawn each time, about 4 ms at any size, while the screen draws only what changed,
+which the on-screen targets cover. No jumps: twice the files or clips take at most twice the time. One number from
+one Mac says nothing about a bigger home folder, so the README and the site show the growth.
 
 **Memory:** as little as the features need, with no fixed number.
 - Every part has a reason: each release lists what the memory holds (the indexes, icons, the panel's drawing
