@@ -71,4 +71,4 @@ launches it; `make stop` stops either copy.
 
 ## 9. Performance pass
 
-Status: **todo**, after milestone 3 (decision 31). Merged with milestone 2 step 8, which measures both on the same build.
+Status: **in progress**, as part of milestone 2 step 8, which measures both on the same build.

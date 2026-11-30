@@ -2,8 +2,8 @@
 
 Goal: the launcher finds any file or folder in the configured folders (by default your whole home folder) as fast as
 it finds apps, and acts on it from the keyboard: open (in the app set per type), reveal, copy, preview, zip, trash,
-open in a terminal (`FEATURES.md` §4.2–4.4, decisions 15, 18–22). Same targets: keystroke → results under 5 ms, idle
-means idle, memory well under 50 MB.
+open in a terminal (`FEATURES.md` §4.2–4.4, decisions 15, 18–22). The `FEATURES.md` §1 targets
+apply; step 8 works to them.
 
 Status values: **done**, **in review** (built and tested, waiting for Edoardo), **in progress**, **todo**.
 
@@ -108,23 +108,39 @@ Status: **done**.
 
 ## 8. Performance pass
 
-Status: **todo**, after milestone 3 (decision 31): the numbers below are decent for now. Measured on screen (with apps
-and 35.6k files):
-- **⌘P → drawn: ~27 ms**, nearly all "update". Our part, filling the empty state and the rows, takes 0.3 ms
-  offscreen, so the rest is the window server.
+Status: **in progress**. The targets are set (`FEATURES.md` §1, decision 83); next, the measuring tools (8.1).
+
+Goal: meet the `FEATURES.md` §1 targets on screen, and show how time and memory grow with the files and clips.
+
+How each change is made (AGENTS.md, Performance):
+1. Measure before it, with the same tools and the same typing list.
+2. Change one thing, and write down first what it should save.
+3. Measure twice after it. Keep it only if it beats the difference between runs; otherwise undo it and say so here.
+4. A test that fails without it, `make lint test`, snapshots unchanged pixel for pixel, and a check by hand of what it
+   touches.
+5. A trade-off (more memory for speed, a feature behaving differently) is Edoardo's call, recorded as a decision.
+
+The parts:
+- **8.1 Measuring tools:** todo.
+  - `make latency`: records the on-screen latencies while Edoardo types, then prints each one's median, 19 times in
+    20 and slowest, with the first after launch on its own.
+  - A fixed typing list (apps, files, `*.pdf`, a path with Tab, the clipboard), so runs compare.
+  - `make bench` runs over made-up files (10k, 50k, 100k, 250k, 500k) and clips (1k, 5k, 20k), and reports Pith's
+    work per keystroke and the memory per file and per clip.
+- **8.2 Baseline:** todo. Today's numbers with those tools, on the installed 0.4.0.
+- **8.3 ⌘P:** todo. Measured so far: ~27 ms, nearly all "update"; 23 ms on the Stage build. Pith's part, filling
+  the empty state and the rows, takes 0.3 ms off screen, so the rest is the window server.
   - Likely cause: the panel is resized on almost every show. It collapses when hidden and grows for the empty state,
     so ordering it in reallocates its surface.
-  - Next: keep the window at its expanded size while hidden (only the content collapses), or pre-size it, and
-    measure again.
-- **Keystroke → drawn: typically 7–10 ms** (spikes to ~25 ms). Delivery is 2–4 ms (spikes to 17), update 4–6 ms,
-  draw 0–2 ms.
-  - The update is 1.7 ms offscreen. The difference is the file results landing in a second main-thread turn, after
+  - To try: keep the window at its expanded size while hidden (only the content collapses), or pre-size it.
+- **8.4 Keystrokes:** todo. Measured so far: 8.8 ms at the median and 16.8 ms 9 times in 10 (milestone 4 step 6):
+  macOS's delivery 2.4 ms, Pith's update 3.9 ms, drawing 0.3 ms.
+  - The update is 1.7 ms off screen. The difference is the file results landing in a second main-thread turn, after
     AppKit has finished drawing the keystroke itself.
-  - Next: time search versus waiting inside "update", and try showing the apps' results synchronously in the same
-    turn, with the files merged right after.
-- **Memory, CPU and threads:** 39 MB, 25 s after launch with nothing touched, on the Stage build (30 MB for the build
-  before it, measured the same way); 6 threads, ~0% CPU. 5.9 MB is the tile's 96 px icons (design plan step 5).
-- **Stage build, on screen:** ⌘P → drawn 23 ms (one sample), keystrokes 7–12 ms (a few at 19–22 ms from delivery), so
-  the gaps above are unchanged.
-
-The baseline before this milestone (milestone 1 build): ⌘P 28–49 ms, keystrokes 4–18 ms.
+  - To try: time search versus waiting inside "update", and show the apps' results in the same turn, with the files
+    merged right after.
+- **8.5 Memory:** todo. List what the memory holds and what needs it, and check growth over a week: 48 MB after one
+  use of 0.4.0, 63 MB after two days of the step 4 build, which milestone 3 put down to Quick Look's panel (decision
+  72); to confirm.
+- **8.6 Publishing the numbers:** todo. The README and the site show how time and memory grow with files and clips,
+  with the Mac and conditions they were measured on, and claim nothing that isn't measured.

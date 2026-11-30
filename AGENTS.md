@@ -63,7 +63,7 @@ Read these before doing anything:
 
 ## Performance
 
-It's a small app, so it has to be excellent: fast, and light on memory, threads and energy. The `FEATURES.md` §1 targets are requirements: ⌘P → visible within one frame, keystroke → results in under 5 ms, ~0% idle CPU, under 50 MB idle memory.
+It's a small app, so it has to be excellent: fast, and light on memory, threads and energy. The `FEATURES.md` §1 targets are requirements (decision 83): on screen, ⌘P → panel drawn in 16 ms at the median (33 ms 19 times in 20) and a keystroke → results drawn in 8 ms (16 ms); Pith's own work per keystroke ≤ 5 ms up to 100k files, growing no faster than the files; 0 % CPU idle; and memory as little as the features need, every part with its reason.
 
 - **Threads:**
   - The main thread handles events, searches in-memory data and shows ready-made content. Nothing on it may block or wait: no file I/O, no icon or thumbnail rendering, no synchronous IPC.
@@ -83,6 +83,8 @@ It's a small app, so it has to be excellent: fast, and light on memory, threads 
   - `make logs` for live ⌘P and keystroke latencies.
   - `make stats` for the running app's memory, CPU and threads.
   - A performance change states its numbers in its step's status line.
+  - Change one thing at a time. Measure before it, then twice after it, the same way; keep it only if it beats the
+    difference between runs, else undo it and write down that it didn't help.
 
 ## Commands
 

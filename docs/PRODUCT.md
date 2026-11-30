@@ -40,9 +40,9 @@ disagree, this section wins:
 ## Product Purpose
 
 One hotkey to open anything (apps, files, folders, the launcher's own commands), another to browse and paste the
-clipboard history, and later a calculator, without touching the mouse. Success: it is on screen within one frame of ⌘P, the
-results follow each keystroke in under 5 ms, the row you want is usually the first, and when it isn't in use it costs
-nothing (~0% CPU, under 50 MB).
+clipboard history, and later a calculator, without touching the mouse. Success: it is drawn within about a frame
+of ⌘P and of each keystroke (`FEATURES.md` §1), the row you want is usually the first, and when it isn't in use it
+costs nothing (0 % CPU, and only the memory its features need).
 
 ## Positioning
 
