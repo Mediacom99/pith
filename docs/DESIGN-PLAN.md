@@ -82,9 +82,9 @@ Status: **done**. Polish, clarify and harden passes, checked by Edoardo in the i
 
 ## 8. The landing page
 
-Status: **in review**. `site/index.html` on `pith.edoardobertoli.xyz` (decision 51): Raycast's structure, pinned by
-Edoardo, in Stage's world carried to the web; through impeccable's finish review, and documented in `DESIGN.md`'s
-Website section. The direction contract is in `.impeccable/surfaces/site-index-html.md`.
+Status: **done**, published with 0.4.1. `site/index.html` on `pith.edoardobertoli.xyz` (decision 51): Raycast's
+structure, pinned by Edoardo, in Stage's world carried to the web; through impeccable's finish review, and documented
+in `DESIGN.md`'s Website section. The direction contract is in `.impeccable/surfaces/site-index-html.md`.
 - **First viewport:** the claim "Fast, small, and out of your way.", the Terminal line with its Copy (decision 67;
   Pith.dmg is a quiet line under it), and four key caps (⌘P, te, ⌘K, ⌘⇧V) that switch the real panel underneath in one
   frame, as do the same keys pressed on the page.
