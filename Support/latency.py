@@ -50,7 +50,7 @@ def running_pids():
     return sorted(int(pid) for pid in found)
 
 
-def record(seconds=None, typist=None, pace=None, countdown=5):
+def record(seconds=None, typist=None, pace=None, countdown=10):
     """Records until done, and returns the recording and whether it covers the whole list."""
     folder = os.path.join(".build", "latency")
     os.makedirs(folder, exist_ok=True)
@@ -177,7 +177,7 @@ def main():
     elif arguments.typist:
         recordings = []
         for number, pace in enumerate(PACES):
-            path, finished = record(typist=arguments.typist, pace=pace, countdown=5 if number == 0 else 2)
+            path, finished = record(typist=arguments.typist, pace=pace, countdown=10 if number == 0 else 2)
             recordings.append(path)
             if not finished:
                 print("The typist stopped early: this recording covers part of the list.\n")

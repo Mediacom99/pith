@@ -292,9 +292,9 @@ brackets; and the app's own work, which has to stay small as the number of files
 
 | | Target | Measured |
 |---|---|---|
-| ⌘P → panel | 16 ms (33 ms) on screen | 0.6–0.8 ms of the app's own work; 23 ms (26 ms) on screen, mostly the window server (being worked on) |
-| Keystroke → results | 8 ms (16 ms) on screen; 5 ms of work up to 100,000 files | 2.3–2.9 ms of work over 110 apps and 35,800 files; 11 ms (28 ms) on screen, the slow ones mostly keys typed in the first half second after the panel opens (being worked on) |
-| ⌘⇧V with a month of clipboard | 16 ms (33 ms) on screen | 1.4 ms of work for 5,000 clips with 312 screenshots, and 27 ms (28 ms) on screen with a real history of a few hundred clips (being worked on); a keystroke in it 0.16 ms of work, 17 ms (27 ms) on screen |
+| ⌘P → panel | 16 ms (33 ms) on screen | 0.6–0.8 ms of the app's own work; 24–26 ms (28–29 ms) on screen, mostly the window server (being worked on) |
+| Keystroke → results | 8 ms (16 ms) on screen; 5 ms of work up to 100,000 files | 2.3–2.9 ms of work over 110 apps and 35,800 files; on screen 10 ms (25–27 ms) typing at an average speed, 17 ms (27–28 ms) typing fast, the slow ones mostly keys typed in the first half second after the panel opens (being worked on) |
+| ⌘⇧V with a month of clipboard | 16 ms (33 ms) on screen | 1.4 ms of work for 5,000 clips with 312 screenshots, and 26–27 ms (29–32 ms) on screen with a real history of a few hundred clips (being worked on); a keystroke in it 0.16 ms of work, 16–19 ms (20–24 ms) on screen |
 | Clipboard search | 5 ms of work | 0.01–1.6 ms over 5,000 clips; 2.4 ms at worst, with every clip at 4,096 characters |
 | Loading a month of clipboard at launch | | 5.8 ms |
 | Idle CPU | 0% | 0%, about 7 wakeups a minute: no polling but the clipboard's change check, which macOS coalesces |
@@ -309,8 +309,8 @@ brackets; and the app's own work, which has to stay small as the number of files
   folder with the default rules. The clipboard's run over a generated month: 5,000 clips, mostly short texts, some
   long, a few at the 4,096-character cap, and 312 screenshots stored as files with their thumbnails.
 - **On screen** (`make latency`): Pith logs the time from the hotkey or key press to the panel drawn, while a fixed
-  list is typed: 20 searches and 20 clipboard openings. The numbers above were typed by hand; from now on a small
-  tool types the list, at 52 words a minute (an average person) and at 100 (a fast typist), so runs compare.
+  list is typed: 20 searches and 20 clipboard openings. A small tool types it the same way every time, at 52 words a
+  minute (an average person) and at 100 (a fast typist), twice each; the ranges cover both runs.
 - **Memory, CPU and threads** (`footprint` every 2 s, `heap` after each step, `top`): the installed app right after
   launch, then after each use in turn, 20 s apart. At launch 22.5 MB of the 43 MB is the heap and 5.8 MB the icon
   bitmaps. Quick Look runs inside Pith: its first preview adds 6 MB of heap that stays, and a long PDF scrolled in it

@@ -109,8 +109,8 @@ Status: **done**.
 ## 8. Performance pass
 
 Status: **in progress**. The targets are set (`FEATURES.md` §1, decision 83), the measuring tools built (8.1, with
-the typist, decision 84) and the baseline measured (8.2): on screen, all four latencies miss their targets. Next: the
-typist's baseline, then 8.3.
+the typist, decision 84) and the baseline measured (8.2): on screen, all four latencies miss their targets at both
+paces. Next: 8.3.
 
 Goal: meet the `FEATURES.md` §1 targets on screen, and show how time and memory grow with the files and clips.
 
@@ -137,9 +137,10 @@ The parts:
   - The typist (`Sources/Typist/`, decision 84): `make latency AUTO=1` has it type the list into the running Pith,
     once at 52 words a minute (a key every 231 ms, held 116 ms) and once at 100 (every 120 ms, held 104 ms), into one
     recording each, summarized apart. It posts key presses where a keyboard's enter, with the keys of the layout in
-    use; before every key it asks the window server whether Pith's panel is up, and stops if it isn't or the mouse
-    moves. `typist --check` lists the keys each line presses, pressing none. About 3 minutes; it needs Accessibility
-    access for the terminal app it runs in.
+    use; before every key it asks the window server whether Pith's panel is up, and stops if it isn't or the mouse is
+    used (a click, or the pointer moved more than 50 points: a nudge or a jittery mouse doesn't count). It starts 10 s
+    after it's run. `typist --check` lists the keys each line presses, pressing none. About 3 minutes; it needs
+    Accessibility access for the terminal app it runs in.
 - **8.2 Baseline:** done. Off screen (`GrowthBenchmark`, 2026-11-30):
   - Files, the update: median 2.1 ms at 10k, 2.3 at 50k, 2.4 at 100k, 2.7 at 250k, 2.9 at 500k (50× the files, 1.4×
     the time); 19 times in 20 6.3, 7.3, 6.7, 5.8 and 7.2 ms. So ≤ 16 ms at 500k and no jumps are met, ≤ 5 ms up to
@@ -162,21 +163,31 @@ The parts:
     - Keys typed in the first 0.6 s after the panel opens wait about a frame before Pith's code sees them: 48 of 51
       have over 8 ms of delivery, 15 ms at the median. After 0.6 s the median is 2.1 ms, and 17 of 95 are over 8 ms.
       That's most of both keystroke tails, and the clipboard's median, whose short queries are typed right after ⌘⇧V.
-    - By the typist: todo. Two runs on the same build give the baseline at each pace, and how much runs differ.
-- **8.3 ⌘P and ⌘⇧V:** todo. Measured (8.2): ⌘P 22.6 ms at the median, 21.7 ms of it the update, which ranges from
-  14.7 to 28.7 ms. Pith's part, filling the empty state and the rows, takes 0.3 ms off screen, so the rest is the
-  window server. ⌘⇧V goes through the same code (`present`) and takes as long, so a fix should serve both.
+  - On screen by the typist (`make latency AUTO=1`, 2026-11-30, the same build and display, two runs at each pace).
+    Median and 19 times in 20, one run, then the other:
+    - 52 words a minute: ⌘P 24.6 / 29.3 and 24.3 / 28.7 ms; ⌘⇧V 25.7 / 28.9 and 26.3 / 31.5 ms; a keystroke in the
+      launcher 10.2 / 26.5 and 10.0 / 24.9 ms, in the clipboard 17.9 / 21.4 and 15.6 / 20.4 ms.
+    - 100 words a minute: ⌘P 23.6 / 29.4 and 25.5 / 28.4 ms; ⌘⇧V 26.7 / 31.8 and 26.8 / 29.0 ms; a keystroke in the
+      launcher 16.8 / 27.3 and 17.1 / 28.4 ms, in the clipboard 18.1 / 23.7 and 19.4 / 24.0 ms.
+    - Two runs differ by 0.1–2.3 ms at the median and 0.3–2.8 ms 19 times in 20, by measure: a change counts when it
+      beats that difference for the measures it changes.
+    - Typing faster puts more keys in the first 0.6 s after the panel opens: a launcher keystroke's delivery is
+      11.4–11.8 ms at the median at 100 words a minute, 2.1–2.9 ms at 52.
+- **8.3 ⌘P and ⌘⇧V:** todo. Measured (8.2, the typist): ⌘P 23.6–25.5 ms at the median and 28.4–29.4 ms 19 times in
+  20, 22–24 ms of it the update. Pith's part, filling the empty state and the rows, takes 0.3 ms off screen, so the
+  rest is the window server. ⌘⇧V goes through the same code (`present`) and takes as long, so a fix should serve both.
   - Likely cause: the panel is resized on almost every show. It collapses when hidden and grows for the empty state,
     so ordering it in reallocates its surface.
   - To try: keep the window at its expanded size while hidden (only the content collapses), or pre-size it.
-- **8.4 Keystrokes:** todo. Measured (8.2): in the launcher 11.3 ms at the median and 27.5 ms 19 times in 20; in the
-  clipboard 16.8 ms and 26.6 ms.
+- **8.4 Keystrokes:** todo. Measured (8.2, the typist): in the launcher 10.0–10.2 ms at the median and 24.9–26.5 ms
+  19 times in 20 at 52 words a minute, 16.8–17.1 and 27.3–28.4 ms at 100; in the clipboard 15.6–19.4 ms and
+  20.4–24.0 ms.
   - Most of the tail is delivery, from the key press to Pith's code starting on it, which waits about a frame in the
-    first 0.6 s after the panel opens. Delivery covers macOS passing the key on, AppKit and the text field inserting
+    first 0.6 s after the panel opens; at 100 words a minute, most of the median too. Delivery covers macOS passing the key on, AppKit and the text field inserting
     it, and whatever the main thread is busy with first; the field editor's text services are already off
     (`searchEditor`). To find what happens in that 0.6 s: a Time Profiler trace (`xctrace`) of the installed app
     while typing right after ⌘P.
-  - The update is 5.3 ms on screen, about 2 ms off screen at this size (8.2). The difference is the file results
+  - The update is 4.2–4.9 ms on screen, about 2 ms off screen at this size (8.2). The difference is the file results
     landing in a second main-thread turn, after AppKit has finished drawing the keystroke itself.
   - To try: time search versus waiting inside "update", and show the apps' results in the same turn, with the files
     merged right after.
