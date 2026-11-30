@@ -12,7 +12,7 @@ Status values: **done**, **in review** (built and tested, waiting for Edoardo), 
 
 ## 1. `[open_with]` lists, and Open Config
 
-Status: **in review**. 137 + 150 tests pass; each new one fails without its fix.
+Status: **done**, published in 0.4.0. 137 + 150 tests pass; each new one fails without its fix.
 - In `[open_with]`, a list makes its key an app and its items extensions or types (decision 82):
   `"Visual Studio Code" = ["md", "txt", "json"]`. The one-line form stays: `md = "Visual Studio Code"`. Either form
   takes `md`, `.md` or `*.md`, in any case. An empty list sets nothing.
@@ -26,8 +26,8 @@ Status: **in review**. 137 + 150 tests pass; each new one fails without its fix.
 
 ## 2. System Settings pages
 
-Status: **in review**. 138 + 155 tests pass; each new one fails without its fix. On this Mac: 43 pages, read in 16 ms
-at launch on a worker (Release).
+Status: **done**, published in 0.4.0. 138 + 155 tests pass; each new one fails without its fix. On this Mac: 43 pages,
+read in 16 ms at launch on a worker (Release).
 - `SettingsScanner` reads the extensions in `/System/Library/ExtensionKit/Extensions` whose extension point is
   `com.apple.Settings.extension.ui` and that a link can open, limited to the ones System Settings lists: its
   `Sidebar*.plist` and General's `hosted_bundles` (without the sidebar file, every one that opens).
@@ -48,7 +48,8 @@ at launch on a worker (Release).
 
 ## 3. Search by extension
 
-Status: **in review**. 139 + 158 tests pass; each new one fails without its fix. The snapshots are unchanged.
+Status: **done**, published in 0.4.0. 139 + 158 tests pass; each new one fails without its fix. The snapshots are
+unchanged.
 - A query word like `*.pdf` (or `*.tar.gz`) keeps only files whose name ends with it, ignoring case and accents;
   folders, apps, commands and settings pages never match it (decision 80). `*.png *.jpg` takes either. The whole
   extension, as in a terminal: `*.pd` finds nothing. In the clipboard it stays a word like any other.
@@ -63,7 +64,8 @@ Status: **in review**. 139 + 158 tests pass; each new one fails without its fix.
 
 ## 4. Paths with completion
 
-Status: **in review**. 140 + 161 tests pass; each new one fails without its fix. The other snapshots are unchanged.
+Status: **done**, published in 0.4.0. 140 + 161 tests pass; each new one fails without its fix. The other snapshots are
+unchanged.
 - A query that starts with `/` or `~/` is a path (decision 81, `PathQuery`). The list shows what's in the folder typed
   so far (up to the last `/`, `~` expanded, doubled slashes made one), narrowed to the names that start with the rest,
   ignoring case and accents, sorted as Finder sorts, up to the 50 rows. A link to a folder is a folder; a package (an
@@ -86,7 +88,8 @@ Status: **in review**. 140 + 161 tests pass; each new one fails without its fix.
 
 ## 5. Design review
 
-Status: **in review**. 141 + 162 tests pass; each new one fails without its fix. The other snapshots are unchanged.
+Status: **done**, published in 0.4.0. 141 + 162 tests pass; each new one fails without its fix. The other snapshots are
+unchanged.
 - `/impeccable critique` of the new rows on their snapshots, light and dark: 29/40. Edoardo picked all five fixes:
   - A path's rows don't repeat the folder typed.
   - `*.pdf` alone: the tile says when the file was modified, which is the order.
@@ -99,7 +102,7 @@ Status: **in review**. 141 + 162 tests pass; each new one fails without its fix.
 
 ## 6. Performance
 
-Status: **in review**. 141 + 162 tests pass.
+Status: **done**, published in 0.4.0. 141 + 162 tests pass.
 - **`*.pdf`** (`make bench`, Release, the home folder's 35,736 entries): `*.pdf` 0.068 ms, `*.txt` 0.082 ms,
   `budget *.pdf` 0.050 ms; through the engine and back 0.06–0.08 ms. 100,500 made-up files that are all `.txt`:
   0.14 ms.
