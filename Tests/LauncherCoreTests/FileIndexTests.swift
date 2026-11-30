@@ -338,7 +338,12 @@ struct FileIndexTests {
             files.setModified(path, UInt32(seconds))
         }
         #expect(files.search("*.pdf", limit: 10).map(\.path) == ["/f/Report.PDF", "/f/Old Budget.pdf"])
+        #expect(
+            files.search("*.pdf", limit: 10).map(\.modified)
+                == [300, 100].map(Date.init(timeIntervalSinceReferenceDate:)),
+            "listed by date, with the dates")
         #expect(files.search("budget *.pdf", limit: 10).map(\.path) == ["/f/Old Budget.pdf"])
+        #expect(files.search("budget *.pdf", limit: 10).map(\.modified) == [nil], "ranked by name: no date")
         #expect(files.search("*.pdf budget", limit: 10).map(\.path) == ["/f/Old Budget.pdf"], "in any order")
         #expect(
             files.search("*.png *.pdf", limit: 10).map(\.path) == [

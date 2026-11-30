@@ -163,6 +163,11 @@ public final class FileSearchEngine: @unchecked Sendable {
         }
     }
 
+    /// Searches `index` from now on, as if a scan had built it: the snapshots' made-up files. Nothing is watched.
+    public func use(_ index: FileIndex) async {
+        await run { [self] in self.index = index }
+    }
+
     public var count: Int {
         get async { await run { [self] in index.count } }
     }

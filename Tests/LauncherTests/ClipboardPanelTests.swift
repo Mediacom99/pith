@@ -842,6 +842,7 @@ struct ClipboardPanelTests {
             case .item(let item): item.name
             case .action(let action): "\(action)"
             case .problem(let message): message
+            case .folderProblem(let problem, let folder): LauncherViewController.folderProblemTitle(problem, folder)
             case .clipAction(let action): action.title(canPaste: panel.launcher.canPaste, linkApp: nil)
             }
         }

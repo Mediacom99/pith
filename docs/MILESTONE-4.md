@@ -58,7 +58,8 @@ Status: **in review**. 139 + 158 tests pass; each new one fails without its fix.
   the matches took 0.2 ms for 201 PDFs and 3.6 ms for 4,665 `.ts` files, close to the 5 ms budget. Keeping them costs
   4 bytes an entry (140 KB) and makes the scan about 3 % slower (126 → 130 ms), and the newest are then found in one
   pass. The scan `stat`s each entry (no more `FTS_NOSTAT`), and a change FSEvents reports updates its time.
-- No snapshot of its own: the rows are ordinary file rows.
+- The tile says when the selected file was modified ("PDF document · modified today at 12:48"), since that's the
+  order; ranked by name (`budget *.pdf`), it says when it was opened, as usual. A snapshot, `extension`.
 
 ## 4. Paths with completion
 
@@ -78,13 +79,23 @@ Status: **in review**. 140 + 161 tests pass; each new one fails without its fix.
   dot) show once the part after the last `/` starts with one. A folder that doesn't exist, or that macOS won't let
   Pith read, lists nothing.
 - `acme deploy` (no leading `/` or `~/`) keeps the path words of decision 23.
-- A snapshot, `path`: `~/Documents/ac` on a made-up folder. For step 5: each row repeats the folder that's typed.
+- The rows show the name alone (the folder is in the query), and a selected folder's tile says "⇥ shows what's
+  inside". A folder that can't be listed says why in place of the rows: it doesn't exist, it's a file, its
+  permissions, or macOS keeping it private, where ⏎ opens Full Disk Access.
+- Snapshots: `path` (`~/Documents/ac` on a made-up folder, Acme selected), `path-missing`, `path-private`.
 
 ## 5. Design review
 
-Status: **todo**.
-- `/impeccable critique` of the new rows on their snapshots, light and dark: a settings page, `*.pdf`, a path.
-  Edoardo picks the fixes; `docs/DESIGN.md` takes in what's new.
+Status: **in review**. 141 + 162 tests pass; each new one fails without its fix. The other snapshots are unchanged.
+- `/impeccable critique` of the new rows on their snapshots, light and dark: 29/40. Edoardo picked all five fixes:
+  - A path's rows don't repeat the folder typed.
+  - `*.pdf` alone: the tile says when the file was modified, which is the order.
+  - A folder that can't be listed says why instead of looking like no match: "~/Documnts doesn't exist",
+    "~/notes.md isn't a folder", "Pith can't read ~/x"; for one macOS keeps private, ⏎ opens Full Disk Access. Only
+    that row ends in ↩, since ⏎ does nothing on the others.
+  - A settings page's tile says "System Settings" once, and when it was opened once it was.
+  - A folder in a path says on the tile what Tab does: "Folder · ⇥ shows what's inside" (not in ⌘K).
+- `docs/DESIGN.md` has the settings pages, the paths and the folder notices.
 
 ## 6. Performance
 

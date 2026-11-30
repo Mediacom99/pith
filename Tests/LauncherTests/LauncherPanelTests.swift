@@ -79,6 +79,7 @@ private func names(_ rows: [Row], for item: Item? = nil) -> [String] {
         case .problem(let message): message
         case .clip(let clip): ClipText.title(of: clip).text
         case .notice(let notice): LauncherViewController.noticeTitle(notice)
+        case .folderProblem(let problem, let folder): LauncherViewController.folderProblemTitle(problem, folder)
         case .clipAction(let action): action.title(canPaste: false, linkApp: nil)
         }
     }
@@ -652,6 +653,7 @@ struct LauncherPanelTests {
         press("down", in: panel)
         let tile = panel.launcher.tile.content
         #expect((tile.name, tile.place, tile.primary) == ("Displays", "System Settings", "Open"))
+        #expect(tile.kind.isEmpty, "never opened: its place already says what it is")
         #expect(tile.secondary == nil)
         let cell = try #require(
             panel.launcher.tableView.view(atColumn: 0, row: 1, makeIfNecessary: false) as? ResultCell)
@@ -660,15 +662,25 @@ struct LauncherPanelTests {
 
         panel.launcher.toggleActions()
         #expect(panel.launcher.rows == [.item(app), .item(page)], "no actions list")
+        var opened: [URL] = []
+        panel.launcher.openSettings = { opened.append($0) }
+        press("return", in: panel)
+        #expect(opened == [page.settingsURL])
+
+        let again = makePanel(items: [page, app], opened: [page.id])
+        await type("displays", in: again)
+        press("down", in: again)
+        #expect(again.launcher.tile.content.kind.hasPrefix("opened "))
     }
 
     /// `*.pdf` lists only PDFs, newest first: no app, however well its name matches (decision 80).
     @Test func anExtensionListsItsFilesNewestFirst() async throws {
         let folder = try TemporaryDirectory()
-        for (name, age) in [("Old Budget.pdf", 300.0), ("New Report.pdf", 10.0), ("notes.txt", 5.0)] {
+        let newest = Date(timeIntervalSinceReferenceDate: Date.now.timeIntervalSinceReferenceDate.rounded(.down) - 10)
+        for (name, age) in [("Old Budget.pdf", 300.0), ("New Report.pdf", 0), ("notes.txt", -5)] {
             try folder.makeFile(name)
             try FileManager.default.setAttributes(
-                [.modificationDate: Date.now.addingTimeInterval(-age)],
+                [.modificationDate: newest.addingTimeInterval(-age)],
                 ofItemAtPath: folder.url.appending(path: name).path)
         }
         let files = FileSearchEngine()
@@ -678,8 +690,11 @@ struct LauncherPanelTests {
 
         await type("*.pdf", in: panel)
         #expect(names(panel.launcher.rows) == ["New Report.pdf", "Old Budget.pdf"])
+        // The tile shows the order: when the file was modified.
+        #expect(panel.launcher.tile.content.kind.hasSuffix("modified today at " + DateWords.time.string(from: newest)))
         await type("budget *.pdf", in: panel)
         #expect(names(panel.launcher.rows) == ["Old Budget.pdf"])
+        #expect(!panel.launcher.tile.content.kind.contains("modified"), "ranked by name")
     }
 
     /// A path lists what's in its folder, narrowed as it's typed; Tab fills in the selected name, and a folder's
@@ -713,6 +728,61 @@ struct LauncherPanelTests {
         await type("gizmo", in: panel)
         #expect(press("tab", in: panel), "taken, so it doesn't leave the field")
         #expect(panel.launcher.searchField.stringValue == "gizmo")
+    }
+
+    /// A path's rows don't repeat the folder typed. On the tile a folder says what Tab does, except in ⌘K, where Tab
+    /// does nothing. A folder that can't be listed says why, in place of its rows; ⏎ opens Full Disk Access for one
+    /// macOS keeps private, and does nothing for a typo (decision 81).
+    @Test func aPathSaysWhatTabDoesAndWhyAFolderCantBeListed() async throws {
+        let folder = try TemporaryDirectory()
+        for file in ["Reports/q3.numbers", "notes.md"] { try folder.makeFile(file) }
+        try folder.makeFolder("Locked")
+        let locked = folder.url.appending(path: "Locked").path
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: locked)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: locked) }
+        let root = folder.url.path
+        let panel = makePanel(items: apps)
+        var opened: [URL] = []
+        panel.launcher.openSettings = { opened.append($0) }
+
+        await type(root + "/", in: panel)
+        #expect(names(panel.launcher.rows) == ["Locked", "notes.md", "Reports"])
+        let cell = try #require(
+            panel.launcher.tableView.view(atColumn: 0, row: 1, makeIfNecessary: false) as? ResultCell)
+        #expect(cell.detail.isEmpty, "the folder is in the query")
+        #expect(panel.launcher.tile.content.place == LauncherViewController.folder(of: folder.url.appending(path: "x")))
+        #expect(panel.launcher.tile.content.kind.hasSuffix("⇥ shows what's inside"))
+        press("down", in: panel)
+        #expect(!panel.launcher.tile.content.kind.contains("⇥"), "a file: Tab only fills its name in")
+        press("down", in: panel)
+        panel.launcher.toggleActions()
+        #expect(!panel.launcher.tile.content.kind.contains("⇥"), "Tab does nothing in ⌘K")
+        panel.launcher.toggleActions()
+        #expect(panel.launcher.tile.content.kind.hasSuffix("⇥ shows what's inside"), "back from ⌘K")
+
+        await type(root + "/Reprts/", in: panel)
+        #expect(panel.launcher.rows == [.folderProblem(.missing, folder: root + "/Reprts")])
+        #expect(panel.launcher.tile.content.name == root + "/Reprts doesn't exist")
+        #expect(panel.launcher.tile.content.primary.isEmpty, "a typo is fixed by typing")
+        let problemCell = try #require(
+            panel.launcher.tableView.view(atColumn: 0, row: 0, makeIfNecessary: false) as? ResultCell)
+        #expect(problemCell.openKey.isEmpty, "no ↩ where ⏎ does nothing")
+        press("return", in: panel)
+        #expect(opened.isEmpty)
+        await type(root + "/notes.md/", in: panel)
+        #expect(panel.launcher.rows == [.folderProblem(.notAFolder, folder: root + "/notes.md")])
+        await type(root + "/Locked/", in: panel)
+        #expect(panel.launcher.rows == [.folderProblem(.notPermitted, folder: root + "/Locked")])
+        #expect(panel.launcher.tile.content.primary.isEmpty)
+
+        // macOS keeping one private, made up: tests can't make it deny a folder.
+        panel.launcher.folderListing = FolderListing(folder: root + "/Mail/", entries: [], problem: .keptPrivate)
+        await type(root + "/Mail/", in: panel)
+        #expect(panel.launcher.tile.content.name == "Pith can't read \(root)/Mail")
+        #expect(panel.launcher.tile.content.primary == "Open Settings")
+        #expect(problemCell.openKey == "↩")
+        press("return", in: panel)
+        #expect(opened == [LauncherViewController.fullDiskAccess])
     }
 
     @Test func recentListsFilesToo() {

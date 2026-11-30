@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T12:00:00Z",
+  "generatedAt": "2026-11-30T11:42:41Z",
   "title": "Design System: launcher",
   "extensions": {
     "colorMeta": {
@@ -127,7 +127,7 @@
       "name": "Row",
       "kind": "custom",
       "refersTo": "row",
-      "description": "A 32 pt result row on one line: 20 pt icon, name, folder in quiet gray; \"running\" at the end of a running app.",
+      "description": "A 32 pt result row on one line: 20 pt icon, name, folder in quiet gray; \"running\" at the end of a running app. A settings page shows \"System Settings\" in the folder's place; a path's rows show the name alone, since the folder is in the query.",
       "html": "<div class=\"ds-row\"><span class=\"ds-row-icon\"></span><span class=\"ds-row-title\">Acme</span><span class=\"ds-row-detail\">~/Documents</span><span class=\"ds-row-tag\"></span></div><div class=\"ds-row\"><span class=\"ds-row-icon\"></span><span class=\"ds-row-title\">Finder</span><span class=\"ds-row-detail\"></span><span class=\"ds-row-tag\">running</span></div>",
       "css": ".ds-row { width: 680px; height: 32px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: baseline; font-family: -apple-system, system-ui, sans-serif; } .ds-row-icon { width: 20px; height: 20px; align-self: center; border-radius: 5px; background: #E6E6E6; margin-right: 10px; flex: none; } .ds-row-title { font-size: 14px; color: rgba(0,0,0,0.85); } .ds-row-detail { font-size: 12px; color: #666666; margin-left: 6px; flex: 1; } .ds-row-tag { font-size: 11px; color: #666666; } @media (prefers-color-scheme: dark) { .ds-row-icon { background: #454545; } .ds-row-title { color: rgba(255,255,255,0.85); } .ds-row-detail, .ds-row-tag { color: #A1A1A1; } }"
     },
@@ -154,6 +154,14 @@
       "description": "A config problem at the top of the empty state, with the orange triangle as its icon; ⏎ opens the config file.",
       "html": "<div class=\"ds-row-problem\"><svg class=\"ds-row-problem-icon\" width=\"14\" height=\"13\" viewBox=\"0 0 14 13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"><path d=\"M7 1 13 12H1z\"/><path d=\"M7 5v3.2M7 10v.2\"/></svg><span class=\"ds-row-problem-title\">Config problem, line 3: unknown setting \"theme\"</span></div>",
       "css": ".ds-row-problem { width: 680px; height: 32px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; font-family: -apple-system, system-ui, sans-serif; } .ds-row-problem-icon { color: #C93400; margin: 0 13px 0 3px; } .ds-row-problem-title { font-size: 14px; color: rgba(0,0,0,0.85); } @media (prefers-color-scheme: dark) { .ds-row-problem-icon { color: #FF9F0A; } .ds-row-problem-title { color: rgba(255,255,255,0.85); } }"
+    },
+    {
+      "name": "Folder Problem Row",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "In place of a path's rows when its folder can't be listed: the sentence from the tile, questionmark.folder or lock in quiet gray, selected but with no ↩, since ⏎ does nothing. A folder macOS keeps private takes the orange triangle and ↩ (Full Disk Access).",
+      "html": "<div class=\"ds-row-folder\"><svg class=\"ds-row-folder-icon\" width=\"16\" height=\"13\" viewBox=\"0 0 16 13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"><path d=\"M1 2.5A1.5 1.5 0 0 1 2.5 1H6l1.5 1.5h6A1.5 1.5 0 0 1 15 4v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 10.5z\"/><path d=\"M6.6 5.6a1.4 1.4 0 1 1 1.9 1.3c-.4.2-.5.5-.5.9M8 10v.1\"/></svg><span class=\"ds-row-folder-title\">~/Documnts doesn't exist</span></div>",
+      "css": ".ds-row-folder { width: 664px; margin: 0 8px; height: 32px; box-sizing: border-box; padding: 0 10px; display: flex; align-items: center; background: rgba(0,0,0,0.07); border-radius: 7px; font-family: -apple-system, system-ui, sans-serif; } .ds-row-folder-icon { color: #666666; margin: 0 12px 0 2px; } .ds-row-folder-title { font-size: 14px; color: rgba(0,0,0,0.85); }"
     },
     {
       "name": "Web Action Button",
@@ -210,7 +218,7 @@
     "rules": [
       { "name": "The No-Accent Rule", "body": "Nothing in the panel is filled or tinted with the accent color or any brand hue. The selection is a gray fill plus ↩.", "section": "colors" },
       { "name": "The Meaning-Only Rule", "body": "Red appears only for a second ⏎ that destroys, and orange only for a setup problem you fix with ⏎. A new hue needs a new meaning first.", "section": "colors" },
-      { "name": "The Fill-Is-Not-Enough Rule", "body": "A low-contrast fill never carries state alone: the selected row ends in ↩ and the tile names the item.", "section": "colors" },
+      { "name": "The Fill-Is-Not-Enough Rule", "body": "A low-contrast fill never carries state alone: the selected row ends in ↩ and the tile names the item. A row that ⏎ does nothing on (a folder that doesn't exist) ends in nothing, and its tile has no keys.", "section": "colors" },
       { "name": "The 11 pt Floor Rule", "body": "No text is smaller than 11 pt.", "section": "typography" },
       { "name": "The Cut-in-the-Middle Rule", "body": "Names and folders that don't fit truncate in the middle, so both the start and the extension stay visible (`Quarterly_Bud…Review.pdf`).", "section": "typography" },
       { "name": "The One-Baseline Rule", "body": "Everything on a row (name, folder, \"running\", ↩) sits on the name's baseline.", "section": "typography" },

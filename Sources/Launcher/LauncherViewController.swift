@@ -122,6 +122,9 @@ final class LauncherViewController: NSViewController {
     }
     /// Opens a clip's link in an app (nil: its default). Tests swap it out, so they never open a browser.
     lazy var openLink: (URL, _ app: URL?) -> Void = { [weak self] in self?.open($0, with: $1) }
+    /// Opens a System Settings page: a settings result, or Full Disk Access for a folder macOS keeps private. Tests
+    /// swap it, so System Settings never comes forward.
+    lazy var openSettings: (URL) -> Void = { [weak self] in self?.open($0, with: nil) }
     /// Quits or force-quits a running app. Tests swap it out, so they never quit a real one.
     var quitApp: (NSRunningApplication, _ force: Bool) -> Void = { app, force in
         if force { app.forceTerminate() } else { app.terminate() }
@@ -174,6 +177,11 @@ final class LauncherViewController: NSViewController {
     /// The folder a path query lists, read once and narrowed as its last part is typed (decision 81); forgotten when
     /// the panel closes, so it's read fresh next time.
     var folderListing: FolderListing?
+    /// The rows are a folder's contents, typed as a path: they don't repeat the folder, which the query shows, and the
+    /// tile says what Tab does on a folder. Set with the rows.
+    private(set) var listsFolder = false
+    /// When each file listed newest first was modified (`*.pdf` alone, decision 80), for the tile to show the order.
+    private(set) var modifiedTimes: [String: Date] = [:]
     /// The learned ranking, per index item. Recomputed on every show, since it fades with time.
     private var boosts: [Int32] = []
     /// What the list shows. Empty while the panel is just the search bar.
@@ -386,9 +394,11 @@ final class LauncherViewController: NSViewController {
             }
             update(rows, selecting: selection, keystroke: keystroke)
         } else if query.allSatisfy(\.isWhitespace) {
+            modifiedTimes = [:]
             let (rows, selection) = emptyStateRows()
             update(rows, selecting: selection, keystroke: keystroke)
         } else if let path = PathQuery(query) {
+            modifiedTimes = [:]
             if let listing = folderListing, listing.folder == path.folder {
                 update(rows(in: listing, matching: path.prefix), selecting: 0, keystroke: keystroke)
                 return
@@ -414,7 +424,14 @@ final class LauncherViewController: NSViewController {
                     generation == searchGeneration
                 else { return }
                 awaitingFiles = false
+                let times = Dictionary(
+                    hits.compactMap { hit in hit.modified.map { (hit.path, $0) } },
+                    uniquingKeysWith: { first, _ in first })
+                let timesChanged = times != modifiedTimes
+                modifiedTimes = times
                 update(merge(apps: apps, files: hits), selecting: 0, keystroke: keystroke)
+                // The same files, now listed by date or no longer: the tile says so.
+                if timesChanged { updateTile() }
                 if let key = keyAfterSearch {
                     keyAfterSearch = nil
                     _ = perform(key)
@@ -428,7 +445,9 @@ final class LauncherViewController: NSViewController {
         _ new: [Row], selecting selection: Int, keystroke: (event: TimeInterval, handled: TimeInterval)?
     ) {
         // Rows that typing brought are the user's doing; others (a copy, the apps changing) aren't (`PreviewTarget`).
-        if new != rows || isExpanded != shouldExpand(new) { show(new, selecting: selection, byUser: keystroke != nil) }
+        if new != rows || isExpanded != shouldExpand(new) || listsFolder != queryIsPath {
+            show(new, selecting: selection, byUser: keystroke != nil)
+        }
         if let keystroke {
             let updated = ProcessInfo.processInfo.systemUptime
             view.window?.displayIfNeeded()
@@ -455,11 +474,23 @@ final class LauncherViewController: NSViewController {
         return ranked.prefix(Self.resultLimit).map { .item($0.element.item) }
     }
 
-    /// A path's rows: what's in its folder whose names start with what's typed, as Finder sorts them.
+    /// A path's rows: what's in its folder whose names start with what's typed, as Finder sorts them, or why the
+    /// folder can't be listed.
     private func rows(in listing: FolderListing, matching prefix: String) -> [Row] {
-        listing.matching(prefix, limit: Self.resultLimit).map { entry in
+        if let problem = listing.problem {
+            return [
+                .folderProblem(
+                    problem, folder: (String(listing.folder.dropLast()) as NSString).abbreviatingWithTildeInPath)
+            ]
+        }
+        return listing.matching(prefix, limit: Self.resultLimit).map { entry in
             .item(Item(path: listing.path(of: entry), isFolder: entry.isFolder))
         }
+    }
+
+    /// The launcher's query is a path, outside ⌘K: its rows are a folder's contents.
+    private var queryIsPath: Bool {
+        mode == .launcher && sublist == nil && PathQuery.isPath(searchField.stringValue)
     }
 
     /// Tab in a path: the selected name in place of what's typed after the last slash, and a folder's contents next.
@@ -549,6 +580,7 @@ final class LauncherViewController: NSViewController {
 
     func show(_ new: [Row], selecting selection: Int, byUser: Bool) {
         rows = new
+        listsFolder = queryIsPath
         if !rows.isEmpty {
             if tableRows.isEmpty {
                 tableRows = rows

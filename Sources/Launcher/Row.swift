@@ -13,6 +13,8 @@ enum Row: Equatable {
     case clipAction(ClipAction)
     /// Above the clipboard's clips: recording paused, or the clipboard not readable.
     case notice(ClipboardNotice)
+    /// In place of a path's rows: why its folder can't be listed, and the folder as `~/Documents` (decision 81).
+    case folderProblem(FolderListing.Problem, folder: String)
 }
 
 /// A list shown in place of the search, from ⌘K.

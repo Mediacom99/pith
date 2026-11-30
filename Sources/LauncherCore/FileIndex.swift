@@ -7,6 +7,8 @@ public struct FileHit: Sendable, Equatable {
     public let isFolder: Bool
     /// Match score plus history boost, comparable with `SearchIndex` scores.
     public let score: Int32
+    /// When it was last modified, for files listed newest first (an extension alone, decision 80); nil otherwise.
+    public let modified: Date?
 }
 
 /// The in-memory index of files and folders, matched by name.
@@ -257,8 +259,12 @@ public struct FileIndex: Sendable {
 
         var merged = TopMatches(limit: limit)
         for candidate in tops.joined() { merged.insert(candidate) }
+        let byDate = words.isEmpty
         return merged.items.map {
-            FileHit(path: path(of: Int32($0.index)), isFolder: flags[$0.index] & Self.folder != 0, score: $0.score)
+            FileHit(
+                path: path(of: Int32($0.index)), isFolder: flags[$0.index] & Self.folder != 0, score: $0.score,
+                modified: byDate && modified[$0.index] != 0
+                    ? Date(timeIntervalSinceReferenceDate: TimeInterval(modified[$0.index])) : nil)
         }
     }
 
