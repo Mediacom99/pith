@@ -286,17 +286,19 @@ If Pith is still listed in System Settings → General → Login Items, remove i
 
 ## Performance
 
-The targets are requirements, and every change is measured against them.
+The targets are requirements, and every change is measured against them. Each says what it measures and why
+(`FEATURES.md` §1): on screen, from the key press to the panel drawn, typical (the median), with 19 times in 20 in
+brackets; and the app's own work, which has to stay small as the number of files grows.
 
 | | Target | Measured |
 |---|---|---|
-| ⌘P → panel | one frame | 0.6–0.8 ms of the app's own work; 23 ms on screen, mostly the window server (being worked on) |
-| Keystroke → results | under 5 ms | 2.3–2.9 ms of work over 110 apps and 35,800 files; 7–12 ms on screen (being worked on) |
-| ⌘⇧V with a month of clipboard | one frame | 1.4 ms of work for 5,000 clips with 312 screenshots; a keystroke in it 0.16 ms |
-| Clipboard search | under 5 ms | 0.01–1.6 ms over 5,000 clips; 2.4 ms at worst, with every clip at 4,096 characters |
+| ⌘P → panel | 16 ms (33 ms) on screen | 0.6–0.8 ms of the app's own work; 23 ms on screen, mostly the window server (being worked on) |
+| Keystroke → results | 8 ms (16 ms) on screen; 5 ms of work up to 100,000 files | 2.3–2.9 ms of work over 110 apps and 35,800 files; 8.8 ms on screen, 16.8 ms 9 times in 10 (being worked on) |
+| ⌘⇧V with a month of clipboard | 16 ms (33 ms) on screen | 1.4 ms of work for 5,000 clips with 312 screenshots; a keystroke in it 0.16 ms |
+| Clipboard search | 5 ms of work | 0.01–1.6 ms over 5,000 clips; 2.4 ms at worst, with every clip at 4,096 characters |
 | Loading a month of clipboard at launch | | 5.8 ms |
-| Idle CPU | ~0% | 0%, about 7 wakeups a minute: no polling but the clipboard's change check, which macOS coalesces |
-| Memory | under 50 MB | 43 MB at launch; 53 MB after searching, the clipboard and pasting; 63 MB after a first Quick Look, and up to 90 MB after scrolling a long PDF in it (being worked on). A month of clipboard adds 6.9 MB |
+| Idle CPU | 0% | 0%, about 7 wakeups a minute: no polling but the clipboard's change check, which macOS coalesces |
+| Memory | as little as the features need | 43 MB at launch; 53 MB after searching, the clipboard and pasting; 63 MB after a first Quick Look, and up to 90 MB after scrolling a long PDF in it (being worked on). A month of clipboard adds 6.9 MB |
 
 **Measured on** 24 November 2026, on a MacBook Pro (Mac16,8) with an Apple M4 Pro (12 cores: 8 performance, 4
 efficiency) and 24 GB of memory, on macOS 27.2.1.

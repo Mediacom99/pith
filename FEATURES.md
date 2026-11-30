@@ -15,12 +15,43 @@ A minimal, keyboard-only macOS launcher + clipboard manager. Native Swift + AppK
 
 ### Performance targets
 
-| Metric | Target |
-|---|---|
-| Hotkey → panel visible | ≤ 1 frame (~16 ms) |
-| Keystroke → results updated | < 5 ms |
-| Idle CPU | ~0% |
-| Idle RAM | < 50 MB |
+Each target says what it measures, how often it has to hold, and why (decision 83).
+
+**On screen** (`make logs`): from macOS receiving the key to Pith's frame drawn, which the screen then shows at its
+next refresh.
+
+| | Median | 19 times in 20 |
+|---|---|---|
+| ⌘P or ⌘⇧V → panel drawn | ≤ 16 ms | ≤ 33 ms |
+| Keystroke → results drawn | ≤ 8 ms | ≤ 16 ms |
+
+Why: people start to notice a delay at about 50–100 ms in all, and the keyboard before Pith and the screen after it
+take 20–60 ms of that, which Pith can't change. So Pith's share stays within about one frame: 16.7 ms at 60 Hz,
+8.3 ms at 120 Hz. Typing is held to less than ⌘P because a slow key is felt on every letter, while ⌘P includes macOS
+putting a window up. Sources: [Ink & Switch, "Slow Software"](https://inkandswitch.com/slow-software/);
+[Are 100 ms Fast Enough?](https://imis.uni-luebeck.de/en/node/7124) (mouse, ~60 ms); Deber et al.,
+[How Much Faster is Fast Enough?](https://dl.acm.org/doi/10.1145/2702123.2702300) (CHI 2015);
+[Dan Luu, "Keyboard latency"](https://danluu.com/keyboard-latency/) (keyboards differ by up to 40 ms).
+
+**How it grows** (`make bench`, a release build off screen, made-up files at 10k, 50k, 100k, 250k and 500k, and
+clips at 1k, 5k and 20k): Pith's own work per keystroke (search, rows and drawing), in the launcher or the
+clipboard, stays ≤ 5 ms up to 100k files and ≤ 16 ms at 500k. No jumps: twice the files or clips take at most twice
+the time. One number from one Mac says nothing about a bigger home folder, so the README and the site show the growth.
+
+**Memory:** as little as the features need, with no fixed number.
+- Every part has a reason: each release lists what the memory holds (the indexes, icons, the panel's drawing
+  surfaces, the clipboard, Quick Look) and which feature needs it.
+- A change that adds memory says how much and what for. A cache that's never trimmed, a full-size image or a leak is
+  a bug.
+- No growth over time: after a week of use, Pith takes about what one use of each feature leaves.
+- It's measured per file and per clip, as speed is, and shown growing with them.
+
+**Idle:** 0.0 % CPU over a minute with the panel closed. Nothing polls but the clipboard's change check (§5).
+
+**Measured on** the maintainer's Mac (MacBook Pro, Apple M4 Pro, 24 GB) with the installed release build and its
+real index (about 35,700 files and 110 apps), after it has run a minute: 100 keystrokes from a fixed typing list and
+20 presses of each hotkey. The first use after launch is reported on its own. The README and the site claim only
+what's measured, with these conditions.
 
 ---
 
