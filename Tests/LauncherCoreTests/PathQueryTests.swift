@@ -64,9 +64,6 @@ struct PathQueryTests {
         #expect(FolderListing(reading: folder.url.path + "/missing/").problem == .missing)
         #expect(FolderListing(reading: folder.url.path + "/notes.md/").problem == .notAFolder)
         #expect(FolderListing(reading: locked + "/").problem == .notPermitted)
-        let denied = NSError(
-            domain: NSCocoaErrorDomain, code: NSFileReadNoPermissionError,
-            userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(EPERM))])
-        #expect(FolderListing.problem(for: denied) == .keptPrivate)
+        #expect(FolderListing.problem(errno: EPERM) == .keptPrivate)
     }
 }

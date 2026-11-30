@@ -148,7 +148,7 @@ extension UIBenchmark {
         await files.rebuild(Config().fileRules())
         let clock = ContinuousClock()
         var generation = 0
-        for query in ["s", "sa", "saf", "g", "gh", "term", "vsc"] {
+        for query in ["s", "sa", "saf", "g", "gh", "term", "vsc", "*.pdf", "*.txt", "budget *.pdf"] {
             var total = Duration.zero
             for _ in 0..<50 {
                 generation += 1
@@ -157,6 +157,50 @@ extension UIBenchmark {
                 total += clock.now - start
             }
             print("file search round trip \(query): \((total / 50).ms)")
+        }
+    }
+}
+
+extension UIBenchmark {
+    /// Typing a path as in a terminal (decision 81): the keystroke that ends a folder's name reads that folder on a
+    /// worker, and the ones after it narrow the listing on the main thread. System folders only, so nothing asks for
+    /// access; PrivateFrameworks is a big one.
+    @Test func pathKeystrokes() async {
+        let typing = [
+            "/", "/S", "/Sy", "/System/", "/System/L", "/System/Library/", "/System/Library/F", "/System/Library/Fr",
+            "/System/Library/Frameworks/", "/System/Library/Frameworks/A", "/System/Library/Frameworks/Ap",
+            "/System/Library/Frameworks/App", "/System/Library/Frameworks/AppK", "/System/Library/PrivateFrameworks/",
+            "/System/Library/PrivateFrameworks/C", "/System/Library/PrivateFrameworks/Co",
+            "/System/Library/PrivateFrameworks/Cor", "",
+        ]
+        let panel = makePanel(items: [])
+        let clock = ContinuousClock()
+        var reading: [String: Duration] = [:]
+        var narrowing = Duration.zero
+        var narrows = 0
+        var folder: String?
+        let rounds = 20
+        for round in 0...rounds {
+            for query in typing {
+                let start = clock.now
+                await type(query, in: panel)
+                panel.displayIfNeeded()
+                let elapsed = clock.now - start
+                let next = PathQuery(query)?.folder
+                defer { folder = next }
+                guard round > 0, let next else { continue }  // round 0 warms up the cell views and the disk
+                if next == folder {
+                    narrowing += elapsed
+                    narrows += 1
+                } else {
+                    reading[next, default: .zero] += elapsed
+                }
+            }
+        }
+        print("path keystroke: narrows the folder's listing \((narrowing / narrows).ms)")
+        for (folder, total) in reading.sorted(by: { $0.key < $1.key }) {
+            let entries = FolderListing(reading: folder).entries.count
+            print("path keystroke: reads \(folder) (\(entries) entries) \((total / rounds).ms)")
         }
     }
 }
