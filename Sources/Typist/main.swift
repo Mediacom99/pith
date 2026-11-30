@@ -4,7 +4,7 @@ import Carbon.HIToolbox
 // The typist, for `make latency AUTO=1` (decision 84): types Support/typing-list.txt into Pith at a set pace, the same
 // on every run, so on-screen latencies before and after a change compare. It presses keys as a keyboard
 // does, through macOS's event system, which needs Accessibility access for the app it runs in. Before every key it
-// checks that Pith's panel is up, so no key lands in another app, and moving the mouse stops it.
+// checks that Pith's panel is up, so no key lands in another app, and using the mouse stops it.
 
 /// How fast the keys come. By default an average person's (Dhakal et al., "Observations on Typing from 136 Million
 /// Keystrokes", CHI 2018): 52 words a minute, each key held for 116 ms. Its fast typists, about 90 words a minute, hold
@@ -126,8 +126,11 @@ func panelIsShown(_ pith: pid_t) -> Bool {
 struct Typist {
     let pith: pid_t
     let pace: Pace
-    /// When typing started: a mouse event since then is someone at the Mac.
+    /// When typing started, and where the pointer was: a click since then, or the pointer moved further than a nudge or
+    /// a jittery mouse would move it, is someone at the Mac.
     let started = ProcessInfo.processInfo.systemUptime
+    let pointer = CGEvent(source: nil)?.location ?? .zero
+    private static let nudge = 50.0
     private let source = CGEventSource(stateID: .hidSystemState)
     private static let escape = Press(code: CGKeyCode(kVK_Escape), flags: [])
 
@@ -164,9 +167,11 @@ struct Typist {
     }
 
     private func checkMouse() throws(Stop) {
-        let types: [CGEventType] = [.mouseMoved, .leftMouseDown, .rightMouseDown, .scrollWheel]
-        let idle = types.map { CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: $0) }.min() ?? 0
-        guard idle > ProcessInfo.processInfo.systemUptime - started else { throw Stop(reason: "the mouse moved") }
+        let clicks: [CGEventType] = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        let idle = clicks.map { CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: $0) }.min() ?? 0
+        guard idle > ProcessInfo.processInfo.systemUptime - started else { throw Stop(reason: "the mouse clicked") }
+        let now = CGEvent(source: nil)?.location ?? pointer
+        guard hypot(now.x - pointer.x, now.y - pointer.y) < Self.nudge else { throw Stop(reason: "the mouse moved") }
     }
 }
 
@@ -188,7 +193,7 @@ struct Options {
     var pace = Pace()
     var listFile = "Support/typing-list.txt"
     var checkOnly = false
-    var countdown = 5.0
+    var countdown = 10.0
 
     init(_ arguments: [String]) {
         var arguments = arguments.makeIterator()
@@ -270,7 +275,7 @@ guard !panelIsShown(pith) else { fail("Close Pith's panel, then run it again.") 
 print(
     "Typing \(lines.count) lines into Pith at \(Int(pace.wordsPerMinute)) words a minute",
     "(a key every \(Int(pace.interval * 1000)) ms), about \(duration) s.")
-print("Stay away from the keyboard and mouse: moving the mouse stops it. Starting in \(Int(options.countdown)) s.")
+print("Stay away from the keyboard and mouse: using the mouse stops it. Starting in \(Int(options.countdown)) s.")
 wait(options.countdown)
 let typist = Typist(pith: pith, pace: pace)
 do throws(Stop) {
