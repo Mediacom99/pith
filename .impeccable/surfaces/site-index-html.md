@@ -21,9 +21,13 @@ Scope: the front page of pith.edoardobertoli.xyz. Mode: Persuade.
 - **Answers (Edoardo, 2026-11-23):** the headline leads with fast and small; Edoardo's first-person "why" names
   Raycast once; features are what ships (launcher, ⌘K, clipboard, updates), and the calculator is one line under
   "coming next".
-- **Milestone 4 (2026-11-30):** the launcher row also names System Settings' pages and `*.pdf` (its shot is the
-  `extension` snapshot); a paths row ("Type a path, press ⇥.") presses ⇥ and turns `path` into `path-tab`; tab is a
-  lit key with its line in the key list; the config shows `complete`, `system_settings` and an `[open_with]` list.
+- **Type row (Edoardo, 2026-11-30):** `budget *.pdf` gets its own row after the launcher's, "Add *.pdf to any
+  search.": its five keys typed one at a time in the heading turn `budget` (a folder, notes, spreadsheets, PDFs) into
+  `budget *.pdf` (only the PDFs). The launcher row's shot is `mixed`: `cal` finds two apps, a folder, three files and
+  a command in one list. The rows after it swap sides, so they still alternate.
+- **Milestone 4 (2026-11-30):** the launcher row also names System Settings' pages; a paths row ("Type a path, press
+  ⇥.") presses ⇥ and turns `path` into `path-tab`; tab is a lit key with its line in the key list; the config shows
+  `complete`, `system_settings` and an `[open_with]` list.
 - **Memorable moment:** the page is driven like Pith: its keys press themselves once through a tour, and ⌘P, ⌘K, ⌘⇧V or typing "te" switch the hero panel in one frame.
 - **Phones:** below 600 px the drawn keyboard becomes a list of the same keys and meanings.
 

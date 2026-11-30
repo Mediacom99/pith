@@ -292,6 +292,10 @@ button.k.down { background: var(--action); color: var(--on-action); border-color
 .feature .text p { margin-top: 18px; font-size: 1.125rem; color: var(--quiet); }
 .feature .text p.detail { margin-top: 14px; font-size: 0.9375rem; }
 .feature .text kbd { font-size: 0.78em; vertical-align: 0.08em; }
+/* Typed keys sit together like the word they type, and stay on one line. */
+.feature .text .typed { white-space: nowrap; }
+.feature .text .typed kbd { min-width: 1.5em; padding: 0 0.3em; }
+.feature .text .typed kbd + kbd { margin-left: 0.12em; }
 .feature h2 { font-size: clamp(1.875rem, 1.2rem + 2vw, 2.75rem); }
 
 .code {
@@ -670,19 +674,39 @@ footer .source-link:hover { color: var(--label); }
       <div class="text">
         <h2 id="launcher-title">Apps, files, folders and settings in one list.</h2>
         <p>Type a few letters, in any order: “acme deploy” finds deploy.sh in your Acme folder, and “blue” opens Bluetooth in System Settings. The row you want is usually the first, because Pith learns what you pick.</p>
-        <p class="detail">Type <code>*.pdf</code> for your newest PDFs, wherever they are. Your folders stay indexed as files come and go.</p>
+        <p class="detail">Pith’s own commands are in the list too, and your folders stay indexed as files come and go.</p>
       </div>
       <div class="shot">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="snapshots/extension-dark.png">
-          <img src="snapshots/extension-light.png" width="680" height="423" loading="lazy" alt="Pith after typing *.pdf: the newest PDF, Invoice_2026-11.pdf, on the tile, modified today at 12:48, then four older PDFs, each with its folder.">
+          <source media="(prefers-color-scheme: dark)" srcset="snapshots/mixed-dark.png">
+          <img src="snapshots/mixed-light.png" width="680" height="423" loading="lazy" alt="Pith after typing cal: the Calendar app on the tile, then Calculator, the Calls folder, Call Notes.md, Calories.numbers, Calendar_2027.pdf and the Clear Clipboard History command.">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="types" aria-labelledby="types-title">
+    <div class="wrap feature flip">
+      <div class="text">
+        <h2 id="types-title">Add <span class="typed" aria-hidden="true"><kbd>*</kbd><kbd>.</kbd><kbd>p</kbd><kbd>d</kbd><kbd>f</kbd></span><span class="visually-hidden">*.pdf</span> to any search.</h2>
+        <p>“budget” finds every budget you have: the folder, the notes, the spreadsheets and the PDFs. Add <code>*.pdf</code> and only the PDFs are left.</p>
+        <p class="detail">Any extension, anywhere in the search: <code>*.png</code>, <code>*.md</code>, <code>*.numbers</code>. On its own, <code>*.pdf</code> lists your newest PDFs, wherever they are.</p>
+      </div>
+      <div class="shot" data-play data-typed>
+        <picture data-step="before" hidden>
+          <source media="(prefers-color-scheme: dark)" srcset="snapshots/budget-dark.png">
+          <img src="snapshots/budget-light.png" width="680" height="423" loading="lazy" alt="Pith after typing budget: the Budgets folder on the tile, then budget-ideas.md, Home Budget.xlsx, Travel Budget.pdf, Budget_2027.numbers, Budget_2027_Draft.pdf and Quarterly_Budget_Review.pdf.">
+        </picture>
+        <picture data-step="after">
+          <source media="(prefers-color-scheme: dark)" srcset="snapshots/budget-pdf-dark.png">
+          <img src="snapshots/budget-pdf-light.png" width="680" height="423" loading="lazy" alt="After adding *.pdf: budget *.pdf leaves the three PDFs, Travel Budget.pdf on the tile, then Budget_2027_Draft.pdf and Quarterly_Budget_Review.pdf.">
         </picture>
       </div>
     </div>
   </section>
 
   <section id="paths" aria-labelledby="paths-title">
-    <div class="wrap feature flip">
+    <div class="wrap feature">
       <div class="text">
         <h2 id="paths-title">Type a path, press <kbd>⇥</kbd>.</h2>
         <p>Start with <code>/</code> or <code>~/</code> and the list is that folder, narrowed as you type. <kbd>⇥</kbd> fills in the name, and a folder opens to what’s inside, as in a terminal.</p>
@@ -702,7 +726,7 @@ footer .source-link:hover { color: var(--label); }
   </section>
 
   <section id="actions" aria-labelledby="actions-title">
-    <div class="wrap feature">
+    <div class="wrap feature flip">
       <div class="text">
         <h2 id="actions-title">Every action on <kbd>⌘</kbd> <kbd>K</kbd>.</h2>
         <p>Reveal in Finder, copy the path, open with another app, Quick Look, zip, move to the Trash, quit or force quit.</p>
@@ -722,7 +746,7 @@ footer .source-link:hover { color: var(--label); }
   </section>
 
   <section id="clipboard" aria-labelledby="clipboard-title">
-    <div class="wrap feature flip">
+    <div class="wrap feature">
       <div class="text">
         <h2 id="clipboard-title">Everything you copied, a <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>V</kbd> away.</h2>
         <p>Text, links, images and files, with a preview big enough to know it at a glance. <kbd>⏎</kbd> pastes it into the app you were in.</p>
@@ -1097,14 +1121,22 @@ footer .source-link:hover { color: var(--label); }
   });
   addEventListener('blur', release);
 
-  // Feature rows: their heading's keys press once as the row comes in, and the panel answers.
+  // Feature rows: their heading's keys press once as the row comes in, and the panel answers. A shortcut's keys go
+  // down together; typed keys (data-typed) one at a time, as the hero's "te" does.
   for (const shot of document.querySelectorAll('.shot[data-play]')) {
     if (calm) continue;
     const before = shot.querySelector('[data-step="before"]');
     const after = shot.querySelector('[data-step="after"]');
     const caps = [...shot.closest('.feature').querySelectorAll('h2 kbd')];
+    const taps = shot.hasAttribute('data-typed') ? caps.map((cap) => [cap]) : [caps];
+    const answer = () => { before.hidden = true; after.hidden = false; };
     before.hidden = false; after.hidden = true;
-    once(shot, 0.6, () => wait(450).then(() => chord(caps, null, () => { before.hidden = true; after.hidden = false; }, 150, 300)));
+    once(shot, 0.6, () => wait(450).then(async () => {
+      for (const [n, tap] of taps.entries()) {
+        const last = n === taps.length - 1;
+        await chord(tap, null, last ? answer : null, 150, last ? 300 : 90);
+      }
+    }));
   }
 
   // Copy puts the install command on the clipboard, says so, and presses its keys.

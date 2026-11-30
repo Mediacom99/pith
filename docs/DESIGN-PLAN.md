@@ -97,6 +97,8 @@ Website section. The direction contract is in `.impeccable/surfaces/site-index-h
   snapshots change in one frame, and Reduce Motion plays nothing by itself. Checked by impeccable's motion review.
 - **Web-only additions to Stage**, in `DESIGN.md`'s Website section: a page ground (#ECECEC light, #141414 dark),
   the main action (Copy, Install) in the label color, and key caps at web sizes (7 px corners); no accent, no fades.
-- **0.4.0 (milestone 4):** the launcher row names System Settings and `*.pdf`, shown by the `extension` snapshot; a
-  new row, "Type a path, press ⇥.", presses its ⇥ and turns `path` into `path-tab`; tab is a lit key on the keyboard,
+- **0.4.0 (milestone 4):** the launcher row names System Settings, and its shot is `mixed` (`cal`: apps, files, a
+  folder and a command in one list); a type row, "Add *.pdf to any search.", types its keys one at a time and turns
+  `budget` into `budget *.pdf`, only the PDFs (decision 80); a row, "Type a path, press ⇥.", presses its ⇥ and turns
+  `path` into `path-tab`; tab is a lit key on the keyboard,
   and the config shows `complete`, `system_settings` and an app with its list of extensions.
