@@ -66,25 +66,49 @@ import Testing
     ]
 
     /// PDFs in made-up folders, modified from 12:48 on the snapshots' day back to the year before.
-    private static let pdfs: FileIndex = {
-        let home = NSHomeDirectory()
-        var index = FileIndex()
-        index.addRoot(home)
-        for folder in ["Desktop", "Documents", "Documents/Acme", "Documents/Acme/Brand", "Downloads"] {
-            index.insert(home + "/" + folder, isFolder: true)
-        }
-        let minutes = [
+    private static let pdfs = home(
+        folders: ["Desktop", "Documents", "Documents/Acme", "Documents/Acme/Brand", "Downloads"],
+        files: [
             ("Downloads/Invoice_2026-11.pdf", 102), ("Documents/Acme/Quarterly_Budget_Review.pdf", 22 * 60),
             ("Desktop/Boarding Pass.pdf", 3 * 24 * 60),
             ("Documents/Acme/Brand/Acme_Brand_Guidelines.pdf", 17 * 24 * 60),
             ("Documents/Lease Agreement.pdf", 400 * 24 * 60),
-        ]
-        for (path, minutes) in minutes {
+        ])
+
+    /// A budget in several types, and a folder: `budget` finds them all, `budget *.pdf` only the PDFs (decision 80).
+    private static let budgets = home(
+        folders: [
+            "Desktop", "Documents", "Documents/Acme", "Documents/Acme/Finance", "Documents/Budgets", "Downloads",
+        ],
+        files: [
+            ("Documents/Acme/Quarterly_Budget_Review.pdf", 22 * 60), ("Desktop/budget-ideas.md", 2 * 24 * 60),
+            ("Documents/Acme/Finance/Budget_2027.numbers", 3 * 24 * 60),
+            ("Documents/Acme/Finance/Budget_2027_Draft.pdf", 10 * 24 * 60),
+            ("Documents/Home Budget.xlsx", 40 * 24 * 60), ("Downloads/Travel Budget.pdf", 60 * 24 * 60),
+        ])
+
+    /// What `cal` finds beside the Calculator and Calendar apps: a file of each kind and a folder, for one list.
+    private static let calls = home(
+        folders: ["Desktop", "Documents", "Documents/Acme", "Documents/Acme/Calls"],
+        files: [
+            ("Documents/Calendar_2027.pdf", 5 * 24 * 60), ("Documents/Acme/Calls/Call Notes.md", 26 * 60),
+            ("Desktop/Calories.numbers", 9 * 24 * 60),
+        ])
+
+    /// A made-up home: its folders, and files modified the given minutes before the snapshots' clock.
+    private static func home(folders: [String], files: [(path: String, minutes: Int)]) -> FileIndex {
+        let home = NSHomeDirectory()
+        var index = FileIndex()
+        index.addRoot(home)
+        for folder in folders {
+            index.insert(home + "/" + folder, isFolder: true)
+        }
+        for (path, minutes) in files {
             let modified = clock.addingTimeInterval(-Double(minutes) * 60).timeIntervalSinceReferenceDate
             index.insert(home + "/" + path, isFolder: false, modified: UInt32(modified))
         }
         return index
-    }()
+    }
 
     /// The snapshots' clock: 14:30 on Friday 20 November 2026.
     private static let clock = Calendar.current.date(
@@ -105,7 +129,10 @@ import Testing
         recent.launcher.prepareToShow()
         try await snapshot(recent, "recent-\(suffix)")
 
+        // "te" a key at a time: the landing page's hero answers each.
         let search = try await panel(emptyState: .none)
+        await type("t", in: search)
+        try await snapshot(search, "search-t-\(suffix)")
         await type("te", in: search)
         try await snapshot(search, "search-\(suffix)")
 
@@ -150,6 +177,27 @@ import Testing
         let pdfs = try await panel(emptyState: .none, files: files)
         await type("*.pdf", in: pdfs)
         try await snapshot(pdfs, "extension-\(suffix)")
+
+        // A name in several types, then `*.pdf` typed a key at a time down to only its PDFs (decision 85): the
+        // landing page's type row answers each key.
+        let budgetFiles = FileSearchEngine()
+        await budgetFiles.use(Self.budgets)
+        let budget = try await panel(emptyState: .none, files: budgetFiles)
+        for (typed, name) in [
+            ("budget", "budget"), ("budget *", "budget-star"), ("budget *.", "budget-star-dot"),
+            ("budget *.p", "budget-p"),
+            ("budget *.pd", "budget-pd"), ("budget *.pdf", "budget-pdf"),
+        ] {
+            await type(typed, in: budget)
+            try await snapshot(budget, "\(name)-\(suffix)")
+        }
+
+        // Apps, files and a folder in one list: the landing page's launcher row.
+        let callFiles = FileSearchEngine()
+        await callFiles.use(Self.calls)
+        let mixed = try await panel(emptyState: .none, files: callFiles)
+        await type("cal", in: mixed)
+        try await snapshot(mixed, "mixed-\(suffix)")
 
         let settings = try await panel(emptyState: .none)
         await type("blue", in: settings)

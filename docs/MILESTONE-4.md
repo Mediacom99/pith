@@ -51,8 +51,9 @@ read in 16 ms at launch on a worker (Release).
 Status: **done**, published in 0.4.0. 139 + 158 tests pass; each new one fails without its fix. The snapshots are
 unchanged.
 - A query word like `*.pdf` (or `*.tar.gz`) keeps only files whose name ends with it, ignoring case and accents;
-  folders, apps, commands and settings pages never match it (decision 80). `*.png *.jpg` takes either. The whole
-  extension, as in a terminal: `*.pd` finds nothing. In the clipboard it stays a word like any other.
+  folders, apps, commands and settings pages never match it (decision 80). `*.png *.jpg` takes either. Since
+  decision 85 (published in 0.4.1), the extension's last part may be unfinished (`*.pd` finds PDFs) and `*` or `*.`
+  alone are skipped, so the list narrows as it's typed. In the clipboard it stays a word like any other.
 - Alone, those files come most recently changed first, up to the 50 rows. With other words (`budget *.pdf`), they
   rank as usual among those files.
 - The dates live in the index: both ways were measured on the home folder (35,447 entries, Release). Reading them for

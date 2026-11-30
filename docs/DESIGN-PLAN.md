@@ -7,8 +7,8 @@ Goal: a deliberate look for every surface in `FEATURES.md`, done through the imp
 - **Still to build:** the calculator row (§6) and the clipboard's text editor (§5, decision 36). Each gets a design
   brief that its milestone builds from. Milestone 4's additions (System Settings pages, `*.pdf`, paths) reuse the
   launcher's rows and tile; its step 5 reviewed them.
-- **What doesn't change:** the speed targets (one frame from ⌘P, under 5 ms per keystroke), and an opaque panel with
-  no animation and no blur.
+- **What doesn't change:** the speed targets (`FEATURES.md` §1: ⌘P and each keystroke drawn within about a frame),
+  and an opaque panel with no animation and no blur.
 
 This plan runs alongside the milestone plans. Step 7 comes before step 6, and step 6 starts with the clipboard,
 milestone 3 (decision 31).
@@ -82,9 +82,9 @@ Status: **done**. Polish, clarify and harden passes, checked by Edoardo in the i
 
 ## 8. The landing page
 
-Status: **in review**. `site/index.html` on `pith.edoardobertoli.xyz` (decision 51): Raycast's structure, pinned by
-Edoardo, in Stage's world carried to the web; through impeccable's finish review, and documented in `DESIGN.md`'s
-Website section. The direction contract is in `.impeccable/surfaces/site-index-html.md`.
+Status: **done**, published with 0.4.1. `site/index.html` on `pith.edoardobertoli.xyz` (decision 51): Raycast's
+structure, pinned by Edoardo, in Stage's world carried to the web; through impeccable's finish review, and documented
+in `DESIGN.md`'s Website section. The direction contract is in `.impeccable/surfaces/site-index-html.md`.
 - **First viewport:** the claim "Fast, small, and out of your way.", the Terminal line with its Copy (decision 67;
   Pith.dmg is a quiet line under it), and four key caps (⌘P, te, ⌘K, ⌘⇧V) that switch the real panel underneath in one
   frame, as do the same keys pressed on the page.
@@ -93,10 +93,17 @@ Website section. The direction contract is in `.impeccable/surfaces/site-index-h
   `config.toml` beside every setting, its default and what it does, each lighting the other (the file stays pinned
   and scrolls inside itself); Edoardo's why; setting it up (the Terminal line, then the installer's four steps), how a
   setting changes and how updates arrive; and a closing ⌘P with the Terminal line.
-- **Motion** (decision 53), in the keys only: presses, a one-time hero tour, chords, a retyped config value; the
-  snapshots change in one frame, and Reduce Motion plays nothing by itself. Checked by impeccable's motion review.
+- **Motion** (decision 53), in the keys only, reworked 2026-11-30 after Edoardo found it all wrong: a press drops 2 px
+  and sinks a shade instead of flashing the action color; every key keeps one pace, about 70 words a minute, with
+  chords pressed and released as hands do; each typed key gets its own snapshot (`t`, `te`; `budget *` to
+  `budget *.pdf`, decision 85), decoded ahead so no frame is empty; rows play once in view and replay from their
+  heading's keys; the drawn keyboard explains on pointing and plays on pressing. The snapshots change in one frame,
+  and Reduce Motion plays nothing by itself. Checked by impeccable's motion review over real-time captures, two
+  rounds; Copy's width and the tour's last line were fixed after the second.
 - **Web-only additions to Stage**, in `DESIGN.md`'s Website section: a page ground (#ECECEC light, #141414 dark),
   the main action (Copy, Install) in the label color, and key caps at web sizes (7 px corners); no accent, no fades.
-- **0.4.0 (milestone 4):** the launcher row names System Settings and `*.pdf`, shown by the `extension` snapshot; a
-  new row, "Type a path, press ⇥.", presses its ⇥ and turns `path` into `path-tab`; tab is a lit key on the keyboard,
+- **0.4.0 (milestone 4):** the launcher row names System Settings, and its shot is `mixed` (`cal`: apps, files, a
+  folder and a command in one list); a type row, "Add *.pdf to any search.", types its keys one at a time and turns
+  `budget` into `budget *.pdf`, only the PDFs (decision 80); a row, "Type a path, press ⇥.", presses its ⇥ and turns
+  `path` into `path-tab`; tab is a lit key on the keyboard,
   and the config shows `complete`, `system_settings` and an app with its list of extensions.

@@ -1,0 +1,38 @@
+The typing list: the same keys on every run, so runs compare (FEATURES.md §1, decision 83).
+Type at your usual speed. Press esc after each line, never return. ⇥ is the Tab key.
+`make latency AUTO=1` has the typist type it, at 52 and at 100 words a minute (decision 84).
+
+Launcher, 20 times: ⌘P, type the line, esc.
+   1  safari
+   2  notes
+   3  term
+   4  sys set
+   5  calen
+   6  music
+   7  *.pdf
+   8  *.png
+   9  *.md
+  10  read
+  11  budget *.pdf
+  12  downloads
+  13  ~/Doc ⇥
+  14  ~/Downloads/
+  15  /Applications/
+  16  /App ⇥
+  17  activity
+  18  keych
+  19  wifi
+  20  qqq
+
+Clipboard, 20 times: ⌘⇧V, type the line, esc.
+   1–10  nothing: just ⌘⇧V, then esc
+  11  http
+  12  the
+  13  com
+  14  a
+  15  e
+  16  in
+  17  de
+  18  to
+  19  s
+  20  1
