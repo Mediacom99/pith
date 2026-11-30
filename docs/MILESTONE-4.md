@@ -99,7 +99,17 @@ Status: **in review**. 141 + 162 tests pass; each new one fails without its fix.
 
 ## 6. Performance
 
-Status: **todo**.
-- `make bench` for a keystroke with an extension word, and in a path, over the full index; `make logs` and
-  `make stats` on the installed build: the keystroke under 5 ms, memory after use, threads.
-- The numbers go in this status line.
+Status: **in progress**: `make bench` done, `make logs` on the installed build next. 141 + 162 tests pass.
+- **`*.pdf`** (`make bench`, Release, the home folder's 35,736 entries): `*.pdf` 0.068 ms, `*.txt` 0.082 ms,
+  `budget *.pdf` 0.050 ms; through the engine and back 0.06–0.08 ms. 100,500 made-up files that are all `.txt`:
+  0.14 ms.
+- **Paths:** a keystroke that narrows a folder already read, 0.5 ms with drawing, on the main thread. One that reads
+  a new folder, until its rows are drawn: 3.5 ms for 10–22 entries, 4.6 ms for 166, 6.1 ms for 340, 13.3 ms for
+  2,496 (`/System/Library/PrivateFrameworks`). About 3 ms of each is the hop to a worker and back that every file
+  search makes (milestone 2, step 8); sorting as Finder does is 6 ms of the biggest.
+  - Fixed here: the folder was read with `FileManager` and each entry's type looked up one by one, 15.1 ms on
+    average and 45 ms for the 2,496 entries. `readdir` names each entry's type, so only a link needs a `stat`, and
+    each extension's package check is made once.
+- **Memory:** the settings pages' icons, rendered at launch with the apps', 1.9 MB (43 × a 40 px and a 96 px
+  bitmap); the files' dates 140 KB. The installed step 4 build after two days in use: 63 MB, the same as milestone
+  3 measured after a first Quick Look (decision 77); 5 threads, 0 % CPU.

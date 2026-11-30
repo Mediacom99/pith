@@ -382,6 +382,7 @@ One third-party dependency: Sparkle, for updates.
 | Launch at login | `SMAppService.mainApp` (ServiceManagement, system) | The current API; no helper app needed. |
 | Running apps | `NSWorkspace` notifications (system) | Launch, activation and quit events, so no polling. |
 | File walk | `fts` (libc) with `FTS_PHYSICAL | FTS_NOCHDIR | FTS_XDEV` | As fast as `find`; no symlink following, no crossing into mounts. Each entry's `stat` gives its modified time for `*.pdf` (decision 80), about 3 % of the scan. `FileManager`'s enumerator is slower and allocates a URL per entry. |
+| Listing a folder for a path | `opendir`/`readdir` (libc) | Each entry comes with its type, so only a link needs a `stat`: 2,496 entries in about 1 ms, where `FileManager` with its resource keys took 21 ms. |
 | File types | UniformTypeIdentifiers (system) | Package detection, file-type icons, `[open_with]` type matching. |
 | Shared state for stale searches | `Atomic` (Synchronization, toolchain) | One relaxed integer, so no lock. |
 | Zip | `/usr/bin/ditto` via `Process` (system) | What Finder's Compress uses (FEATURES §4.4): same format, resource forks kept. |

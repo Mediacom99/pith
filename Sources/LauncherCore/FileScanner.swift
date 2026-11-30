@@ -255,7 +255,8 @@ public enum FileScanner {
 }
 
 /// Which folder extensions are packages, asked of the type system once per extension.
-private struct PackageCache {
+/// Whether a folder is a package (an app, a bundle) by its extension, each extension asked once.
+struct PackageCache {
     private var known: [Substring: Bool] = [:]
 
     mutating func isPackage(name: String) -> Bool {
