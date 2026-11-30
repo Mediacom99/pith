@@ -40,7 +40,7 @@ extension LauncherViewController {
             case .files: return URL(filePath: ClipText.firstPath(of: clip))
             case .text, .richText, .link: return nil
             }
-        case .action, .problem, .notice, .clipAction:
+        case .action, .problem, .notice, .folderProblem, .clipAction:
             return nil
         }
     }

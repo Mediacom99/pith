@@ -60,7 +60,8 @@ A key without ⌘, ⌥ or ⌃ that types (a letter, Space, ⌫) works only while
 - **Sources:** applications, System Settings' pages (§4.5), and files/folders from configured folders.
 - **Matching:** fuzzy, word by word: every word must match, in any order. For files, earlier words may also match a folder in the path, so `acme/deploy` or `acme deploy` find `deploy.sh` under `Acme`.
 - **By extension:** a word like `*.pdf` keeps only files with that extension. Alone, it lists them most recently
-  changed first; `budget *.pdf` searches among them (decision 80).
+  modified first, and the tile says when the selected one was ("modified today at 12:48"); `budget *.pdf` searches
+  among them (decision 80).
 - **Paths:** a query that starts with `/` or `~/` completes like a terminal (§4.6).
 - **Ranking:** match quality, boosted by frequency + recency of what you pick. Learns over time.
 - **Calculator results** appear inline as the top row when the query parses as an expression (§6).
@@ -116,7 +117,7 @@ A key without ⌘, ⌥ or ⌃ that types (a letter, Space, ⌫) works only while
 ### 4.5 System Settings
 
 - System Settings' main pages (Wi‑Fi, Bluetooth, Displays, Sound, Storage, Login Items…) are results, with their
-  icon, their name in the Mac's language and "System Settings" under it, read from macOS's own list so they follow
+  icon, their name in the Mac's language and "System Settings" beside it, read from macOS's own list so they follow
   its version (decision 79). Pages within pages (Privacy & Security → Camera) aren't listed: macOS has no public list
   of them.
 - `Enter` opens the page. `[launcher] system_settings = false` leaves them out.
@@ -125,8 +126,11 @@ A key without ⌘, ⌥ or ⌃ that types (a letter, Space, ⌫) works only while
 
 - A query that starts with `/` or `~/` lists what's in the folder typed so far, narrowed to the names that start with
   the rest, ignoring case (decision 81). Anywhere on the disk; hidden names once you type the dot.
+- The rows show names only, since the folder is in the query. A selected folder's tile says "⇥ shows what's inside".
 - `Tab` fills in the selected name; a folder gets its `/`, and its contents show. `Enter`, `⌘K` and `⌘Y` act as on
   any file or folder.
+- A folder that can't be listed says why in place of the list: it doesn't exist, it's a file, or Pith can't read it.
+  For one macOS keeps private (Mail, Messages), `Enter` opens Full Disk Access in System Settings.
 
 ---
 

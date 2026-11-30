@@ -25,7 +25,7 @@ extension LauncherViewController {
                 if running.isRunning(item.id) { tag = "running" }
             case .file(let url), .folder(let url):
                 cell.icon.image = icons.icon(forFile: url)
-                detail = Self.folder(of: url)
+                if !listsFolder { detail = Self.folder(of: url) }
             case .settingsPage(let url):
                 cell.icon.image = icons.icon(for: url)
                 detail = Self.systemSettings
@@ -67,6 +67,12 @@ extension LauncherViewController {
             cell.title = Self.noticeTitle(notice)
             cell.icon.image =
                 notice == .paused ? icons.symbol(Symbols.paused) : icons.symbol(Symbols.problem, tint: .warning)
+        case .folderProblem(let problem, let folder):
+            cell.title = Self.folderProblemTitle(problem, folder)
+            // ⏎ does something only where Full Disk Access fixes it, so only that row ends in ↩.
+            if problem != .keptPrivate { cell.openKey = "" }
+            cell.icon.image = icons.symbol(
+                Symbols.folderProblem(problem), tint: problem == .keptPrivate ? .warning : .quiet)
         case .clipAction(let action):
             if case .clipActions(let clip) = sublist {
                 isDanger = action == .delete && confirming
