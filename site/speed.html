@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How fast it is · Pith</title>
+<meta name="description" content="Pith’s measured speed, memory and CPU, against its targets, including the three that still miss.">
+<meta name="theme-color" content="#ECECEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./" aria-label="Pith, home"><img src="icon.svg" alt="" width="24" height="24">Pith</a>
+  <nav aria-label="Pages"><a href="why.html">Why</a><a href="speed.html" aria-current="page">Speed</a><a href="config.html">Config</a><a href="https://github.com/Mediacom99/pith">GitHub</a></nav>
+</header>
+
+<main class="doc">
+<h1>How fast it is</h1>
+<p class="lede">Measured, including what still misses.</p>
+<p>At the median, a keypress is back on screen in 10&nbsp;ms, inside one frame of a 60&nbsp;Hz display. Speed is the point of Pith, though, so I set tighter targets before writing the code and measure every change against them. Three still miss.</p>
+<table>
+  <thead><tr><th>Measured</th><th class="n">Median</th><th class="n hide-s">19 in 20 under</th><th class="n">Result</th></tr></thead>
+  <tbody>
+    <tr><td>A keypress, until the panel is redrawn<span class="t show-s">19 in 20: 26&nbsp;ms, target&nbsp;16</span></td><td class="n">10 ms <span class="t">target 8</span></td><td class="n hide-s">26 ms <span class="t">target 16</span></td><td class="n"><span class="state miss">both missed</span></td></tr>
+    <tr><td><kbd>⌘</kbd><kbd>P</kbd>, until the panel is on screen<span class="t show-s">19 in 20: 29&nbsp;ms, target&nbsp;33</span></td><td class="n">24 ms <span class="t">target 16</span></td><td class="n hide-s">29 ms <span class="t">target 33</span></td><td class="n"><span class="state miss">median missed</span></td></tr>
+    <tr><td>Pith’s own work per keystroke, with 100,000 files<span class="t show-s">19 in 20: 6.7&nbsp;ms, target&nbsp;5</span></td><td class="n">2.4 ms</td><td class="n hide-s">6.7 ms <span class="t">target 5</span></td><td class="n"><span class="state miss">19 in 20 missed</span></td></tr>
+    <tr><td>CPU while it waits</td><td class="n">0 % <span class="t">target 0</span></td><td class="n hide-s"></td><td class="n"><span class="state met">met</span></td></tr>
+    <tr><td>Memory, after a day or two of use</td><td class="n">50–60 MB</td><td class="n hide-s"></td><td class="n"><span class="state none">no target</span></td></tr>
+  </tbody>
+</table>
+<p class="note">Measured on 30 November 2026, with Pith 0.4.0 on a MacBook Pro (M4 Pro) and a 60&nbsp;Hz display, where a frame is 16.7&nbsp;ms. The keypresses were typed by a script at 52 words a minute. How each number is taken is in <a href="https://github.com/Mediacom99/pith#performance">the repo</a>.</p>
+<h2>Where the time goes</h2>
+<p>The search itself is the fast part: finding every PDF among 35,736 files takes 0.07&nbsp;ms. The time goes to everything around it, from the key reaching Pith to the panel back on screen, and that’s the next release.</p>
+<p>Everything Pith shows is prepared ahead: the panel is built when Pith starts, the files are indexed in memory, and icons are drawn once at their exact size. While it waits, Pith runs nothing: no timers and no polling, except the clipboard’s check for a new copy, because macOS has no notification for one.</p>
+</main>
+
+<footer class="foot">Made by Edoardo Bertoli · GPL-3.0 · <a href="https://github.com/Mediacom99/pith">Source</a> · <a href="https://github.com/Mediacom99/pith/issues">Report a problem</a></footer>
+
+<p class="sr" id="status" aria-live="polite"></p>
+<script src="site.js"></script>
+</body>
+</html>

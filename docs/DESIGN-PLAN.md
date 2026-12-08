@@ -82,28 +82,21 @@ Status: **done**. Polish, clarify and harden passes, checked by Edoardo in the i
 
 ## 8. The landing page
 
-Status: **done**, published with 0.4.1. `site/index.html` on `pith.edoardobertoli.xyz` (decision 51): Raycast's
-structure, pinned by Edoardo, in Stage's world carried to the web; through impeccable's finish review, and documented
-in `DESIGN.md`'s Website section. The direction contract is in `.impeccable/surfaces/site-index-html.md`.
-- **First viewport:** the claim "Fast, small, and out of your way.", the Terminal line with its Copy (decision 67;
-  Pith.dmg is a quiet line under it), and four key caps (⌘P, te, ⌘K, ⌘⇧V) that switch the real panel underneath in one
-  frame, as do the same keys pressed on the page.
-- **Below:** a keyboard of key caps where Pith's keys are lit and explain themselves; four reasons with measured
-  numbers, the machine and the method under them; rows for the launcher, ⌘K and the clipboard; the whole
-  `config.toml` beside every setting, its default and what it does, each lighting the other (the file stays pinned
-  and scrolls inside itself); Edoardo's why; setting it up (the Terminal line, then the installer's four steps), how a
-  setting changes and how updates arrive; and a closing ⌘P with the Terminal line.
-- **Motion** (decision 53), in the keys only, reworked 2026-11-30 after Edoardo found it all wrong: a press drops 2 px
-  and sinks a shade instead of flashing the action color; every key keeps one pace, about 70 words a minute, with
-  chords pressed and released as hands do; each typed key gets its own snapshot (`t`, `te`; `budget *` to
-  `budget *.pdf`, decision 85), decoded ahead so no frame is empty; rows play once in view and replay from their
-  heading's keys; the drawn keyboard explains on pointing and plays on pressing. The snapshots change in one frame,
-  and Reduce Motion plays nothing by itself. Checked by impeccable's motion review over real-time captures, two
-  rounds; Copy's width and the tour's last line were fixed after the second.
-- **Web-only additions to Stage**, in `DESIGN.md`'s Website section: a page ground (#ECECEC light, #141414 dark),
-  the main action (Copy, Install) in the label color, and key caps at web sizes (7 px corners); no accent, no fades.
-- **0.4.0 (milestone 4):** the launcher row names System Settings, and its shot is `mixed` (`cal`: apps, files, a
-  folder and a command in one list); a type row, "Add *.pdf to any search.", types its keys one at a time and turns
-  `budget` into `budget *.pdf`, only the PDFs (decision 80); a row, "Type a path, press ⇥.", presses its ⇥ and turns
-  `path` into `path-tab`; tab is a lit key on the keyboard,
-  and the config shows `complete`, `system_settings` and an app with its list of extensions.
+Status: **in review**, on `site/redesign` (decision 86). The Raycast-shaped page is replaced by one screen and three
+reading pages, all in Stage's web world (`site/site.css`, `site/site.js`); the direction contract is in
+`.impeccable/surfaces/site-index-html.md`.
+- **Front page (`index.html`):** centred like the panel: "The launcher, and nothing else.", one sentence with ⌘P and
+  ⌘⇧V, the Terminal line with its ⌘C Copy key (the one solid control), "Paste it in Terminal, then press ⌘P", the real
+  panel (`mixed`), sized to fit the screen's height up to 680 px, and one line of measured numbers linking to Speed. It
+  fits one screen at 1280×800. ⌘C copies the line; ⌘P, ⌘K and ⌘⇧V show `recent`, `actions` and `clipboard-text`, only
+  when pressed; the page's key caps go down while pressed. Phones get the same, stacked, with a line saying Pith is a
+  Mac app.
+- **Why (`why.html`):** Edoardo's note, what's next, and the questions (curl | sh, Pith.dmg with Open Anyway, notarizing,
+  updates, trying it beside another launcher, the alternatives, safety, Claude).
+- **Speed (`speed.html`):** every target from `FEATURES.md` §1 against its measurement (30 November 2026, 0.4.0), with
+  the three that miss marked, and where the time goes.
+- **Config (`config.html`):** every setting with its default and an anchor, the whole file to copy, and uninstalling.
+- **Process:** impeccable's shape interview, a structure roll (it assigned a split; Edoardo kept the centred layout),
+  a code-led build, the detector (radii fixed to the scale; the new type sizes and the Speed page's missed and met
+  colors are recorded in `DESIGN.md`'s Website section by the documenter, merged with the panel's system), and its
+  finish review over three rounds.

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Config · Pith</title>
+<meta name="description" content="Every setting of Pith, the keyboard launcher for the Mac, with its default. One text file, applied when you save.">
+<meta name="theme-color" content="#ECECEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./" aria-label="Pith, home"><img src="icon.svg" alt="" width="24" height="24">Pith</a>
+  <nav aria-label="Pages"><a href="why.html">Why</a><a href="speed.html">Speed</a><a href="config.html" aria-current="page">Config</a><a href="https://github.com/Mediacom99/pith">GitHub</a></nav>
+</header>
+
+<main class="doc">
+<h1>Config</h1>
+<p class="lede">Every setting Pith has, in one text file. Each applies when you save.</p>
+
+<p>Pith has no settings window. The first time it starts, it writes <code>~/.config/pith/config.toml</code> with every setting at its default and a line about each. To change one, type “config” in Pith and press <kbd>⏎</kbd> on Open Config: the file opens in your editor. Save it, and Pith has the change.</p>
+<p>A mistake doesn’t stop Pith. It shows up as a row at the top of the launcher, with its line, and <kbd>⏎</kbd> on the row opens the file.</p>
+
+<ul class="toc">
+  <li><a href="#hotkeys">[hotkeys]</a></li>
+  <li><a href="#keys">[keys]</a></li>
+  <li><a href="#launcher">[launcher]</a></li>
+  <li><a href="#clipboard">[clipboard]</a></li>
+  <li><a href="#actions">[actions]</a></li>
+  <li><a href="#open_with">[open_with]</a></li>
+  <li><a href="#open_links">[open_links]</a></li>
+  <li><a href="#file">The whole file</a></li>
+  <li><a href="#uninstall">Uninstall</a></li>
+</ul>
+
+<h2 id="hotkeys"><code>[hotkeys]</code></h2>
+<p>The keys that reach Pith from any app. Each is any modifiers (<code>cmd</code>, <code>shift</code>, <code>alt</code>, <code>ctrl</code>) and one key.</p>
+<dl class="settings">
+  <dt id="hotkeys.launcher"><a class="anchor" href="#hotkeys.launcher" aria-label="Link to hotkeys.launcher">#</a>launcher = <span class="v">"cmd+p"</span></dt>
+  <dd><p>Opens and closes the launcher. Pith takes it from every app, so Print is then only in the File menu.</p></dd>
+  <dt id="hotkeys.clipboard"><a class="anchor" href="#hotkeys.clipboard" aria-label="Link to hotkeys.clipboard">#</a>clipboard = <span class="v">"cmd+shift+v"</span></dt>
+  <dd><p>Opens the clipboard history. In many apps <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>V</kbd> is Paste and Match Style; the clipboard’s Paste as Plain Text does the same. <code>""</code> turns it off.</p></dd>
+  <dt id="hotkeys.paste_next"><a class="anchor" href="#hotkeys.paste_next" aria-label="Link to hotkeys.paste_next">#</a>paste_next = <span class="v">"ctrl+alt+v"</span></dt>
+  <dd><p>Pastes the last thing you copied, then at each press the one before it, down the history. A pause of 10 seconds, or a new copy, starts again from the last one. <code>""</code> turns it off.</p></dd>
+</dl>
+
+<h2 id="keys"><code>[keys]</code></h2>
+<p>The keys inside Pith. Each is one key, or a list like <code>["up", "ctrl+k"]</code>; <code>[]</code> turns one off. A key is <code>a</code> to <code>z</code>, <code>0</code> to <code>9</code>, punctuation, <code>space</code>, <code>return</code>, <code>tab</code>, <code>escape</code>, <code>backspace</code>, the arrows or <code>f1</code> to <code>f20</code>, after any modifiers. A key without <code>cmd</code>, <code>alt</code> or <code>ctrl</code> works only while the search is empty, so you can still type it. A key given twice stays with its first setting, and the later line shows up as a config problem. One overlap is on purpose: inside <span class="combo"><kbd>⌘</kbd> <kbd>K</kbd></span>, <code>run_actions</code> comes first, so <code>cmd+y</code> runs the sixth action there and previews everywhere else.</p>
+<dl class="settings">
+  <dt id="keys.up"><a class="anchor" href="#keys.up" aria-label="Link to keys.up">#</a>up = <span class="v">["up", "ctrl+k"]</span><br>down = <span class="v">["down", "ctrl+j"]</span></dt>
+  <dd><p>Move the selection.</p></dd>
+  <dt id="keys.open"><a class="anchor" href="#keys.open" aria-label="Link to keys.open">#</a>open = <span class="v">"return"</span></dt>
+  <dd><p>Opens the selected item, runs the selected action, or pastes the selected clip.</p></dd>
+  <dt id="keys.actions"><a class="anchor" href="#keys.actions" aria-label="Link to keys.actions">#</a>actions = <span class="v">"cmd+k"</span></dt>
+  <dd><p>The selected item’s actions, or back to the search.</p></dd>
+  <dt id="keys.back"><a class="anchor" href="#keys.back" aria-label="Link to keys.back">#</a>back = <span class="v">"escape"</span></dt>
+  <dd><p>Back one level, or close.</p></dd>
+  <dt id="keys.preview"><a class="anchor" href="#keys.preview" aria-label="Link to keys.preview">#</a>preview = <span class="v">["cmd+y", "space"]</span></dt>
+  <dd><p>Quick Look the selected file.</p></dd>
+  <dt id="keys.run_actions"><a class="anchor" href="#keys.run_actions" aria-label="Link to keys.run_actions">#</a>run_actions = <span class="v">["cmd+q", "cmd+w", "cmd+e", "cmd+r", "cmd+t", "cmd+y", "cmd+u"]</span></dt>
+  <dd><p>In an actions list, run the first, second, third… action without moving to it.</p></dd>
+  <dt id="keys.to_launcher"><a class="anchor" href="#keys.to_launcher" aria-label="Link to keys.to_launcher">#</a>to_launcher = <span class="v">"backspace"</span></dt>
+  <dd><p>In the clipboard, back to the launcher.</p></dd>
+  <dt id="keys.complete"><a class="anchor" href="#keys.complete" aria-label="Link to keys.complete">#</a>complete = <span class="v">"tab"</span></dt>
+  <dd><p>In a path like <code>~/Documents/re</code>, fills in the selected name.</p></dd>
+</dl>
+
+<h2 id="launcher"><code>[launcher]</code></h2>
+<dl class="settings">
+  <dt id="launcher.empty_state"><a class="anchor" href="#launcher.empty_state" aria-label="Link to launcher.empty_state">#</a>empty_state = <span class="v">"recent"</span></dt>
+  <dd><p>What the launcher shows before you type:</p>
+    <ul class="values">
+      <li><code>"recent"</code> what you opened last, newest first</li>
+      <li><code>"running"</code> open apps, most recently used first</li>
+      <li><code>"none"</code> just the search bar</li>
+    </ul></dd>
+  <dt id="launcher.clipboard_alias"><a class="anchor" href="#launcher.clipboard_alias" aria-label="Link to launcher.clipboard_alias">#</a>clipboard_alias = <span class="v">"c"</span></dt>
+  <dd><p>Typed alone, lists Clipboard History first; with a space after it, opens the clipboard. <code>""</code> turns both off.</p></dd>
+  <dt id="launcher.launch_at_login"><a class="anchor" href="#launcher.launch_at_login" aria-label="Link to launcher.launch_at_login">#</a>launch_at_login = <span class="v">true</span></dt>
+  <dd><p>Starts Pith when you log in, for the copy in an Applications folder.</p></dd>
+  <dt id="launcher.system_settings"><a class="anchor" href="#launcher.system_settings" aria-label="Link to launcher.system_settings">#</a>system_settings = <span class="v">true</span></dt>
+  <dd><p>Lists System Settings’ pages (Wi-Fi, Bluetooth, Displays…) among the results.</p></dd>
+  <dt id="launcher.folders"><a class="anchor" href="#launcher.folders" aria-label="Link to launcher.folders">#</a>folders = <span class="v">["~"]</span></dt>
+  <dd><p>Where files and folders are searched; <code>~</code> is your home folder. A folder listed here is searched even inside one that <code>ignore</code> skips, like <code>~/Dropbox</code> (in <code>~/Library</code>) or <code>~/.config</code>.</p></dd>
+  <dt id="launcher.ignore"><a class="anchor" href="#launcher.ignore" aria-label="Link to launcher.ignore">#</a>ignore = <span class="v">[".*", "~/Library", "node_modules", ".build", "*.photoslibrary"]</span></dt>
+  <dd><p>What to skip: names (<code>node_modules</code>), patterns (<code>.*</code> is every hidden file, <code>*.photoslibrary</code>) or paths (<code>~/Library</code>).</p></dd>
+  <dt id="launcher.max_depth"><a class="anchor" href="#launcher.max_depth" aria-label="Link to launcher.max_depth">#</a>max_depth = <span class="v">6</span></dt>
+  <dd><p>How many folders deep to go.</p></dd>
+</dl>
+
+<h2 id="clipboard"><code>[clipboard]</code></h2>
+<p>How much history to keep. Whichever limit is reached first drops the oldest items. Pinned items always stay, and don’t count toward the size.</p>
+<dl class="settings">
+  <dt id="clipboard.max_size_gb"><a class="anchor" href="#clipboard.max_size_gb" aria-label="Link to clipboard.max_size_gb">#</a>max_size_gb = <span class="v">2</span></dt>
+  <dd><p>The most space the history takes.</p></dd>
+  <dt id="clipboard.max_age_days"><a class="anchor" href="#clipboard.max_age_days" aria-label="Link to clipboard.max_age_days">#</a>max_age_days = <span class="v">30</span></dt>
+  <dd><p>How long an item is kept.</p></dd>
+</dl>
+
+<h2 id="actions"><code>[actions]</code></h2>
+<dl class="settings">
+  <dt id="actions.terminal"><a class="anchor" href="#actions.terminal" aria-label="Link to actions.terminal">#</a>terminal = <span class="v">"Terminal"</span></dt>
+  <dd><p>The app Open in Terminal uses: Terminal, iTerm, Ghostty, Warp…</p></dd>
+</dl>
+
+<h2 id="open_with"><code>[open_with]</code></h2>
+<p>Which app opens a file from the launcher, <code>config.toml</code> included. Write an extension or a type and the app, or an app and a list of extensions. An app is its name, its bundle id or its path. Files of other types open in their default app, and macOS’s own defaults stay as they are. Empty at first; for example:</p>
+<pre>pdf = <span class="s">"Preview"</span>
+<span class="s">"public.image"</span> = <span class="s">"Pixelmator Pro"</span>
+<span class="s">"Visual Studio Code"</span> = [<span class="s">"md"</span>, <span class="s">"txt"</span>, <span class="s">"json"</span>, <span class="s">"toml"</span>]</pre>
+
+<h2 id="open_links"><code>[open_links]</code></h2>
+<p>Which app opens a link from the clipboard: a URL scheme and the app. <code>https</code> covers <code>http</code> too, unless <code>http</code> has its own. Other links open in their default app. Empty at first; for example:</p>
+<pre>https  = <span class="s">"Firefox"</span>
+mailto = <span class="s">"Mail"</span></pre>
+
+<h2 id="file">The whole file</h2>
+<p>As Pith writes it the first time, with every default. Long lines scroll sideways.</p>
+<div class="file">
+  <div class="head"><span>~/.config/pith/config.toml</span><button type="button" data-copy="whole"><span class="label">Copy</span></button></div>
+  <pre id="whole"><span class="c"># Pith settings. Saved changes apply right away.</span>
+
+<span class="t">[hotkeys]</span>
+<span class="c"># Opens the launcher from anywhere: modifiers (cmd, shift, alt, ctrl) + one key.</span>
+launcher = <span class="s">"cmd+p"</span>
+<span class="c"># Opens the clipboard history. It takes the key from every app: cmd+shift+v is Paste and Match Style in many,</span>
+<span class="c"># and the clipboard's Paste as Plain Text does the same. "" turns it off.</span>
+clipboard = <span class="s">"cmd+shift+v"</span>
+<span class="c"># Pastes the last clip you copied, then at each press the one before it, down the history. A pause of 10</span>
+<span class="c"># seconds or a new copy starts again from the last one. "" turns it off.</span>
+paste_next = <span class="s">"ctrl+alt+v"</span>
+
+<span class="t">[keys]</span>
+<span class="c"># The keys inside Pith: one key, or a list of them like ["up", "ctrl+k"]. [] turns one off.</span>
+<span class="c"># A key is a to z, 0 to 9, punctuation, space, return, tab, escape, backspace, up, down, left, right or f1 to</span>
+<span class="c"># f20, after any modifiers. One without cmd, alt or ctrl (a letter, space, backspace) works only while the</span>
+<span class="c"># search field is empty. A key given twice stays with the first setting.</span>
+up = [<span class="s">"up"</span>, <span class="s">"ctrl+k"</span>]
+down = [<span class="s">"down"</span>, <span class="s">"ctrl+j"</span>]
+<span class="c"># Opens the selected item, runs the selected action, pastes the selected clip.</span>
+open = <span class="s">"return"</span>
+<span class="c"># The selected item's actions, or back to the search.</span>
+actions = <span class="s">"cmd+k"</span>
+<span class="c"># Back one level, or close.</span>
+back = <span class="s">"escape"</span>
+<span class="c"># Quick Look the selected file.</span>
+preview = [<span class="s">"cmd+y"</span>, <span class="s">"space"</span>]
+<span class="c"># In an actions list: run its 1st, 2nd, 3rd… action.</span>
+run_actions = [<span class="s">"cmd+q"</span>, <span class="s">"cmd+w"</span>, <span class="s">"cmd+e"</span>, <span class="s">"cmd+r"</span>, <span class="s">"cmd+t"</span>, <span class="s">"cmd+y"</span>, <span class="s">"cmd+u"</span>]
+<span class="c"># In the clipboard: back to the launcher.</span>
+to_launcher = <span class="s">"backspace"</span>
+<span class="c"># In a path (~/Documents/re), fills in the selected name.</span>
+complete = <span class="s">"tab"</span>
+
+<span class="t">[launcher]</span>
+<span class="c"># What the launcher shows before you type:</span>
+<span class="c">#   "recent"   what you opened last, newest first</span>
+<span class="c">#   "running"  open apps, most recently used first</span>
+<span class="c">#   "none"     just the search bar</span>
+empty_state = <span class="s">"recent"</span>
+
+<span class="c"># Typed alone, lists Clipboard History first; with a space after it, opens the clipboard. "" turns both off.</span>
+clipboard_alias = <span class="s">"c"</span>
+
+<span class="c"># Start the launcher when you log in (for the copy installed in an Applications folder).</span>
+launch_at_login = true
+
+<span class="c"># List System Settings' pages (Wi-Fi, Bluetooth, Displays…) among the results.</span>
+system_settings = true
+
+<span class="c"># Where files and folders are searched. "~" is your home folder. A folder here is searched even inside one</span>
+<span class="c"># that ignore skips, like "~/Dropbox" (in ~/Library) or "~/.config".</span>
+folders = [<span class="s">"~"</span>]
+<span class="c"># What to skip: names ("node_modules"), patterns (".*" is every hidden file, "*.photoslibrary"),</span>
+<span class="c"># or paths ("~/Library").</span>
+ignore = [<span class="s">".*"</span>, <span class="s">"~/Library"</span>, <span class="s">"node_modules"</span>, <span class="s">".build"</span>, <span class="s">"*.photoslibrary"</span>]
+<span class="c"># How many folders deep to go.</span>
+max_depth = 6
+
+<span class="t">[clipboard]</span>
+<span class="c"># How much history to keep: whichever limit is reached first drops the oldest items. Pinned items always stay,</span>
+<span class="c"># and don't count toward max_size_gb.</span>
+max_size_gb = 2
+max_age_days = 30
+
+<span class="t">[actions]</span>
+<span class="c"># The app "Open in terminal" uses: Terminal, iTerm, Ghostty, Warp…</span>
+terminal = <span class="s">"Terminal"</span>
+
+<span class="t">[open_with]</span>
+<span class="c"># Which app opens a file type from the launcher, config.toml included: extension or type = app name, bundle id</span>
+<span class="c"># or path, or an app = a list of them. Files of other types open in their default app. For example:</span>
+<span class="c"># pdf = "Preview"</span>
+<span class="c"># "public.image" = "Pixelmator Pro"</span>
+<span class="c"># "Visual Studio Code" = ["md", "txt", "json", "toml"]</span>
+
+<span class="t">[open_links]</span>
+<span class="c"># Which app opens a link from the clipboard: URL scheme = app name, bundle id or path. https covers http too,</span>
+<span class="c"># unless http has its own. Other links open in their default app. For example:</span>
+<span class="c"># https  = "Firefox"</span>
+<span class="c"># mailto = "Mail"</span></pre>
+</div>
+
+<h2 id="uninstall">Uninstall</h2>
+<p>Type “quit” in Pith and press <kbd>⏎</kbd>, then move Pith from Applications to the Trash. Pith keeps its settings in <code>~/.config/pith</code> and the clipboard history in <code>~/Library/Application Support/pith</code>. To remove them too, paste this in Terminal:</p>
+<div class="file">
+  <div class="head"><span>Terminal</span><button type="button" data-copy="rm"><span class="label">Copy</span></button></div>
+  <pre id="rm">rm -rf ~/.config/pith ~/Library/Application\ Support/pith ~/Library/Caches/dev.edoardo.pith
+defaults delete dev.edoardo.pith</pre>
+</div>
+<p>If Pith is still listed in System Settings, General, Login Items, remove it there.</p>
+</main>
+
+<footer class="foot">Made by Edoardo Bertoli · GPL-3.0 · <a href="https://github.com/Mediacom99/pith">Source</a> · <a href="https://github.com/Mediacom99/pith/issues">Report a problem</a></footer>
+
+<p class="sr" id="status" aria-live="polite"></p>
+<script src="site.js"></script>
+</body>
+</html>

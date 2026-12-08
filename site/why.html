@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Why I made it · Pith</title>
+<meta name="description" content="Why Pith exists, what it does and doesn’t do, and answers to the questions people ask before installing it.">
+<meta name="theme-color" content="#ECECEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./" aria-label="Pith, home"><img src="icon.svg" alt="" width="24" height="24">Pith</a>
+  <nav aria-label="Pages"><a href="why.html" aria-current="page">Why</a><a href="speed.html">Speed</a><a href="config.html">Config</a><a href="https://github.com/Mediacom99/pith">GitHub</a></nav>
+</header>
+
+<main class="doc">
+<h1>Why I made it</h1>
+<p class="lede">And what you should know before you install it.</p>
+
+<p>I used Raycast, and I think they did a great job. But all I ever needed was the launcher. I don’t need most of the tools, I’m tired of AI being put into everything, and RAM isn’t something I can hand out freely to my programs anymore.</p>
+<p>So Pith is the part I used: <kbd>⌘</kbd><kbd>P</kbd> for apps, files, folders and System Settings in one list, <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd> for everything I copied, and <kbd>⌘</kbd><kbd>K</kbd> for what I can do with the selected item. It has no snippets, window management, extensions or AI, by design. I use it every day. It’s in beta, so expect rough edges, and please <a href="https://github.com/Mediacom99/pith/issues">tell me about them</a>.</p>
+<p class="sign">Edoardo</p>
+
+<h2>What’s next</h2>
+<p>First the <a href="speed.html">numbers that still miss</a>. Then a calculator in the same search, for math, units, currencies and programmer expressions; the currency rates will be the second thing Pith fetches from the internet, after updates. Later, Lua scripting, so you can add what you need yourself without Pith growing for everyone.</p>
+
+<h2>Questions</h2>
+<h3 id="curl"><code>curl | sh</code>, really?</h3>
+<p>The script is about 75 lines: <a href="install.sh">install.sh</a>, also <a href="https://github.com/Mediacom99/pith/blob/main/site/install.sh">in the repo</a>. It stops with a reason on a Mac it doesn’t support, downloads Pith.dmg over HTTPS, refuses anything not signed with Pith’s certificate, then copies Pith into Applications and opens it. Files that curl downloads aren’t marked as coming from the internet, so macOS doesn’t ask; that’s convenient, and it’s why the signature check is there. If you’d rather not pipe to a shell, use Pith.dmg or <a href="https://github.com/Mediacom99/pith#build-from-source">build it from source</a>.</p>
+
+<h3 id="dmg">How do I install it with Pith.dmg?</h3>
+<ol>
+  <li><a href="Pith.dmg" download>Download Pith.dmg</a> and drag Pith into Applications.</li>
+  <li>Open it. Pith isn’t notarized, so macOS stops it: press Done, then in System Settings, Privacy &amp; Security, press Open Anyway.</li>
+  <li>Press <kbd>⌘</kbd><kbd>P</kbd>. The first time you paste from the clipboard, macOS asks for Accessibility, which pasting needs.</li>
+</ol>
+
+<h3>Why isn’t it notarized?</h3>
+<p>Notarizing needs Apple’s Developer Program, $99 a year, and Pith is free with no income. I’ll consider it if enough people use it. Until then it’s signed with its own certificate, which keeps your permissions across updates, and every update is checked against a key built into the app.</p>
+
+<h3>How does it update?</h3>
+<p>Pith starts at login and checks for a new version once a day. When one is ready, Update Pith shows up at the top of the list: <kbd>⏎</kbd> restarts into it.</p>
+
+<h3>Can I try it next to another launcher?</h3>
+<p>Yes. Pith uses <kbd>⌘</kbd><kbd>P</kbd> and <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd>; if another app has one of them, <a href="config.html#hotkeys">change it in the config</a>. Nothing else is shared, and <a href="config.html#uninstall">uninstalling</a> takes a minute.</p>
+
+<h3>Why not Spotlight, Raycast, Alfred or Maccy?</h3>
+<p>If Spotlight in Tahoe covers you, use it. Raycast is excellent, but all I used was the launcher, and it comes with extensions, AI, an account and a paid tier. Alfred’s clipboard is in the paid Powerpack. Maccy is a great clipboard manager, but only that. Pith is the part I used, native and open source.</p>
+
+<h3>Is it safe? It has Accessibility and reads my clipboard.</h3>
+<p>Everything stays on your Mac; today the only network access is the daily update check. Accessibility is used only to press <kbd>⌘</kbd><kbd>V</kbd> in the app you were in. Copies that password managers mark as concealed are never recorded. The history is stored unencrypted in <code>~/Library/Application Support/pith</code>, like other clipboard managers, so FileVault is what protects it. The code is GPL-3.0, so you can check all of this.</p>
+
+<h3>No AI, but the commits say Co-Authored-By Claude?</h3>
+<p>There’s no AI in the product. Building it is another matter: I make Pith with Claude Code as a pair programmer. I decide what it does and how, and every decision is written down with its reason in <a href="https://github.com/Mediacom99/pith/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a>. Claude writes much of the code, and all of it goes through tests, benchmarks and my daily use.</p>
+</main>
+
+<footer class="foot">Made by Edoardo Bertoli · GPL-3.0 · <a href="https://github.com/Mediacom99/pith">Source</a> · <a href="https://github.com/Mediacom99/pith/issues">Report a problem</a></footer>
+
+<p class="sr" id="status" aria-live="polite"></p>
+<script src="site.js"></script>
+</body>
+</html>
