@@ -38,16 +38,18 @@ colors:
   web-key-edge-dark: "rgba(255, 255, 255, 0.10)"
   web-key-down-light: "#EBEBEB"
   web-key-down-dark: "#1C1C1C"
-  web-ghost-edge-light: "rgba(0, 0, 0, 0.09)"
-  web-ghost-edge-dark: "rgba(255, 255, 255, 0.07)"
+  web-select-light: "rgba(0, 0, 0, 0.14)"
+  web-select-dark: "rgba(255, 255, 255, 0.22)"
   web-action-light: "#1C1C1C"
   web-action-dark: "#EDEDED"
   web-action-hover-light: "#000000"
   web-action-hover-dark: "#FFFFFF"
   web-on-action-light: "#FFFFFF"
   web-on-action-dark: "#141414"
-  web-text-selection-light: "rgba(0, 0, 0, 0.14)"
-  web-text-selection-dark: "rgba(255, 255, 255, 0.22)"
+  web-miss-light: "#A1401F"
+  web-miss-dark: "#F0937A"
+  web-met-light: "#3F6B33"
+  web-met-dark: "#9CCB8C"
 typography:
   search:
     fontFamily: "SF Pro, -apple-system, system-ui"
@@ -95,15 +97,9 @@ typography:
     fontWeight: 400
   web-display:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
-    fontSize: "clamp(2.5rem, 1.15rem + 4.4vw, 4.5rem)"
+    fontSize: "clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem)"
     fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: "-0.038em"
-  web-headline:
-    fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
-    fontSize: "clamp(2rem, 1.2rem + 2.7vw, 3.375rem)"
-    fontWeight: 700
-    lineHeight: 1.06
+    lineHeight: 1.04
     letterSpacing: "-0.032em"
   web-feature-headline:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
@@ -111,11 +107,17 @@ typography:
     fontWeight: 700
     lineHeight: 1.06
     letterSpacing: "-0.032em"
+  web-headline:
+    fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.018em"
   web-title:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 700
-    letterSpacing: "-0.015em"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.4
   web-lede:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
     fontSize: "clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem)"
@@ -130,6 +132,10 @@ typography:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
+  web-note-strong:
+    fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
   web-button:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
     fontSize: "1.0625rem"
@@ -144,7 +150,12 @@ typography:
     fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.6
+  web-setting:
+    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontSize: "1.1875rem"
+    fontWeight: 600
+    lineHeight: 1.45
 rounded:
   panel: "14pt"
   tile: "10pt"
@@ -153,7 +164,7 @@ rounded:
   preview-image: "6pt"
   thumbnail: "4pt"
   web-surface: "14px"
-  web-button: "10px"
+  web-install: "10px"
   web-key-cap: "7px"
 spacing:
   key-cap-gap: "4pt"
@@ -169,10 +180,12 @@ spacing:
   tile-keys-gap: "16pt"
   icon-x: "18pt"
   text-x: "48pt"
-  web-page: "1120px"
   web-gutter: "clamp(16px, 4vw, 32px)"
-  web-section: "clamp(88px, 11vw, 152px)"
-  web-bar-height: "60px"
+  web-bar-padding: "20px"
+  web-column: "680px"
+  web-front-column: "780px"
+  web-install-width: "700px"
+  web-section: "56px"
 components:
   panel:
     backgroundColor: "{colors.window-background-light}"
@@ -225,25 +238,10 @@ components:
   key-secondary:
     textColor: "{colors.quiet-light}"
     typography: "{typography.key-secondary}"
-  web-action-button:
-    backgroundColor: "{colors.web-action-light}"
-    textColor: "{colors.web-on-action-light}"
-    typography: "{typography.web-button}"
-    rounded: "{rounded.web-button}"
-    padding: "15px 22px 15px 20px"
-  web-action-button-hover:
-    backgroundColor: "{colors.web-action-hover-light}"
-    textColor: "{colors.web-on-action-light}"
-  web-action-button-small:
-    backgroundColor: "{colors.web-action-light}"
-    textColor: "{colors.web-on-action-light}"
-    rounded: "{rounded.web-key-cap}"
-    padding: "9px 14px 9px 12px"
-  web-secondary-button-small:
-    backgroundColor: "{colors.web-key-light}"
-    textColor: "{colors.label-light}"
-    rounded: "{rounded.web-key-cap}"
-    padding: "9px 14px 9px 12px"
+  web-bar:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-note}"
+    padding: "20px clamp(16px, 4vw, 32px)"
   web-key-cap:
     backgroundColor: "{colors.web-key-light}"
     textColor: "{colors.label-light}"
@@ -251,41 +249,83 @@ components:
     rounded: "{rounded.web-key-cap}"
     padding: "0 0.45em"
     height: "1.9em"
-  web-key-cap-lit:
+  web-key-cap-down:
+    backgroundColor: "{colors.web-key-down-light}"
+    textColor: "{colors.label-light}"
+    rounded: "{rounded.web-key-cap}"
+  web-install-row:
+    backgroundColor: "{colors.window-background-light}"
+    textColor: "{colors.label-light}"
+    typography: "{typography.web-code}"
+    rounded: "{rounded.web-install}"
+    width: "700px"
+  web-copy:
     backgroundColor: "{colors.web-action-light}"
     textColor: "{colors.web-on-action-light}"
-    rounded: "{rounded.web-key-cap}"
-  web-key-ghost:
-    textColor: "{colors.web-faint-light}"
-  web-demo-button:
+    typography: "{typography.web-button}"
+    padding: "0 16px 0 14px"
+  web-copy-hover:
+    backgroundColor: "{colors.web-action-hover-light}"
+    textColor: "{colors.web-on-action-light}"
+  web-panel-figure:
+    width: "min(680px, max(440px, (100vh - 455px) / 0.622))"
+  web-proof:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-body}"
+  web-reading-column:
     textColor: "{colors.label-light}"
-    rounded: "{rounded.web-key-cap}"
-    padding: "7px 12px 7px 8px"
-  web-demo-button-pressed:
-    backgroundColor: "{colors.web-fill-light}"
-    textColor: "{colors.label-light}"
-    rounded: "{rounded.web-key-cap}"
-  web-surface:
+    typography: "{typography.web-body}"
+    width: "680px"
+  web-result-miss:
+    textColor: "{colors.web-miss-light}"
+    typography: "{typography.web-note-strong}"
+  web-result-met:
+    textColor: "{colors.web-met-light}"
+    typography: "{typography.web-note-strong}"
+  web-result-none:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-note}"
+  web-file:
     backgroundColor: "{colors.window-background-light}"
+    textColor: "{colors.label-light}"
+    typography: "{typography.web-code}"
     rounded: "{rounded.web-surface}"
+    padding: "14px 16px"
+  web-file-copy:
+    backgroundColor: "{colors.web-action-light}"
+    textColor: "{colors.web-on-action-light}"
+    typography: "{typography.web-note-strong}"
+    rounded: "{rounded.web-key-cap}"
+    padding: "6px 11px"
+  web-setting:
+    textColor: "{colors.label-light}"
+    typography: "{typography.web-setting}"
+  web-section-link:
+    backgroundColor: "{colors.window-background-light}"
+    textColor: "{colors.label-light}"
+    rounded: "{rounded.web-key-cap}"
+    padding: "4px 10px"
+  web-footer:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-note}"
+    padding: "28px clamp(16px, 4vw, 32px) 24px"
 ---
 
 # Design System: launcher
 
 <!-- impeccable:design-map -->
 Name: Pith
-Colors: window-background-light #FFFFFF, window-background-dark #1E1E1E, label-light rgba(0, 0, 0, 0.85), label-dark rgba(255, 255, 255, 0.85), quiet-light #666666, quiet-dark #A1A1A1, key-light #3C3C3C, key-dark #D6D6D6 (+38 more in the frontmatter)
-Fonts: SF Pro (search, tile-name, row-title, key-primary, key-secondary, return-mark, detail, tag, key-cap, preview-rich, web-display, web-headline, web-feature-headline, web-title, web-lede, web-body, web-note, web-button, web-key-cap); SF Mono (preview-plain); ui-monospace (...
-Spacing: key-cap-gap 4pt, label-gap 6pt, list-bottom 6pt, tile-margin 8pt, key-words-gap 8pt, key-line-gap 8pt, preview-gap 8pt, grid-inner 10pt, tile-icon-gap 14pt, tile-padding 16pt (+7 more in the frontmatter)
-Radius: panel 14pt, tile 10pt, row 7pt, key-cap 5pt, preview-image 6pt, thumbnail 4pt, web-surface 14px, web-button 10px, web-key-cap 7px
+Colors: window-background-light #FFFFFF, window-background-dark #1E1E1E, label-light rgba(0, 0, 0, 0.85), label-dark rgba(255, 255, 255, 0.85), quiet-light #666666, quiet-dark #A1A1A1, key-light #3C3C3C, key-dark #D6D6D6 (+40 more in the frontmatter)
+Fonts: SF Pro (search, tile-name, row-title, key-primary, key-secondary, return-mark, detail, tag, key-cap, preview-rich, web-display, web-feature-headline, web-headline, web-title, web-lede, web-body, web-note, web-note-strong, web-button, web-key-cap); SF Mono (preview-plain...
+Spacing: key-cap-gap 4pt, label-gap 6pt, list-bottom 6pt, tile-margin 8pt, key-words-gap 8pt, key-line-gap 8pt, preview-gap 8pt, grid-inner 10pt, tile-icon-gap 14pt, tile-padding 16pt (+9 more in the frontmatter)
+Radius: panel 14pt, tile 10pt, row 7pt, key-cap 5pt, preview-image 6pt, thumbnail 4pt, web-surface 14px, web-install 10px, web-key-cap 7px
 North Star: "Stage"
 Rules:
 - The No-Accent Rule. Nothing in the panel is filled or tinted with the accent color or any brand hue.
 - The Meaning-Only Rule. Red appears only for a second ⏎ that destroys, and orange only for a setup problem you fix with ⏎.
 - The Fill-Is-Not-Enough Rule. A low-contrast fill never carries state alone: the selected row ends in ↩ and the tile names the item.
 - The 11 pt Floor Rule. No text is smaller than 11 pt.
-- The Cut-in-the-Middle Rule. Names and folders that don't fit truncate in the middle, so both the start and the extension stay visible (`Quarterly_Bud…Review.pdf`).
-- (+5 more)
+- (+8 more)
 Don't:
 - Don't fill the selection, a key or anything else with the accent color or a solid color bar.
 - Don't use red except for a second ⏎ that destroys, or orange except for a setup problem you fix with ⏎.
@@ -294,7 +334,8 @@ Don't:
 - Don't add shadows inside the panel.
 - Don't set text below 11 pt, or use uppercase labels or letter-spacing for hierarchy.
 - Don't hide what ⏎ does in a footer or leave it unsaid.
-- Don't add an accent, gradient hero, glow or product video.
-- Don't fade, slide or cross-fade a panel snapshot; it changes in one frame.
-- Don't carry the web tokens (ground, tracking, key-cap shadows) into the app panel.
+- Don't add an accent, a gradient fill, glow, product video, feature rows, grids or testimonials.
+- Don't let anything play by itself, or fade, slide or cross-fade a snapshot.
+- Don't make a key cap a button, or light one in the action color.
+- Don't carry the web tokens (ground, tracking, key-cap shadows, Miss and Met) into the app panel.
 Full: .impeccable/design-full.md (read a section when you need its detail)

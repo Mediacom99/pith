@@ -1,0 +1,171 @@
+/* Pith's site: Stage on the web. macOS neutrals, the system face, key caps as the one component language. */
+:root {
+  --ground: #ECECEC;
+  --panel: #FFFFFF;
+  --label: rgba(0, 0, 0, 0.85);
+  --quiet: #616161;
+  --faint: rgba(0, 0, 0, 0.38);
+  --edge: rgba(0, 0, 0, 0.10);
+  --fill: rgba(0, 0, 0, 0.07);
+  --select: rgba(0, 0, 0, 0.14);
+  --key: #FFFFFF;
+  --key-edge: rgba(0, 0, 0, 0.13);
+  --key-shadow: 0 1px 1px rgba(0, 0, 0, 0.10), 0 3px 8px rgba(0, 0, 0, 0.06);
+  --key-down: #EBEBEB;
+  --key-shadow-down: 0 0 0 rgba(0, 0, 0, 0), 0 1px 1px rgba(0, 0, 0, 0.06);
+  --action: #1C1C1C;
+  --action-hover: #000000;
+  --on-action: #FFFFFF;
+  --miss: #A1401F;
+  --met: #3F6B33;
+  --shot: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.40)) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.14)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.06));
+  --sans: "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(16px, 4vw, 32px);
+  --column: 680px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #141414;
+    --panel: #1E1E1E;
+    --label: rgba(255, 255, 255, 0.86);
+    --quiet: #A1A1A1;
+    --faint: rgba(255, 255, 255, 0.36);
+    --edge: rgba(255, 255, 255, 0.09);
+    --fill: rgba(255, 255, 255, 0.10);
+    --select: rgba(255, 255, 255, 0.22);
+    --key: #2A2A2A;
+    --key-edge: rgba(255, 255, 255, 0.10);
+    --key-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+    --key-down: #1C1C1C;
+    --key-shadow-down: 0 0 0 rgba(0, 0, 0, 0), 0 1px 1px rgba(0, 0, 0, 0.4);
+    --action: #EDEDED;
+    --action-hover: #FFFFFF;
+    --on-action: #141414;
+    --miss: #F0937A;
+    --met: #9CCB8C;
+    --shot: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 28px 56px rgba(0, 0, 0, 0.55)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ground); color: var(--label); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 400 1.0625rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+::selection { background: var(--select); color: inherit; }
+:focus-visible { outline: 2px solid var(--label); outline-offset: 3px; border-radius: 7px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+a:hover { text-decoration-color: currentColor; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px var(--gutter); font-size: 0.875rem; color: var(--quiet); }
+.mark { display: flex; align-items: center; gap: 9px; color: var(--label); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+.mark img { display: block; }
+.bar nav { display: flex; gap: clamp(14px, 2.4vw, 24px); }
+.bar nav a { text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current="page"] { color: var(--label); }
+
+/* Key caps: the one component language */
+kbd {
+  display: inline-grid; place-items: center;
+  min-width: 1.9em; height: 1.9em; padding: 0 0.45em; margin: 0 1px;
+  font: 500 0.8em/1 var(--sans);
+  color: var(--label); background: var(--key);
+  border: 1px solid var(--key-edge); border-radius: 7px; box-shadow: var(--key-shadow);
+  vertical-align: 0.1em;
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms var(--ease);
+}
+/* A key going down, as a key does, when the visitor presses it. */
+kbd.down { transform: translateY(2px); background: var(--key-down); box-shadow: var(--key-shadow-down); transition-duration: 50ms; }
+code { font: 0.88em var(--mono); }
+
+/* The install line: the page's one solid control */
+.install { display: flex; align-items: stretch; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; box-shadow: var(--key-shadow); overflow: hidden; text-align: left; }
+.install code { flex: 1; min-width: 0; padding: 15px 18px; font-size: 0.875rem; line-height: 1.45; white-space: nowrap; overflow-x: auto; text-wrap: nowrap; }
+.copy { display: flex; align-items: center; gap: 6px; padding: 0 16px 0 14px; border: 0; background: var(--action); color: var(--on-action); font: 600 1.0625rem/1 var(--sans); cursor: pointer; }
+.copy:hover { background: var(--action-hover); }
+.copy:focus-visible { outline: 2px solid var(--on-action); outline-offset: -5px; }
+.copy kbd { background: transparent; color: inherit; border-color: color-mix(in srgb, var(--on-action) 35%, transparent); box-shadow: none; font-size: 0.75rem; }
+.copy .label { display: inline-block; min-width: 4.4em; text-align: left; margin-left: 4px; }
+.phone { display: none; }
+
+.foot { padding: 28px var(--gutter) 24px; font-size: 0.875rem; color: var(--quiet); text-align: center; }
+
+@media (max-width: 600px) {
+  .install { flex-direction: column; }
+  .install code { white-space: normal; }
+  .copy { justify-content: center; padding: 12px; }
+  .copy kbd { display: none; }
+  .phone { display: block; font-size: 1.0625rem; background: var(--fill); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; text-align: left; }
+}
+
+/* Reading pages: Why, Speed, Config. One calm column in the same world. */
+.doc { flex: 1; width: 100%; max-width: calc(var(--column) + 2 * var(--gutter)); margin: 0 auto; padding: clamp(16px, 4vh, 40px) var(--gutter) 24px; }
+.doc h1 { font: 700 clamp(1.875rem, 1.2rem + 2vw, 2.75rem)/1.06 var(--sans); letter-spacing: -0.032em; margin: 0 0 12px; text-wrap: balance; }
+.doc .lede { font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem); line-height: 1.5; color: var(--quiet); margin: 0 0 32px; text-wrap: pretty; }
+.doc h2 { font: 700 1.5rem/1.2 var(--sans); letter-spacing: -0.018em; margin: 56px 0 10px; text-wrap: balance; }
+.doc h3 { font: 600 1.0625rem/1.4 var(--sans); margin: 28px 0 4px; text-wrap: balance; }
+.doc p, .doc li { text-wrap: pretty; }
+.doc p { margin: 0 0 16px; }
+.doc ol, .doc ul { padding-left: 1.3em; margin: 0 0 16px; }
+.doc li { margin-bottom: 6px; }
+.doc .sign { color: var(--quiet); }
+.doc .note { font-size: 0.875rem; color: var(--quiet); }
+.doc code { background: var(--fill); border-radius: 7px; padding: 1px 5px; }
+.doc .install { margin: 8px 0 14px; }
+.doc .install code { background: none; border-radius: 0; padding: 15px 18px; }
+
+/* A block of code or a file, with its own Copy */
+.file { margin: 14px 0 22px; background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
+.file .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px 7px 16px; border-bottom: 1px solid var(--edge); font: 0.875rem var(--mono); color: var(--quiet); }
+.file .head button { font: 600 0.875rem/1 var(--sans); color: var(--on-action); background: var(--action); border: 0; border-radius: 7px; padding: 6px 11px; cursor: pointer; }
+.file .head button:hover { background: var(--action-hover); }
+.file .head .label { min-width: 3.9em; display: inline-block; }
+.file pre { margin: 0; padding: 14px 16px; font: 0.875rem/1.6 var(--mono); overflow-x: auto; }
+.doc pre code, .file pre code { background: none; padding: 0; }
+pre .c { color: var(--quiet); }
+pre .t { font-weight: 700; }
+pre .s { color: var(--quiet); }
+
+/* The numbers */
+table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; margin: 14px 0 12px; font-variant-numeric: tabular-nums lining-nums; }
+th, td { text-align: left; padding: 11px 0 11px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+th:first-child, td:first-child { padding-left: 0; }
+th { font-weight: 600; color: var(--quiet); font-size: 0.875rem; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td .t { display: block; font-size: 0.875rem; color: var(--quiet); }
+td .show-s, .show-s { display: none; }
+.state { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.state.miss { color: var(--miss); }
+.state.met { color: var(--met); }
+.state.none { color: var(--quiet); font-weight: 400; }
+
+/* Config reference */
+.toc { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 8px; }
+.toc li { margin: 0; }
+.toc a { display: inline-block; font: 0.875rem var(--mono); text-decoration: none; padding: 4px 10px; background: var(--panel); border: 1px solid var(--edge); border-radius: 7px; }
+.toc a:hover { border-color: var(--faint); }
+.doc h2 code { background: none; padding: 0; font-size: 0.85em; }
+dl.settings { margin: 6px 0 0; }
+dl.settings dt { margin-top: 26px; font: 600 1.1875rem/1.45 var(--mono); position: relative; }
+dl.settings dt .v { font-weight: 400; color: var(--quiet); }
+dl.settings dt .anchor { position: absolute; left: -1.3em; text-decoration: none; color: var(--faint); font-weight: 400; opacity: 0; }
+dl.settings dt:hover .anchor, dl.settings dt .anchor:focus-visible { opacity: 1; }
+dl.settings dd { margin: 4px 0 0; font-size: 1.0625rem; }
+dl.settings dd p { margin: 0 0 6px; }
+ul.values { list-style: none; padding: 0; margin: 4px 0 6px; }
+ul.values code { margin-right: 6px; }
+
+@media (max-width: 600px) {
+  .hide-s { display: none; }
+  td .show-s, .show-s { display: block; }
+  table { font-size: 0.875rem; }
+  td .t { white-space: normal; }
+  th, td { padding-left: 10px; }
+}
+.doc > pre { margin: 10px 0 20px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; font: 0.875rem/1.6 var(--mono); overflow-x: auto; }
+.doc .toc { padding-left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  kbd, kbd.down { transition: none; transform: none; }
+}

@@ -38,16 +38,18 @@ colors:
   web-key-edge-dark: "rgba(255, 255, 255, 0.10)"
   web-key-down-light: "#EBEBEB"
   web-key-down-dark: "#1C1C1C"
-  web-ghost-edge-light: "rgba(0, 0, 0, 0.09)"
-  web-ghost-edge-dark: "rgba(255, 255, 255, 0.07)"
+  web-select-light: "rgba(0, 0, 0, 0.14)"
+  web-select-dark: "rgba(255, 255, 255, 0.22)"
   web-action-light: "#1C1C1C"
   web-action-dark: "#EDEDED"
   web-action-hover-light: "#000000"
   web-action-hover-dark: "#FFFFFF"
   web-on-action-light: "#FFFFFF"
   web-on-action-dark: "#141414"
-  web-text-selection-light: "rgba(0, 0, 0, 0.14)"
-  web-text-selection-dark: "rgba(255, 255, 255, 0.22)"
+  web-miss-light: "#A1401F"
+  web-miss-dark: "#F0937A"
+  web-met-light: "#3F6B33"
+  web-met-dark: "#9CCB8C"
 typography:
   search:
     fontFamily: "SF Pro, -apple-system, system-ui"
@@ -95,15 +97,9 @@ typography:
     fontWeight: 400
   web-display:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
-    fontSize: "clamp(2.5rem, 1.15rem + 4.4vw, 4.5rem)"
+    fontSize: "clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem)"
     fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: "-0.038em"
-  web-headline:
-    fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
-    fontSize: "clamp(2rem, 1.2rem + 2.7vw, 3.375rem)"
-    fontWeight: 700
-    lineHeight: 1.06
+    lineHeight: 1.04
     letterSpacing: "-0.032em"
   web-feature-headline:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
@@ -111,11 +107,17 @@ typography:
     fontWeight: 700
     lineHeight: 1.06
     letterSpacing: "-0.032em"
+  web-headline:
+    fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.018em"
   web-title:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 700
-    letterSpacing: "-0.015em"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.4
   web-lede:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
     fontSize: "clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem)"
@@ -130,6 +132,10 @@ typography:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
+  web-note-strong:
+    fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
   web-button:
     fontFamily: "SF Pro, -apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif"
     fontSize: "1.0625rem"
@@ -144,7 +150,12 @@ typography:
     fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.6
+  web-setting:
+    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontSize: "1.1875rem"
+    fontWeight: 600
+    lineHeight: 1.45
 rounded:
   panel: "14pt"
   tile: "10pt"
@@ -153,7 +164,7 @@ rounded:
   preview-image: "6pt"
   thumbnail: "4pt"
   web-surface: "14px"
-  web-button: "10px"
+  web-install: "10px"
   web-key-cap: "7px"
 spacing:
   key-cap-gap: "4pt"
@@ -169,10 +180,12 @@ spacing:
   tile-keys-gap: "16pt"
   icon-x: "18pt"
   text-x: "48pt"
-  web-page: "1120px"
   web-gutter: "clamp(16px, 4vw, 32px)"
-  web-section: "clamp(88px, 11vw, 152px)"
-  web-bar-height: "60px"
+  web-bar-padding: "20px"
+  web-column: "680px"
+  web-front-column: "780px"
+  web-install-width: "700px"
+  web-section: "56px"
 components:
   panel:
     backgroundColor: "{colors.window-background-light}"
@@ -225,25 +238,10 @@ components:
   key-secondary:
     textColor: "{colors.quiet-light}"
     typography: "{typography.key-secondary}"
-  web-action-button:
-    backgroundColor: "{colors.web-action-light}"
-    textColor: "{colors.web-on-action-light}"
-    typography: "{typography.web-button}"
-    rounded: "{rounded.web-button}"
-    padding: "15px 22px 15px 20px"
-  web-action-button-hover:
-    backgroundColor: "{colors.web-action-hover-light}"
-    textColor: "{colors.web-on-action-light}"
-  web-action-button-small:
-    backgroundColor: "{colors.web-action-light}"
-    textColor: "{colors.web-on-action-light}"
-    rounded: "{rounded.web-key-cap}"
-    padding: "9px 14px 9px 12px"
-  web-secondary-button-small:
-    backgroundColor: "{colors.web-key-light}"
-    textColor: "{colors.label-light}"
-    rounded: "{rounded.web-key-cap}"
-    padding: "9px 14px 9px 12px"
+  web-bar:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-note}"
+    padding: "20px clamp(16px, 4vw, 32px)"
   web-key-cap:
     backgroundColor: "{colors.web-key-light}"
     textColor: "{colors.label-light}"
@@ -251,23 +249,66 @@ components:
     rounded: "{rounded.web-key-cap}"
     padding: "0 0.45em"
     height: "1.9em"
-  web-key-cap-lit:
+  web-key-cap-down:
+    backgroundColor: "{colors.web-key-down-light}"
+    textColor: "{colors.label-light}"
+    rounded: "{rounded.web-key-cap}"
+  web-install-row:
+    backgroundColor: "{colors.window-background-light}"
+    textColor: "{colors.label-light}"
+    typography: "{typography.web-code}"
+    rounded: "{rounded.web-install}"
+    width: "700px"
+  web-copy:
     backgroundColor: "{colors.web-action-light}"
     textColor: "{colors.web-on-action-light}"
-    rounded: "{rounded.web-key-cap}"
-  web-key-ghost:
-    textColor: "{colors.web-faint-light}"
-  web-demo-button:
+    typography: "{typography.web-button}"
+    padding: "0 16px 0 14px"
+  web-copy-hover:
+    backgroundColor: "{colors.web-action-hover-light}"
+    textColor: "{colors.web-on-action-light}"
+  web-panel-figure:
+    width: "min(680px, max(440px, (100vh - 455px) / 0.622))"
+  web-proof:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-body}"
+  web-reading-column:
     textColor: "{colors.label-light}"
-    rounded: "{rounded.web-key-cap}"
-    padding: "7px 12px 7px 8px"
-  web-demo-button-pressed:
-    backgroundColor: "{colors.web-fill-light}"
-    textColor: "{colors.label-light}"
-    rounded: "{rounded.web-key-cap}"
-  web-surface:
+    typography: "{typography.web-body}"
+    width: "680px"
+  web-result-miss:
+    textColor: "{colors.web-miss-light}"
+    typography: "{typography.web-note-strong}"
+  web-result-met:
+    textColor: "{colors.web-met-light}"
+    typography: "{typography.web-note-strong}"
+  web-result-none:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-note}"
+  web-file:
     backgroundColor: "{colors.window-background-light}"
+    textColor: "{colors.label-light}"
+    typography: "{typography.web-code}"
     rounded: "{rounded.web-surface}"
+    padding: "14px 16px"
+  web-file-copy:
+    backgroundColor: "{colors.web-action-light}"
+    textColor: "{colors.web-on-action-light}"
+    typography: "{typography.web-note-strong}"
+    rounded: "{rounded.web-key-cap}"
+    padding: "6px 11px"
+  web-setting:
+    textColor: "{colors.label-light}"
+    typography: "{typography.web-setting}"
+  web-section-link:
+    backgroundColor: "{colors.window-background-light}"
+    textColor: "{colors.label-light}"
+    rounded: "{rounded.web-key-cap}"
+    padding: "4px 10px"
+  web-footer:
+    textColor: "{colors.web-quiet-light}"
+    typography: "{typography.web-note}"
+    padding: "28px clamp(16px, 4vw, 32px) 24px"
 ---
 
 # Design System: launcher
@@ -459,58 +500,84 @@ The calculator isn't built. It extends the tile as the clipboard does: the tile 
 
 ## Website
 
-Everything above is the app panel and stays its system. This section covers only the landing page at pith.edoardobertoli.xyz (`site/index.html`, its tokens on `:root` and under `prefers-color-scheme: dark`); its `web-` tokens never apply to the panel. The page is Stage carried to the web: the real panel snapshots are the proof, everything around them is macOS window neutrals, and it keeps the panel's no-accent and no-motion discipline.
+Everything above is the app panel and stays its system. This section covers only the website at pith.edoardobertoli.xyz: the front page (`site/index.html`) and three reading pages beside it (`why.html`, `speed.html`, `config.html`). They share `site/site.css`, whose tokens are on `:root` and under `prefers-color-scheme: dark`, and `site/site.js`; the front page adds its own layout in a `<style>` in its head. The `web-` tokens never apply to the panel. The site is Stage carried to the web: the real panel snapshots are the proof, everything around them is macOS window neutrals, and it keeps the panel's no-accent and stillness. The front page is one screen, centered like the panel itself: what Pith is, the line that installs it, the real panel and the numbers. Who wants more opens Why, Speed or Config.
 
 ### Colors
-- **Ground** (`web-ground-light` #ECECEC, `web-ground-dark` #141414): the page background, the sticky bar and the `theme-color`.
-- **Panel surfaces** (`window-background-light` #FFFFFF, `window-background-dark` #1E1E1E): the snapshot frame, the keyboard tray and the code block, the panel's own colors.
-- **Label** (`label-light` 85 % black; `web-label-dark` 86 % white): headings, body, key-cap glyphs.
-- **Quiet** (`web-quiet-light` #616161, `quiet-dark` #A1A1A1): ledes, paragraphs, notes, nav links, code comments and strings. A step darker than the panel's #666666 so it holds 5.2:1 on the #ECECEC ground.
-- **Faint** (`web-faint-light` black 38 %, `web-faint-dark` white 36 %): only the legends of the drawn keyboard's unlit, `aria-hidden` keys and the scrollbar thumb. Deliberately below text contrast: inactive decoration, never something to read.
-- **Edge** (`web-edge-*`, 10 % / 9 %): the bar's bottom border once scrolled, the code block's title rule, list and footer rules.
-- **Fill** (`web-fill-*`, 7 % / 10 %): the hero demo buttons' hover and pressed state.
-- **Action** (`web-action-light` #1C1C1C, `web-action-dark` #EDEDED; hover pure black / pure white; on-action #FFFFFF / #141414): the page's main action (the Copy beside the hero's and the close's Terminal line, the bar's Install) and the drawn keyboard's lit keys. It is the label color made solid, not a hue.
-- **Text selection** (`web-text-selection-*`, 14 % / 22 %): `::selection`.
+- **Ground** (`web-ground-light` #ECECEC, `web-ground-dark` #141414): every page's background and the `theme-color`.
+- **Panel** (`window-background-light` #FFFFFF, `window-background-dark` #1E1E1E): the panel's own colors, as the install row, the file blocks, code blocks and the config's section links.
+- **Label** (`label-light` 85 % black; `web-label-dark` 86 % white): headings, body, the wordmark, key-cap glyphs, the proof line's numbers.
+- **Quiet** (`web-quiet-light` #616161, `quiet-dark` #A1A1A1): ledes, the bar's links, captions, the fine print, notes, table headings and targets, code comments and strings, the footer. A step darker than the panel's #666666 so it holds 5.2:1 on the #ECECEC ground (7.1:1 dark).
+- **Faint** (`web-faint-light` black 38 %, `web-faint-dark` white 36 %): a link's underline at rest, the `#` link beside each setting, a section link's edge on hover. Never text to read.
+- **Edge** (`web-edge-light` 10 %, `web-edge-dark` 9 %): 1 px rules and outlines: the install row, file blocks and their head's rule, code blocks, section links, table rows and the rule over the proof line.
+- **Fill** (`web-fill-light` 7 %, `web-fill-dark` 10 %): inline code's background and the phone note.
+- **Select** (`web-select-light` 14 %, `web-select-dark` 22 %): `::selection`.
+- **Key** (`web-key-light` #FFFFFF, `web-key-dark` #2A2A2A; edge `web-key-edge-*` 13 % / 10 %): every key cap's face and edge.
+- **Key Down** (`web-key-down-light` #EBEBEB, `web-key-down-dark` #1C1C1C): a key cap's face while its key is held, a shade toward the ground.
+- **Action** (`web-action-light` #1C1C1C, `web-action-dark` #EDEDED; hover `web-action-hover-*`, pure black / pure white): the fill of Copy, and of nothing else. It is the label color made solid, not a hue.
+- **On Action** (`web-on-action-light` #FFFFFF, `web-on-action-dark` #141414): Copy's text and key-cap glyphs.
+- **Miss** (`web-miss-light` #A1401F, `web-miss-dark` #F0937A) and **Met** (`web-met-light` #3F6B33, `web-met-dark` #9CCB8C): status only, the Speed table's result words ("both missed", "median missed", "met"). 5.4:1 and 5.3:1 on the light ground, 8.0:1 and 9.9:1 on the dark. A row with nothing to meet says "no target" in quiet, at 400.
 
-**The Label-Is-the-Action Rule.** The page's one filled control is filled with the label color itself (#1C1C1C / #EDEDED). No accent, gradient, glow or brand hue anywhere on the page.
+**The Label-Is-the-Action Rule.** The site's only solid control is Copy, filled with the label color itself (#1C1C1C / #EDEDED): the install line's Copy, the front page's one solid control, and the Copy in a file block's head. No accent, gradient, glow or brand hue.
+
+**The Status-Words Rule.** Miss and Met are the site's only hues, and they appear only on Speed's result words. The word always says the result; the color never carries it alone.
 
 ### Typography
-SF Pro through the system stack, as in the app; SF Mono (`ui-monospace`) only for the config file's code block. Display headings are 700 with tight tracking, which is the web's display scale and not a panel rule (the panel still takes no tracking).
-- **Display** (700, `clamp(2.5rem … 4.5rem)`, 1.02, -0.038em): the hero H1 only.
-- **Headline** (700, `clamp(2rem … 3.375rem)`, 1.06, -0.032em): section H2s; feature rows use the smaller `clamp(1.875rem … 2.75rem)`.
-- **Title** (700, 1.1875rem, -0.015em): the four reasons and the install steps.
-- **Lede** (400, `clamp(1.0625rem … 1.3125rem)`, 1.5, quiet): the sentence under the H1, max 35em.
-- **Body** (400, 1.0625rem, 1.55); section intros 1.1875rem; notes 0.875rem, quiet.
-- **Button** (600, 1.0625rem; 0.9375rem in the bar).
-- **Code** (SF Mono 400, 0.875rem, 1.7): keys in 600, comments and strings quiet.
+SF Pro through the system stack, as in the app; the mono stack (`ui-monospace`, SF Mono) for code, the install line, file names and setting names. Headings are 700 with tight tracking, which is the web's display scale and not a panel rule (the panel still takes no tracking). Numbers are lining everywhere and tabular in the table.
+- **Display** (`web-display`, 700, `clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem)`, 1.04, -0.032em): the front page's H1 only, balanced.
+- **Feature Headline** (`web-feature-headline`, 700, `clamp(1.875rem, 1.2rem + 2vw, 2.75rem)`, 1.06, -0.032em): a reading page's H1.
+- **Headline** (`web-headline`, 700, 1.5rem, 1.2, -0.018em): a reading page's H2.
+- **Title** (`web-title`, 600, 1.0625rem, 1.4): a reading page's H3, the questions on Why.
+- **Lede** (`web-lede`, 400, `clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem)`, 1.5, quiet): the sentence under every H1; on the front page at most 36em, its two chords in the label at 600.
+- **Body** (`web-body`, 400, 1.0625rem, 1.55): paragraphs, the proof line, the table, a setting's description, and "Paste it in Terminal, then press ⌘P", which takes 600 in the label.
+- **Note** (`web-note`, 400, 0.875rem, quiet): the bar, the fine print under the install line, the caption, the note under the table, the footer.
+- **Note Strong** (`web-note-strong`, 600, 0.875rem): table headings (quiet), the result words, a file block's Copy.
+- **Button** (`web-button`, 600, 1.0625rem, 1): the install line's Copy.
+- **Key Cap** (`web-key-cap`, 500, 0.8em of the text around it, 1): every key cap; 0.75rem inside Copy.
+- **Code** (`web-code`, mono 400, 0.875rem, 1.6): the install line (1.45 there), file blocks and code blocks; comments and strings quiet, TOML table names 700. Inline code is the mono at 0.88em of its text.
+- **Setting** (`web-setting`, mono 600, 1.1875rem, 1.45): a setting's name on Config, its default after `=` in quiet at 400.
 
 ### Layout
-A 1120 px column with a `clamp(16px, 4vw, 32px)` gutter, sections `clamp(88px, 11vw, 152px)` apart. A 60 px sticky bar on the ground: the app icon and wordmark left, with a quiet "Beta" in the sans at 13 px beside the name (decision 69), nav, then the GitHub mark (quiet, label on hover) and a small Install right, which goes to the setup; the nav hides below 760 px. The hero is centered: H1, lede, the Terminal line with "Free · macOS 26 or later · Apple Silicon" under it and a quiet "Or download Pith.dmg" line under that, then the four demo buttons above the snapshot at its real 680 px width. Feature rows alternate 5:7 and 7:5 columns and stack below 900 px; reasons are four columns, two below 900 px, one below 520 px. The Terminal line is the way in (decisions 57, 67): "Install it with one line in Terminal" in the label at 500 over the command on a panel surface, 44 rem at most, mono at 0.9375rem (0.8125rem below 600 px, where Copy wraps under it), with Copy as the action-colored key holding ⌘ C key caps, which says Copied for 1.6 s. The closing call repeats it. Setup gives it again under its words, with a quiet Copy, then "Or with the installer" with a line on why it takes two more steps, and four steps on a subgrid, so their numbers, titles, words and figures line up across the row; two columns below 900 px, one below 600 px; under them, Changing a setting and Updates side by side, above a line of requirements. Under the four reasons, one quiet 14 px line says where their numbers come from: the date, the machine and the method, linking to the README's Performance section. Before the closing call, "Fair questions.": a FAQ of the questions a first visit asks, each an h3 over its quiet answer on the same two-column grid as Changing a setting and Updates, one column below 600 px; code in mono, shortcuts as key caps. Below 600 px the drawn keyboard becomes a list of the same keys and meanings.
+Every page is a column on the ground: the bar, the page, the footer, with the footer kept at the bottom of a short page. The gutter is `clamp(16px, 4vw, 32px)`.
+
+**The bar.** 20 px top and bottom, the gutter at the sides: the app icon at 24 px and "Pith" (600, 1.0625rem, label) 9 px apart on the left, going home; on the right Why, Speed, Config and GitHub in Note, quiet, `clamp(14px, 2.4vw, 24px)` apart, label on hover and on the page you're on. No rule, no fill, not sticky.
+
+**The front page.** One screen, centered, at most 780 px: the H1, 10 px, the lede, 20 px, the install block (at most 700 px: the install row, "Paste it in Terminal, then press ⌘P", then the fine print: free and open source, beta, the requirements, a link to read the script and one to Pith.dmg). Then the panel figure, `clamp(18px, 3vh, 40px)` below, and the proof line under it. The figure is sized to the screen's height: `min(680px, max(440px, (100vh - 455px) / 0.622))`, where 455 px is what sits above and below it and 0.622 is the snapshot's height over its width, so the whole page fits a laptop's screen and the panel is never drawn larger than its real 680 px. The caption under it keeps a line's height even when empty.
+
+**Reading pages.** One 680 px column plus its gutters, `clamp(16px, 4vh, 40px)` from the bar. The H1, 12 px, the lede, 32 px, then the text: paragraphs 16 px apart, H2s 56 px above and 10 px below, H3s 28 px above and 4 px below, list items 6 px apart with a 1.3em indent. Text wraps `pretty`, headings `balance`.
+
+**Phones** (600 px and below). The same content, stacked and left-aligned. Above the install row a note on the fill, 10 px corners, says Pith is a Mac app and to copy the line to the Mac. The install row stacks: the line wraps, and Copy runs its full width under it without its key caps. The panel shows its left part at three quarters of its real size (510 px), with 14 px corners, no shadow, cut by the screen's edge and fading out over its last 18 %, so it stays readable instead of shrinking whole. Speed's table drops the 19-in-20 column and puts that number and its target under the row's name, at 0.875rem.
 
 ### Elevation & Depth
-Panel-shaped surfaces (snapshots, the code block, the keyboard tray) carry a system-like window shadow: light `0 0 0 0.5px rgba(0,0,0,.18), 0 24px 60px rgba(0,0,0,.16), 0 6px 18px rgba(0,0,0,.08)`, dark `0 0 0 0.5px rgba(0,0,0,.9), 0 28px 70px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.35)`. Key caps carry a soft offset shadow (light `0 1px 1px rgba(0,0,0,.10), 0 3px 8px rgba(0,0,0,.06)`, dark `0 1px 0 rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35)`); the action button and the main Copy a soft drop that deepens on hover. Nothing is translucent or blurred.
+Three shadows, all soft. The panel snapshot has a window's, drawn with `filter: drop-shadow` so it follows the picture's own rounded corners (the `--shot` value: light `drop-shadow(0 0 0.5px rgba(0,0,0,.40)) drop-shadow(0 24px 48px rgba(0,0,0,.14)) drop-shadow(0 6px 14px rgba(0,0,0,.06))`, dark `drop-shadow(0 0 0.5px rgba(0,0,0,.9)) drop-shadow(0 28px 56px rgba(0,0,0,.55)) drop-shadow(0 8px 18px rgba(0,0,0,.35))`). Key caps and the install row carry the key shadow (light `0 1px 1px rgba(0,0,0,.10), 0 3px 8px rgba(0,0,0,.06)`, dark `0 1px 0 rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35)`), which folds almost flat while a key is held (light `0 1px 1px rgba(0,0,0,.06)`, dark `0 1px 1px rgba(0,0,0,.4)`). File blocks, code blocks and section links are flat, with a 1 px edge. Nothing is translucent or blurred.
 
 ### Shapes
-Panel-shaped surfaces use the panel's 14 px radius (the keyboard tray scales its corners with the keyboard, 10–18 px). Key caps 7 px with a 1 px edge; the action button 10 px, 7 px in the bar and on Copy; drawn keys scale theirs with the key unit (0.14 u).
+Three radii: 7 px for key caps, inline code, section links, a file block's Copy and the focus ring; 10 px for the install row and the phone note; 14 px for file blocks, code blocks and the snapshot cropped on a phone. Edges are 1 px, in Edge, or Key Edge on key caps. The focus ring is 2 px in the label, 3 px outside; on Copy it sits 5 px inside, in On Action.
 
 ### Components
-- **Key cap** (signature; `web-key-cap`): #FFFFFF / #2A2A2A fill, 1 px key edge, 7 px corners, soft offset shadow, label glyph at 500. The page's one component language: inline in text and headings, in the wordmark, the hero demo buttons, the install step numbers and the closing ⌘ P.
-- **Settings reference** (the configuration section): the whole `config.toml` in the code surface, beside every setting as its mono name, its default in quiet mono and one line of what it does, grouped under the TOML table names. Pointing at a setting lights its lines in the file with the quiet fill, and pointing at a line lights its setting (160 ms). On desktop the file stays pinned while the list scrolls and, when it's taller than the window, scrolls inside itself as an editor does; lighting a setting brings its first line into the file's view, never moving the page. Below 900 px the file comes first, whole.
-- **Action button** (`web-action-button`): label-colored fill, on-action text, 10 px corners, a drawn SVG glyph; hover goes to pure black / white; `:active` drops 1 px. The bar's Install is the small one (7 px corners, a prompt glyph). The main Copy beside the Terminal line takes the same fill, with its ⌘ C key caps kept as key caps (a pressed one sinks as any key does). Its word keeps the width of "Copied", so nothing moves when it changes.
-- **Secondary button** (`web-secondary-button-small`): the installer's Pith.dmg (decision 67): the panel color with a 1 px edge and the label's text; hover takes the 7 % fill. The installer is otherwise a quiet underlined line with a small arrow-into-tray glyph.
-- **Demo buttons** (`web-demo-button`): a key cap plus a quiet word (Launcher, Search, Actions, Clipboard) on no background; hover and pressed (`aria-pressed`) take the 7 % fill and the word turns label. They and the real keys swap the hero snapshot in one frame.
-- **Drawn keyboard**: a panel-colored tray of keys sized from one unit. Unlit keys are ghost outlines (ghost edge, faint legend, `aria-hidden`); Pith's keys are real buttons drawn as key caps. Pointing at one, or reaching it with Tab, rings its group (⌘ P, ⌘ K, ⌘ ⇧ V, arrows, ⏎, esc) in the label color and the line under the keyboard names what it does, in one frame; pressing it plays it.
-- **Code block**: a panel-colored surface, 14 px corners, a quiet title bar with an edge rule, the config file in SF Mono.
-- **Setup figures** (the install steps, decision 56): what each step looks like when you get there, under its words. Download is the small secondary button (`Pith.dmg`). The installer's window is drawn small, 15 rem at most: a panel-colored title bar with three faint dots, then the installer's own gray (#767676, as in `Support/DMGBackground.svg`, whatever the appearance) with the app icon, an arrow and a folder outline in white, their names at 12 px (4.5:1). System Settings' row is a panel surface with 10 px corners: "“Pith” was blocked to protect your Mac." over Open Anyway drawn as a key cap. They show, they aren't controls.
+- **The bar:** see Layout. The same on every page; the current page's link is in the label (`aria-current`).
+- **Key cap** (`web-key-cap`, the one component language): Key face, 1 px Key Edge, 7 px corners, the key shadow, the glyph in Key Cap type, at least 1.9em square with 0.45em sides. Every shortcut the site mentions is written as key caps, inline in headings and text. **Pressed** (`web-key-cap-down`): while the visitor holds ⌘ with a key, every cap on the page for that chord drops 2 px, takes Key Down and its folded shadow in 50 ms, and comes back up in 180 ms on `cubic-bezier(0.16, 1, 0.3, 1)` after 120 ms. A key cap isn't a button: it shows a key, and it moves only under the visitor's own press.
+- **Install row** (`web-install-row`): the Panel surface, 1 px Edge, 10 px corners, the key shadow; the command in Code on the left, one line that scrolls sideways if it must, and **Copy** (`web-copy`) on the right, full height: Action fill, On Action text in Button type, the ⌘ C key caps drawn as outlines in On Action at 35 % with no shadow, then "Copy", which keeps the width of "Copied" so nothing moves when it changes. Hover takes Action Hover. Copy, and ⌘C anywhere on the page while nothing is selected, copies the line and says "Copied" for 1.8 s; if the browser refuses, the line is selected and the word says "Selected", so ⌘C copies it by hand. A hidden live region says the same to a screen reader. It is the front page's one solid control.
+- **Panel figure** (`web-panel-figure`): the real snapshot, light or dark with the system (`<picture>`), drawn from its 2× PNG at up to 680 px and sized to the screen's height (see Layout), with the window shadow and a quiet caption naming what it shows. On the front page ⌘P, ⌘K and ⌘⇧V swap it, its caption and its alt text to that state in one frame; every state is loaded ahead, so no frame is empty. On a phone it is cropped (see Layout).
+- **Proof line** (`web-proof`): one line under the panel, 12 px below a 1 px Edge rule: the measured numbers in the label at 600, their words in quiet, and a link to what still misses on Speed.
+- **Reading column** (`web-reading-column`): see Layout. A signature line in quiet; notes in Note; inline code in mono on Fill, 7 px corners, 1 px by 5 px of padding.
+- **Table** (Speed): full width, Body type, lining tabular numbers. Rows 11 px top and bottom, 14 px between columns, a 1 px Edge rule under each. Headings in Note Strong, quiet. Numbers right-aligned, never wrapped, each with its target under it in Note, quiet ("target 8"). The last column is the result, written as a word (`web-result-miss`, `web-result-met`, `web-result-none`).
+- **File block** (`web-file`): the Panel surface, 1 px Edge, 14 px corners. A head row with the file's path in mono at 0.875rem, quiet, and **Copy** on the right (`web-file-copy`: Action fill, On Action text in Note Strong, 7 px corners, keeping the width of "Copied"), a 1 px Edge rule under it, then the file in Code, 14 px by 16 px, scrolling sideways. A code block with nothing to copy is the same surface without the head.
+- **Config settings list:** the section links first, a wrapping row of the TOML table names (`web-section-link`: mono 0.875rem on the Panel surface, 1 px Edge, Faint on hover, 7 px corners). Each table is an H2 in mono. Under it each setting is its name, `=` and its default in Setting type, 26 px from the one before, with a Faint `#` link in the margin on hover or focus; then one or two lines of what it does in Body, 4 px under; allowed values listed without bullets, as inline code. The whole file follows in a file block with Copy.
+- **Links:** the color of their text, a 1 px underline 3 px under it, Faint at rest and the text's color on hover.
+- **Footer** (`web-footer`): centered, Note, quiet, 28 px above and 24 px below: the author, the license, Source and Report a problem.
 
-**The Keys-Are-the-Interface Rule.** Every control and every mention of a shortcut on the page is a key cap; there is no other button or chip style besides the action button and its secondary.
+**The One-Screen Rule.** The front page is one screen on a laptop: the bar, the headline, the lede, the install row, the panel and the proof line, with the panel sized to the screen's height to keep it so. Everything else is a link to Why, Speed or Config.
 
-**The Keys-Move Rule.** The panel snapshots still change in one frame, as the app does; the motion lives in the keys, and they move as keys do. A press drops the cap 2 px, folds its shadow under it and sinks its face a shade toward the page (`web-key-down`) in 50 ms, and it comes back up in 180 ms on cubic-bezier(0.16, 1, 0.3, 1); a key never takes the action color. Every key on the page keeps one pace, about 70 words a minute, between the average typist (52) and a fast one (90) in Dhakal et al., CHI 2018: a key every 170 ms, held 100 ms; a chord's modifiers go down 110 ms apart and its key last, held 220 ms, and the key comes up 50 ms before them; ⌘ stays down while Q to U are typed. Each typed key gets its own answer, the snapshot for that much of the query (t, then te; budget *, *., *.p, *.pd, *.pdf), swapped in the frame its key goes down, every picture decoded ahead so no frame is empty. The hero plays a tour once (t e, ⌘K, ⌘⇧V, ⌘P), with a 2 px line under the shown state that fills over 3 s until the next press and clears on the last; it pauses off screen, in a hidden tab and on any key or click, and a text button pauses or replays it. The feature rows press their heading's keys once their snapshot is 75 % in view, and those keys are a button that plays the row again. The config block retypes `terminal` with a caret that holds solid while typing. The drawn keyboard explains a key when it's pointed at and plays it when it's pressed, and plays ⌘P once on first view. Small feedback: the Download arrow drops 2 px on hover, fills step in 160 ms. With Reduce Motion, nothing plays by itself, a press changes the face and shadow without moving, and every section shows its end state (the answered snapshots, "Ghostty", "Saved, and Pith has it").
+**The Nothing-Plays Rule.** Nothing on the site moves or changes by itself: no tour, no autoplay, no reveal on scroll, no loop. The panel snapshot changes only when ⌘P, ⌘K or ⌘⇧V is pressed, and in one frame, as the app does.
+
+**The Keys-Act-When-Pressed Rule.** The keys the site names work only when pressed: ⌘C copies the install line, ⌘P, ⌘K and ⌘⇧V show the panel in that state, and the caps for the chord go down. Pointing at a key, scrolling to it or tabbing to it does nothing, and nothing on the page teaches a key by playing it.
 
 ### Do's and Don'ts
-- **Do** show the real panel snapshots, light and dark, at their real size, as the page's proof.
-- **Do** write every shortcut as key caps, and fill only the main action (Copy, Install) with the action color; a lit key gets a label-colored ring, a pressed one sinks.
-- **Do** keep Faint for decoration the page also says in text (the keyboard's unlit legends), never for content.
-- **Don't** add an accent, gradient hero, glow or product video.
-- **Don't** fade, slide or cross-fade a panel snapshot; it changes in one frame. Motion is the keys' and ends where it started, and nothing loops.
-- **Don't** carry the web tokens (ground, tracking, key-cap shadows) into the app panel.
+- **Do** show the real panel snapshots, light and dark, at up to their real 680 px, as the site's proof, and measured numbers with their date and machine.
+- **Do** write every shortcut as key caps, and fill only Copy with the action color.
+- **Do** write a result as a word; Miss and Met only color it.
+- **Do** keep the front page to one screen; what doesn't fit goes on Why, Speed or Config.
+- **Don't** add an accent, a gradient fill, glow, product video, feature rows, grids or testimonials.
+- **Don't** let anything play by itself, or fade, slide or cross-fade a snapshot.
+- **Don't** make a key cap a button, or light one in the action color.
+- **Don't** carry the web tokens (ground, tracking, key-cap shadows, Miss and Met) into the app panel.
